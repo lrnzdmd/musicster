@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://bfm8v0k6j341p"]
+
+[ext_resource type="Script" path="res://scenes/overlays/PauseMenuModal.gd" id="1_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ModalHeader.tscn" id="2_header"]
+[ext_resource type="Script" path="res://scenes/ui/CornerMarks.gd" id="3_marks"]
+
+[node name="PauseMenuModal" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pause")
+size_class = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ModalShell"
+
+[node name="CornerMarks" type="Control" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"CornerMarksPause"
+script = ExtResource("3_marks")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Header" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" instance=ExtResource("2_header")]
+unique_name_in_owner = true
+layout_mode = 2
+tone = 2
+kicker = "PAUSE_MENU_KICKER"
+title = "PAUSE_MENU_TITLE"
+show_close = false
+
+[node name="ButtonsVBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ResumeButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_type_variation = &"ActionPrimary"
+text = "PAUSE_MENU_RESUME"
+
+[node name="SettingsButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_type_variation = &"ActionSecondary"
+text = "PAUSE_MENU_SETTINGS"
+
+[node name="TutorialButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_type_variation = &"ActionSecondary"
+text = "TUTORIAL_HOW_TO_PLAY"
+
+[node name="PauseButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_type_variation = &"ActionSecondary"
+text = "PAUSE_MENU_PAUSE"
+
+[node name="ExitButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_type_variation = &"ActionDanger"
+text = "PAUSE_MENU_EXIT"

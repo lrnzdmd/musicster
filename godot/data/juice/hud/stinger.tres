@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="StingerJuice" format=3 uid="uid://cebkj8rhc02t"]
+
+[ext_resource type="Script" uid="uid://cp4s5es6hbl2q" path="res://data/models/juice/TweenSpec.gd" id="1_27gwp"]
+[ext_resource type="Script" uid="uid://b7drqku7erjjc" path="res://data/models/juice/PunchSpec.gd" id="2_v15bp"]
+[ext_resource type="Script" uid="uid://wojw716pw1oa" path="res://data/models/juice/PopSpec.gd" id="3_shjys"]
+[ext_resource type="Script" uid="uid://bj6d8osg0r2ct" path="res://data/models/juice/StingerJuice.gd" id="4_p7yff"]
+[ext_resource type="Script" uid="uid://bu1gc07bwx4s7" path="res://data/models/juice/PulseSpec.gd" id="5_vg4pk"]
+
+[sub_resource type="Resource" id="Resource_7ebf5"]
+script = ExtResource("1_27gwp")
+duration = 0.12
+transition = 0
+
+[sub_resource type="Resource" id="Resource_pw2si"]
+script = ExtResource("1_27gwp")
+duration = 0.22
+transition = 0
+
+[sub_resource type="Resource" id="Resource_ol6yy"]
+script = ExtResource("1_27gwp")
+duration = 0.2
+transition = 1
+
+[sub_resource type="Resource" id="Resource_47dh6"]
+script = ExtResource("2_v15bp")
+scale = 1.035
+tween = SubResource("Resource_ol6yy")
+
+[sub_resource type="Resource" id="Resource_lkqin"]
+script = ExtResource("1_27gwp")
+duration = 0.34
+transition = 6
+
+[sub_resource type="Resource" id="Resource_v3id3"]
+script = ExtResource("2_v15bp")
+scale = 1.1
+tween = SubResource("Resource_lkqin")
+
+[sub_resource type="Resource" id="Resource_364ww"]
+script = ExtResource("1_27gwp")
+duration = 0.2
+transition = 7
+easing = 0
+
+[sub_resource type="Resource" id="Resource_5gqd8"]
+script = ExtResource("1_27gwp")
+duration = 0.12
+transition = 0
+
+[sub_resource type="Resource" id="Resource_6u6yv"]
+script = ExtResource("1_27gwp")
+duration = 0.42
+transition = 7
+easing = 2
+
+[sub_resource type="Resource" id="Resource_fwenv"]
+script = ExtResource("1_27gwp")
+duration = 0.26
+
+[sub_resource type="Resource" id="Resource_07ixp"]
+script = ExtResource("2_v15bp")
+scale = 1.55
+tween = SubResource("Resource_fwenv")
+
+[sub_resource type="Resource" id="Resource_fs0ew"]
+script = ExtResource("1_27gwp")
+duration = 0.14
+transition = 1
+
+[sub_resource type="Resource" id="Resource_m8exq"]
+script = ExtResource("1_27gwp")
+duration = 0.2
+
+[sub_resource type="Resource" id="Resource_rgobn"]
+script = ExtResource("3_shjys")
+from_scale = Vector2(0.78, 0.78)
+overshoot = 1.06
+tween = SubResource("Resource_m8exq")
+settle = SubResource("Resource_fs0ew")
+
+[sub_resource type="Resource" id="Resource_kjgxm"]
+script = ExtResource("5_vg4pk")
+scale = 1.02
+alpha = 0.85
+half_period = 0.4
+
+[resource]
+script = ExtResource("4_p7yff")
+pop = SubResource("Resource_rgobn")
+tilt_degrees = 2.5
+fade_in = SubResource("Resource_5gqd8")
+turn_read_seconds = 1.6
+phase_read_seconds = 0.8
+hold_seconds = 1.6
+skip_min_seconds = 0.8
+count_in_beats = 3
+beat_seconds = 0.4
+pip_dim_alpha = 0.22
+pip_punch = SubResource("Resource_07ixp")
+beat_bump = SubResource("Resource_47dh6")
+tick_pitch = 0.9
+tick_pitch_step = 0.12
+waiting_pulse = SubResource("Resource_kjgxm")
+waiting_hint_delay = 0.5
+audio_wait_max_seconds = 4.0
+exit_scale = 1.16
+exit_tween = SubResource("Resource_364ww")
+spectator_scale = 0.8
+spectator_offset = Vector2(0, -190)
+spectator_backdrop_alpha = 0.0
+flight = SubResource("Resource_6u6yv")
+flight_end_scale = 0.16
+land_pitch = 1.25
+drop_punch = SubResource("Resource_v3id3")
+drop_clack_pitch = 0.62
+drop_clack_db = 4.0
+backdrop_alpha = 0.6
+backdrop_fade_in = SubResource("Resource_7ebf5")
+backdrop_fade_out = SubResource("Resource_pw2si")

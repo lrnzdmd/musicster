@@ -1,0 +1,441 @@
+[gd_resource type="Resource" script_class="AchievementCatalog" format=3]
+
+[ext_resource type="Script" path="res://data/models/progression/StatAtLeast.gd" id="2"]
+[ext_resource type="Script" path="res://data/models/progression/AchievementDef.gd" id="3"]
+[ext_resource type="Script" path="res://data/models/progression/EventMatches.gd" id="4"]
+[ext_resource type="Script" path="res://data/models/progression/CardSkinReward.gd" id="5"]
+[ext_resource type="Script" path="res://data/models/progression/AvatarReward.gd" id="avatar_reward"]
+[ext_resource type="Script" path="res://data/models/progression/UnlockReward.gd" id="6"]
+[ext_resource type="Script" path="res://data/models/progression/MatchEnd.gd" id="7"]
+[ext_resource type="Script" path="res://data/models/progression/StatAtMost.gd" id="8"]
+[ext_resource type="Script" path="res://data/models/progression/CountDistinct.gd" id="9"]
+[ext_resource type="Script" path="res://data/models/progression/FoilSlotsReward.gd" id="10"]
+[ext_resource type="Script" path="res://data/models/progression/FoilPatternReward.gd" id="11"]
+[ext_resource type="Script" path="res://data/models/progression/AchievementCatalog.gd" id="12"]
+
+[sub_resource type="Resource" id="StatAtLeast_1"]
+script = ExtResource("2")
+stat = &"cards_right"
+scope = 0
+value = 1
+
+[sub_resource type="Resource" id="def_prima_puntina"]
+script = ExtResource("3")
+id = &"prima_puntina"
+name_key = "ACHIEVEMENT_PRIMA_PUNTINA"
+desc_key = "ACHIEVEMENT_PRIMA_PUNTINA_DESC"
+condition = SubResource("StatAtLeast_1")
+
+[sub_resource type="Resource" id="StatAtLeast_2"]
+script = ExtResource("2")
+stat = &"days_played_streak"
+scope = 0
+value = 3
+
+[sub_resource type="Resource" id="AvatarReward_bruce_springsteen"]
+script = ExtResource("avatar_reward")
+avatar_id = &"bruce_springsteen"
+
+[sub_resource type="Resource" id="def_habitue"]
+script = ExtResource("3")
+id = &"habitue"
+name_key = "ACHIEVEMENT_HABITUE"
+desc_key = "ACHIEVEMENT_HABITUE_DESC"
+condition = SubResource("StatAtLeast_2")
+order = 1
+rewards = Array[ExtResource("6")]([SubResource("AvatarReward_bruce_springsteen")])
+
+[sub_resource type="Resource" id="StatAtLeast_3"]
+script = ExtResource("2")
+stat = &"matches_won"
+scope = 0
+value = 1
+
+[sub_resource type="Resource" id="AvatarReward_notorious_big"]
+script = ExtResource("avatar_reward")
+avatar_id = &"notorious_big"
+
+[sub_resource type="Resource" id="def_vincitore"]
+script = ExtResource("3")
+id = &"vincitore"
+name_key = "ACHIEVEMENT_VINCITORE"
+desc_key = "ACHIEVEMENT_VINCITORE_DESC"
+condition = SubResource("StatAtLeast_3")
+order = 2
+rewards = Array[ExtResource("6")]([SubResource("AvatarReward_notorious_big")])
+
+[sub_resource type="Resource" id="EventMatches_4"]
+script = ExtResource("4")
+stat = &"cards_right"
+year_max = 1959
+
+[sub_resource type="Resource" id="CardSkinReward_5"]
+script = ExtResource("5")
+skin_id = &"vintage"
+
+[sub_resource type="Resource" id="def_archeologo"]
+script = ExtResource("3")
+id = &"archeologo"
+name_key = "ACHIEVEMENT_ARCHEOLOGO"
+desc_key = "ACHIEVEMENT_ARCHEOLOGO_DESC"
+category = 1
+condition = SubResource("EventMatches_4")
+rewards = Array[ExtResource("6")]([SubResource("CardSkinReward_5")])
+
+[sub_resource type="Resource" id="EventMatches_6"]
+script = ExtResource("4")
+stat = &"cards_right"
+year_min = 2016
+
+[sub_resource type="Resource" id="def_nativo_digitale"]
+script = ExtResource("3")
+id = &"nativo_digitale"
+name_key = "ACHIEVEMENT_NATIVO_DIGITALE"
+desc_key = "ACHIEVEMENT_NATIVO_DIGITALE_DESC"
+category = 1
+condition = SubResource("EventMatches_6")
+order = 1
+
+[sub_resource type="Resource" id="StatAtLeast_7"]
+script = ExtResource("2")
+stat = &"cards_right"
+scope = 2
+value = 10
+
+[sub_resource type="Resource" id="def_orecchio_assoluto"]
+script = ExtResource("3")
+id = &"orecchio_assoluto"
+name_key = "ACHIEVEMENT_ORECCHIO_ASSOLUTO"
+desc_key = "ACHIEVEMENT_ORECCHIO_ASSOLUTO_DESC"
+category = 1
+condition = SubResource("StatAtLeast_7")
+order = 2
+
+[sub_resource type="Resource" id="EventMatches_8"]
+script = ExtResource("4")
+stat = &"cards_right"
+seconds_max = 3.0
+
+[sub_resource type="Resource" id="def_riflessi"]
+script = ExtResource("3")
+id = &"riflessi"
+name_key = "ACHIEVEMENT_RIFLESSI"
+desc_key = "ACHIEVEMENT_RIFLESSI_DESC"
+category = 1
+condition = SubResource("EventMatches_8")
+order = 3
+
+[sub_resource type="Resource" id="StatAtLeast_9"]
+script = ExtResource("2")
+stat = &"cards_right"
+scope = 0
+value = 100
+
+[sub_resource type="Resource" id="def_secolo_di_musica"]
+script = ExtResource("3")
+id = &"secolo_di_musica"
+name_key = "ACHIEVEMENT_SECOLO_DI_MUSICA"
+desc_key = "ACHIEVEMENT_SECOLO_DI_MUSICA_DESC"
+category = 1
+condition = SubResource("StatAtLeast_9")
+order = 4
+
+[sub_resource type="Resource" id="StatAtLeast_10"]
+script = ExtResource("2")
+stat = &"steals"
+scope = 0
+value = 1
+
+[sub_resource type="Resource" id="def_primo_furto"]
+script = ExtResource("3")
+id = &"primo_furto"
+name_key = "ACHIEVEMENT_PRIMO_FURTO"
+desc_key = "ACHIEVEMENT_PRIMO_FURTO_DESC"
+category = 2
+condition = SubResource("StatAtLeast_10")
+
+[sub_resource type="Resource" id="StatAtLeast_11"]
+script = ExtResource("2")
+stat = &"steals"
+scope = 1
+value = 3
+
+[sub_resource type="Resource" id="def_rapina_perfetta"]
+script = ExtResource("3")
+id = &"rapina_perfetta"
+name_key = "ACHIEVEMENT_RAPINA_PERFETTA"
+desc_key = "ACHIEVEMENT_RAPINA_PERFETTA_DESC"
+category = 2
+condition = SubResource("StatAtLeast_11")
+order = 1
+
+[sub_resource type="Resource" id="StatAtLeast_12"]
+script = ExtResource("2")
+stat = &"steals"
+scope = 0
+value = 25
+
+[sub_resource type="Resource" id="AvatarReward_slash"]
+script = ExtResource("avatar_reward")
+avatar_id = &"slash"
+
+[sub_resource type="Resource" id="def_ladro_seriale"]
+script = ExtResource("3")
+id = &"ladro_seriale"
+name_key = "ACHIEVEMENT_LADRO_SERIALE"
+desc_key = "ACHIEVEMENT_LADRO_SERIALE_DESC"
+category = 2
+condition = SubResource("StatAtLeast_12")
+order = 2
+rewards = Array[ExtResource("6")]([SubResource("AvatarReward_slash")])
+
+[sub_resource type="Resource" id="StatAtLeast_13"]
+script = ExtResource("2")
+stat = &"token_cap_reached"
+scope = 0
+value = 1
+
+[sub_resource type="Resource" id="AvatarReward_gene_simmons"]
+script = ExtResource("avatar_reward")
+avatar_id = &"gene_simmons"
+
+[sub_resource type="Resource" id="def_sold_out"]
+script = ExtResource("3")
+id = &"sold_out"
+name_key = "ACHIEVEMENT_SOLD_OUT"
+desc_key = "ACHIEVEMENT_SOLD_OUT_DESC"
+category = 3
+condition = SubResource("StatAtLeast_13")
+rewards = Array[ExtResource("6")]([SubResource("AvatarReward_gene_simmons")])
+
+[sub_resource type="Resource" id="StatAtLeast_14"]
+script = ExtResource("2")
+stat = &"tokens_spent"
+scope = 1
+value = 10
+
+[sub_resource type="Resource" id="def_spendaccione"]
+script = ExtResource("3")
+id = &"spendaccione"
+name_key = "ACHIEVEMENT_SPENDACCIONE"
+desc_key = "ACHIEVEMENT_SPENDACCIONE_DESC"
+category = 3
+condition = SubResource("StatAtLeast_14")
+order = 1
+
+[sub_resource type="Resource" id="StatAtMost_16"]
+script = ExtResource("8")
+stat = &"tokens_spent"
+scope = 1
+value = 0
+
+[sub_resource type="Resource" id="MatchEnd_15"]
+script = ExtResource("7")
+must_win = true
+checks = Array[ExtResource("2")]([SubResource("StatAtMost_16")])
+
+[sub_resource type="Resource" id="def_tutto_in_nero"]
+script = ExtResource("3")
+id = &"tutto_in_nero"
+name_key = "ACHIEVEMENT_TUTTO_IN_NERO"
+desc_key = "ACHIEVEMENT_TUTTO_IN_NERO_DESC"
+category = 3
+condition = SubResource("MatchEnd_15")
+order = 2
+
+[sub_resource type="Resource" id="StatAtMost_18"]
+script = ExtResource("8")
+stat = &"bets_placed"
+scope = 1
+value = 0
+
+[sub_resource type="Resource" id="MatchEnd_17"]
+script = ExtResource("7")
+must_win = true
+humans_min = 2
+checks = Array[ExtResource("2")]([SubResource("StatAtMost_18")])
+
+[sub_resource type="Resource" id="def_pacifista"]
+script = ExtResource("3")
+id = &"pacifista"
+name_key = "ACHIEVEMENT_PACIFISTA"
+desc_key = "ACHIEVEMENT_PACIFISTA_DESC"
+category = 3
+condition = SubResource("MatchEnd_17")
+order = 3
+
+[sub_resource type="Resource" id="CountDistinct_19"]
+script = ExtResource("9")
+base = &"matches_won"
+of = Array[StringName]([&"classic", &"enemychoice", &"timeattack", &"survival", &"teams", &"pro", &"sharedtimeline", &"musicquiz", &"musicabanda", &"introflash", &"answerround", &"handsort"])
+value = 12
+
+[sub_resource type="Resource" id="def_giro_del_mondo"]
+script = ExtResource("3")
+id = &"giro_del_mondo"
+name_key = "ACHIEVEMENT_GIRO_DEL_MONDO"
+desc_key = "ACHIEVEMENT_GIRO_DEL_MONDO_DESC"
+category = 4
+condition = SubResource("CountDistinct_19")
+
+[sub_resource type="Resource" id="StatAtLeast_20"]
+script = ExtResource("2")
+stat = &"rooms_hosted"
+scope = 0
+value = 1
+
+[sub_resource type="Resource" id="def_dj_di_casa"]
+script = ExtResource("3")
+id = &"dj_di_casa"
+name_key = "ACHIEVEMENT_DJ_DI_CASA"
+desc_key = "ACHIEVEMENT_DJ_DI_CASA_DESC"
+category = 5
+condition = SubResource("StatAtLeast_20")
+
+[sub_resource type="Resource" id="StatAtLeast_21"]
+script = ExtResource("2")
+stat = &"rooms_hosted"
+scope = 0
+value = 25
+
+[sub_resource type="Resource" id="def_dj_di_casa_25"]
+script = ExtResource("3")
+id = &"dj_di_casa_25"
+name_key = "ACHIEVEMENT_DJ_DI_CASA_25"
+desc_key = "ACHIEVEMENT_DJ_DI_CASA_25_DESC"
+category = 5
+condition = SubResource("StatAtLeast_21")
+order = 1
+
+[sub_resource type="Resource" id="MatchEnd_22"]
+script = ExtResource("7")
+must_win = true
+humans_min = 2
+
+[sub_resource type="Resource" id="def_in_compagnia"]
+script = ExtResource("3")
+id = &"in_compagnia"
+name_key = "ACHIEVEMENT_IN_COMPAGNIA"
+desc_key = "ACHIEVEMENT_IN_COMPAGNIA_DESC"
+category = 5
+condition = SubResource("MatchEnd_22")
+order = 2
+
+[sub_resource type="Resource" id="StatAtLeast_23"]
+script = ExtResource("2")
+stat = &"decks_built"
+scope = 0
+value = 1
+
+[sub_resource type="Resource" id="FoilSlotsReward_24"]
+script = ExtResource("10")
+extra_slots = 3
+
+[sub_resource type="Resource" id="FoilPatternReward_25"]
+script = ExtResource("11")
+pattern = 0
+
+[sub_resource type="Resource" id="def_mastro_selezionatore"]
+script = ExtResource("3")
+id = &"mastro_selezionatore"
+name_key = "ACHIEVEMENT_MASTRO_SELEZIONATORE"
+desc_key = "ACHIEVEMENT_MASTRO_SELEZIONATORE_DESC"
+category = 6
+condition = SubResource("StatAtLeast_23")
+rewards = Array[ExtResource("6")]([SubResource("FoilSlotsReward_24"), SubResource("FoilPatternReward_25")])
+
+[sub_resource type="Resource" id="StatAtLeast_26"]
+script = ExtResource("2")
+stat = &"timeouts"
+scope = 1
+value = 3
+
+[sub_resource type="Resource" id="def_fuori_tempo_massimo"]
+script = ExtResource("3")
+id = &"fuori_tempo_massimo"
+name_key = "ACHIEVEMENT_FUORI_TEMPO_MASSIMO"
+desc_key = "ACHIEVEMENT_FUORI_TEMPO_MASSIMO_DESC"
+category = 1
+secret = true
+condition = SubResource("StatAtLeast_26")
+order = 5
+
+[sub_resource type="Resource" id="MatchEnd_27"]
+script = ExtResource("7")
+hour_from = 3
+hour_to = 5
+
+[sub_resource type="Resource" id="AvatarReward_stevie_nicks"]
+script = ExtResource("avatar_reward")
+avatar_id = &"stevie_nicks"
+
+[sub_resource type="Resource" id="def_notturno"]
+script = ExtResource("3")
+id = &"notturno"
+name_key = "ACHIEVEMENT_NOTTURNO"
+desc_key = "ACHIEVEMENT_NOTTURNO_DESC"
+category = 5
+secret = true
+condition = SubResource("MatchEnd_27")
+order = 3
+rewards = Array[ExtResource("6")]([SubResource("AvatarReward_stevie_nicks")])
+
+[sub_resource type="Resource" id="CountDistinct_avatars"]
+script = ExtResource("9")
+base = &"avatar_wins"
+of = Array[StringName]([&"hippie_singer", &"elvis_presley", &"freddie_mercury", &"david_bowie", &"michael_jackson", &"john_lennon", &"bruce_springsteen", &"stevie_nicks", &"slash", &"gene_simmons", &"notorious_big"])
+value = 5
+
+[sub_resource type="Resource" id="def_camaleonte"]
+script = ExtResource("3")
+id = &"camaleonte"
+name_key = "ACHIEVEMENT_CAMALEONTE"
+desc_key = "ACHIEVEMENT_CAMALEONTE_DESC"
+category = 6
+condition = SubResource("CountDistinct_avatars")
+
+[sub_resource type="Resource" id="StatAtLeast_slash"]
+script = ExtResource("2")
+stat = &"avatar_matches@slash"
+scope = 0
+value = 10
+
+[sub_resource type="Resource" id="def_riff_infinito"]
+script = ExtResource("3")
+id = &"riff_infinito"
+name_key = "ACHIEVEMENT_RIFF_INFINITO"
+desc_key = "ACHIEVEMENT_RIFF_INFINITO_DESC"
+category = 6
+condition = SubResource("StatAtLeast_slash")
+
+[sub_resource type="Resource" id="StatAtLeast_daily"]
+script = ExtResource("2")
+stat = &"daily_avatar_wins"
+scope = 0
+value = 1
+
+[sub_resource type="Resource" id="def_musicista_del_giorno"]
+script = ExtResource("3")
+id = &"musicista_del_giorno"
+name_key = "ACHIEVEMENT_MUSICISTA_DEL_GIORNO"
+desc_key = "ACHIEVEMENT_MUSICISTA_DEL_GIORNO_DESC"
+category = 6
+condition = SubResource("StatAtLeast_daily")
+
+[sub_resource type="Resource" id="StatAtLeast_tutorials"]
+script = ExtResource("2")
+stat = &"tutorials_completed"
+scope = 0
+value = 25
+
+[sub_resource type="Resource" id="def_studente_modello"]
+script = ExtResource("3")
+id = &"studente_modello"
+name_key = "ACHIEVEMENT_STUDENTE_MODELLO"
+desc_key = "ACHIEVEMENT_STUDENTE_MODELLO_DESC"
+category = 0
+condition = SubResource("StatAtLeast_tutorials")
+
+[resource]
+script = ExtResource("12")
+achievements = Array[ExtResource("3")]([SubResource("def_prima_puntina"), SubResource("def_habitue"), SubResource("def_vincitore"), SubResource("def_archeologo"), SubResource("def_nativo_digitale"), SubResource("def_orecchio_assoluto"), SubResource("def_riflessi"), SubResource("def_secolo_di_musica"), SubResource("def_primo_furto"), SubResource("def_rapina_perfetta"), SubResource("def_ladro_seriale"), SubResource("def_sold_out"), SubResource("def_spendaccione"), SubResource("def_tutto_in_nero"), SubResource("def_pacifista"), SubResource("def_giro_del_mondo"), SubResource("def_dj_di_casa"), SubResource("def_dj_di_casa_25"), SubResource("def_in_compagnia"), SubResource("def_mastro_selezionatore"), SubResource("def_fuori_tempo_massimo"), SubResource("def_notturno"), SubResource("def_camaleonte"), SubResource("def_riff_infinito"), SubResource("def_musicista_del_giorno"), SubResource("def_studente_modello")])

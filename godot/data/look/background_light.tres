@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BackgroundColors" format=3 uid="uid://cqxnn2nh1qhg0"]
+
+[ext_resource type="Script" uid="uid://dxvm05afsgw74" path="res://data/models/BackgroundColors.gd" id="1_bg"]
+
+[resource]
+script = ExtResource("1_bg")
+shadow_opacity = 0.22
+halftone_intensity = 0.04
+outline_color = Color(0.12, 0.1, 0.16, 1)
+bg_pattern_opacity = 0.12800000608
+bg_pattern_color = Color(0.12, 0.095, 0.23, 1)
+bg_band_tint = 0.246000011685
+background_color = Color(0.88, 0.86, 0.82, 1)
+wedge_br_1 = Color(0.68, 0.58, 0.8, 1)
+wedge_br_2 = Color(0.55, 0.72, 0.62, 1)
+wedge_br_3 = Color(0.48, 0.72, 0.78, 1)
+wedge_br_4 = Color(0.85, 0.74, 0.42, 1)
+wedge_tl_1 = Color(0.68, 0.58, 0.8, 1)
+wedge_tl_2 = Color(0.48, 0.72, 0.78, 1)
+wedge_tr_1 = Color(0.55, 0.72, 0.62, 1)
+wedge_tr_2 = Color(0.72, 0.66, 0.78, 1)
+wedge_bl_1 = Color(0.48, 0.72, 0.78, 1)
+wedge_bl_2 = Color(0.55, 0.72, 0.62, 1)
+wedge_left = Color(0.72, 0.66, 0.78, 1)
+wedge_right = Color(0.72, 0.66, 0.78, 1)

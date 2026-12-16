@@ -1,0 +1,309 @@
+[gd_scene format=3 uid="uid://c7tqr1d0sre6t"]
+
+[ext_resource type="Script" uid="uid://crntoastsoaxm" path="res://scenes/app/LobbyScene.gd" id="1_lobby"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MusicBackground.tscn" id="2_music_bg"]
+[ext_resource type="Material" uid="uid://bgemq1jtogkkw" path="res://assets/materials/bg_mat.tres" id="3_tsbh5"]
+[ext_resource type="Texture2D" path="res://assets/textures/logo_musicster.svg" id="4_logo"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icons/settings.svg" id="6_settings_icon"]
+[ext_resource type="Script" path="res://scenes/ui/components/FloatSway.gd" id="pm_sway"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/AvatarSticker.tscn" id="99_sticker"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/AvatarCameo.tscn" id="98_cameo"]
+
+[node name="LobbyScene" type="Control" unique_id=1147965666]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 2
+script = ExtResource("1_lobby")
+
+[node name="MusicBackground" parent="." unique_id=1806152259 instance=ExtResource("2_music_bg")]
+material = ExtResource("3_tsbh5")
+layout_mode = 1
+
+[node name="Cameo" parent="." instance=ExtResource("98_cameo")]
+layout_mode = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1185781463]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1749792565]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="TitleBox" type="Control" parent="CenterContainer/VBoxContainer" unique_id=1902456290]
+custom_minimum_size = Vector2(1020, 226)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="LogoTexture" type="TextureRect" parent="CenterContainer/VBoxContainer/TitleBox" unique_id=677267034]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SubtitleBadge" type="PanelContainer" parent="CenterContainer/VBoxContainer" unique_id=1920001041]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_type_variation = &"Badge"
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/VBoxContainer/SubtitleBadge" unique_id=106121200]
+layout_mode = 2
+theme_type_variation = &"LabelSubheading"
+text = "LOBBY_SUBTITLE"
+horizontal_alignment = 1
+
+[node name="HeaderButtonsSpacer" type="Control" parent="CenterContainer/VBoxContainer" unique_id=1894401201]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ButtonsContainer" type="VBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=432051424]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="SinglePlayerButton" type="Button" parent="CenterContainer/VBoxContainer/ButtonsContainer" unique_id=1061791450]
+custom_minimum_size = Vector2(450, 64)
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../PlayButton")
+theme_type_variation = &"ActionGo"
+text = "BTN_SINGLE_PLAYER"
+
+[node name="PlayButton" type="Button" parent="CenterContainer/VBoxContainer/ButtonsContainer" unique_id=675707466]
+custom_minimum_size = Vector2(450, 64)
+layout_mode = 2
+focus_neighbor_top = NodePath("../SinglePlayerButton")
+focus_neighbor_bottom = NodePath("../CollectionButton")
+theme_type_variation = &"ActionPrimary"
+text = "BTN_MULTIPLAYER"
+
+[node name="CollectionButton" type="Button" parent="CenterContainer/VBoxContainer/ButtonsContainer" unique_id=1719360314]
+custom_minimum_size = Vector2(450, 64)
+layout_mode = 2
+focus_neighbor_top = NodePath("../PlayButton")
+focus_neighbor_bottom = NodePath("../SettingsButton")
+theme_type_variation = &"ActionDanger"
+text = "BTN_DECKS"
+
+[node name="SettingsButton" type="Button" parent="CenterContainer/VBoxContainer/ButtonsContainer" unique_id=1233139833]
+custom_minimum_size = Vector2(450, 64)
+layout_mode = 2
+focus_neighbor_top = NodePath("../CollectionButton")
+theme_type_variation = &"ActionSecondary"
+text = "BTN_SETTINGS"
+
+[node name="CassetteProfile" type="Control" parent="." unique_id=1057920687]
+custom_minimum_size = Vector2(360, 96)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 60.0
+offset_top = -146.0
+offset_right = 420.0
+offset_bottom = -50.0
+grow_vertical = 0
+pivot_offset = Vector2(180, 48)
+mouse_filter = 2
+
+[node name="CassetteBody" type="PanelContainer" parent="CassetteProfile" unique_id=2116941660]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"CassetteChassis"
+
+[node name="MarginContainer" type="MarginContainer" parent="CassetteProfile/CassetteBody" unique_id=1463495428]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 4
+
+[node name="ProfileRow" type="HBoxContainer" parent="CassetteProfile/CassetteBody/MarginContainer" unique_id=1907783782]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="AvatarButton" type="Button" parent="CassetteProfile/CassetteBody/MarginContainer/ProfileRow" unique_id=1907783783]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "LOBBY_AVATAR_HINT"
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="Avatar" parent="CassetteProfile/CassetteBody/MarginContainer/ProfileRow/AvatarButton" unique_id=1907783784 instance=ExtResource("99_sticker")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+overflow = 2.3
+
+[node name="RightColumn" type="VBoxContainer" parent="CassetteProfile/CassetteBody/MarginContainer/ProfileRow" unique_id=1907783785]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderRow" type="HBoxContainer" parent="CassetteProfile/CassetteBody/MarginContainer/ProfileRow/RightColumn" unique_id=1907783786]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ProfileKicker" type="Label" parent="CassetteProfile/CassetteBody/MarginContainer/ProfileRow/RightColumn/HeaderRow" unique_id=1907783787]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ModalKicker"
+text = "IL TUO NOME"
+
+[node name="EditHint" type="Label" parent="CassetteProfile/CassetteBody/MarginContainer/ProfileRow/RightColumn/HeaderRow" unique_id=1907783788]
+layout_mode = 2
+theme_type_variation = &"FieldHint"
+text = "COLLECTION_EDIT"
+
+[node name="PlayerNameInput" type="LineEdit" parent="CassetteProfile/CassetteBody/MarginContainer/ProfileRow/RightColumn" unique_id=1273537639]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_type_variation = &"NameField"
+text = "Dr. GanjaWeed"
+placeholder_text = "LOBBY_PLAYER_NAME_PLACEHOLDER"
+max_length = 24
+select_all_on_focus = true
+
+[node name="ProntoSticker" type="PanelContainer" parent="CassetteProfile" unique_id=2110205911]
+visible = false
+layout_mode = 0
+offset_left = -16.0
+offset_top = -18.0
+offset_right = 76.0
+offset_bottom = 12.0
+rotation = -0.0872665
+pivot_offset = Vector2(46, 15)
+mouse_filter = 2
+theme_type_variation = &"CassetteSticker"
+
+[node name="ProntoLabel" type="Label" parent="CassetteProfile/ProntoSticker" unique_id=1427081510]
+layout_mode = 2
+theme_type_variation = &"LabelOnAccent"
+text = "LOBBY_READY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FooterButtons" type="HBoxContainer" parent="." unique_id=732616015]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -424.0
+offset_top = -102.0
+offset_right = -60.0
+offset_bottom = -50.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="AchievementsButton" type="Button" parent="FooterButtons"]
+custom_minimum_size = Vector2(150, 52)
+layout_mode = 2
+theme_type_variation = &"ActionSecondary"
+text = "ACHIEVEMENTS_BUTTON"
+
+[node name="QuitButton" type="Button" parent="FooterButtons" unique_id=1451132789]
+custom_minimum_size = Vector2(110, 52)
+layout_mode = 2
+theme_type_variation = &"ActionSecondary"
+text = "BTN_QUIT"
+
+[node name="QuickSettingsButton" type="Button" parent="FooterButtons" unique_id=1175549335]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+theme_type_variation = &"ActionGo"
+icon = ExtResource("6_settings_icon")
+icon_alignment = 1
+
+[node name="TopRightControls" type="HBoxContainer" parent="." unique_id=1760550424]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -300.0
+offset_top = 24.0
+offset_right = -36.0
+offset_bottom = 66.0
+grow_horizontal = 0
+theme_override_constants/separation = 18
+alignment = 2
+
+[node name="VersionLabel" type="Label" parent="TopRightControls" unique_id=184430713]
+layout_mode = 2
+theme_type_variation = &"LabelMuted"
+vertical_alignment = 1
+
+[node name="LogoSway" type="Node" parent="CenterContainer/VBoxContainer/TitleBox/LogoTexture"]
+script = ExtResource("pm_sway")
+rotation_amplitude = 0.85
+rotation_speed = 0.95
+x_amplitude = 1.2
+x_speed = 0.8
+x_phase = 1.5708
+y_amplitude = 2.5
+y_speed = 1.3
+
+[node name="BadgeSway" type="Node" parent="CenterContainer/VBoxContainer/SubtitleBadge"]
+script = ExtResource("pm_sway")
+rotation_amplitude = 0.35
+rotation_speed = 1.2
+rotation_phase = 1.5708
+rotation_offset = 0.8
+
+[node name="StickerSway" type="Node" parent="CassetteProfile/ProntoSticker"]
+script = ExtResource("pm_sway")
+rotation_amplitude = 0.75
+rotation_speed = 2.2
+rotation_offset = -5.0
+y_amplitude = 2.0
+y_speed = 2.2
+
+[node name="ProfileSway" type="Node" parent="CassetteProfile"]
+script = ExtResource("pm_sway")
+rotation_amplitude = 0.25
+rotation_speed = 1.1

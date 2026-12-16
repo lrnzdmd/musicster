@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CardFoilProfile" format=3 uid="uid://bbcgteb64k08y"]
+
+[ext_resource type="Script" uid="uid://ceg5vgs4we03x" path="res://data/models/CardFoilProfile.gd" id="1_cqv41"]
+
+[resource]
+resource_name = "8 - Gold Star Glitter"
+script = ExtResource("1_cqv41")
+pattern = 8
+intensity = 1.25
+sparkle = 2.2
+pattern_speed = 0.4
+shimmer_speed = 0.4
+paper_foil = 0.7
+wedge_foil = 1.2
+banner_foil = 1.0
+art_foil = 0.8
+rim_foil = 1.0
+text_foil = 1.25
+over_glint = 0.85
+blend_mode = 1
+foil_tint = Color(1, 0.92, 0.68, 1)
+glint_color = Color(1, 0.94, 0.68, 1)

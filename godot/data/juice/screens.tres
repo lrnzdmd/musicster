@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="ScreenJuice" format=3 uid="uid://bpt5vws6jjj1o"]
+
+[ext_resource type="Script" uid="uid://be1ir15gliq3y" path="res://data/models/juice/ScreenJuice.gd" id="1_screen"]
+
+[resource]
+script = ExtResource("1_screen")

@@ -1,0 +1,4 @@
+[gd_resource type="SystemFont" format=3 uid="uid://bjljfhgq66aii"]
+
+[resource]
+font_names = PackedStringArray("Hiragino Sans", "Yu Gothic", "Meiryo", "MS Gothic", "Noto Sans CJK JP", "Noto Sans JP", "Source Han Sans JP", "sans-serif")

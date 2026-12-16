@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/components/AvatarCameo.gd" id="1_cameo"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/AvatarSticker.tscn" id="2_sticker"]
+
+[node name="AvatarCameo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_cameo")
+
+[node name="Sticker" parent="." instance=ExtResource("2_sticker")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_top = 560.0
+offset_right = 180.0
+offset_bottom = 740.0
+overflow = 1.6

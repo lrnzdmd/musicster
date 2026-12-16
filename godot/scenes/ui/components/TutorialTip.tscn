@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/components/TutorialTip.gd" id="1_tip"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/AvatarSticker.tscn" id="2_sticker"]
+
+[node name="TutorialTip" type="PanelContainer"]
+offset_left = 32.0
+offset_top = 110.0
+offset_right = 472.0
+offset_bottom = 210.0
+mouse_filter = 2
+theme_type_variation = &"TutorialBubble"
+script = ExtResource("1_tip")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="HBox" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Avatar" parent="MarginContainer/HBox" instance=ExtResource("2_sticker")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+overflow = 1.6
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/HBox/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TutorialBubbleTitle"
+text = "SUGGERIMENTO"
+
+[node name="BodyLabel" type="Label" parent="MarginContainer/HBox/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TutorialBubbleText"
+text = "Questo è un suggerimento di gioco."
+autowrap_mode = 2

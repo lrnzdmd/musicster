@@ -1,0 +1,12 @@
+{
+  "TurnIndexLabel": "LabelTurnIndex",
+  "ActivePlayerLabel": "LabelOnAccent",
+  "CardCountLabel": "LabelOnAccent",
+  "TokenLabel": "LabelGold",
+  "MenuButton": "ActionSecondary",
+  "TimelineOwnerLabel": "LabelBodyLarge",
+  "GuessButton": "ActionGuess",
+  "SkipButton": "ActionSkip",
+  "TradeButton": "ActionTrade",
+  "RecallButton": "ActionRecall"
+}

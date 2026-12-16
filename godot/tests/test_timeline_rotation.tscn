@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://test_timeline_rot"]
+
+[ext_resource type="Script" path="res://tests/test_timeline_rotation.gd" id="1_trot"]
+
+[node name="TestTimelineRotation" type="Node"]
+script = ExtResource("1_trot")

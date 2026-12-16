@@ -1,0 +1,182 @@
+[gd_resource type="Resource" script_class="CardLook" format=3 uid="uid://c6w0bmj2bg023"]
+
+[ext_resource type="Script" uid="uid://btexe08w48adv" path="res://data/models/CardLook.gd" id="1_look"]
+[ext_resource type="Shader" uid="uid://cwj7u87ki4hak" path="res://assets/shaders/card_front_vintage.gdshader" id="2_front"]
+[ext_resource type="Shader" uid="uid://pbegc46qist1" path="res://assets/shaders/card_back_vintage.gdshader" id="3_back"]
+[ext_resource type="Script" uid="uid://075qlnpeis4j" path="res://data/models/CardTextStyle.gd" id="4_style"]
+[ext_resource type="Resource" uid="uid://l5xxhf8jqgme" path="res://data/card_foil/0_rainbow_sheen.tres" id="4_sxlyv"]
+[ext_resource type="Script" uid="uid://ceg5vgs4we03x" path="res://data/models/CardFoilProfile.gd" id="5_foil"]
+[ext_resource type="Resource" uid="uid://cpgo8fvyn48yv" path="res://data/card_foil/1_cosmos_galaxy.tres" id="5_kemjq"]
+[ext_resource type="Resource" uid="uid://dyqrr53mob1cn" path="res://data/card_foil/2_secret_prismatic.tres" id="6_kywb7"]
+[ext_resource type="Resource" uid="uid://ra55qcrrix2e" path="res://data/card_foil/3_starlight_crosshatch.tres" id="7_7l0ev"]
+[ext_resource type="Resource" uid="uid://dlnukaq4ypg1b" path="res://data/card_foil/4_etched_relief.tres" id="8_hrq12"]
+[ext_resource type="Resource" uid="uid://p5fnlsbfyfrn" path="res://data/card_foil/5_reverse_pillar.tres" id="9_bjhgk"]
+[ext_resource type="Resource" uid="uid://ppojl5d7g7ve" path="res://data/card_foil/6_ghost_ethereal.tres" id="10_ybi8b"]
+[ext_resource type="Resource" uid="uid://bsflvsp2lkxs0" path="res://data/card_foil/7_mosaic_duel.tres" id="11_5ssxq"]
+[ext_resource type="Resource" uid="uid://bbcgteb64k08y" path="res://data/card_foil/8_gold_star_glitter.tres" id="12_o84hy"]
+[ext_resource type="Resource" uid="uid://m443beao0t2j" path="res://data/card_foil/9_oil_slick_raised.tres" id="13_wysnc"]
+
+[sub_resource type="Resource" id="Style_artist"]
+script = ExtResource("4_style")
+font_size = 17
+font_color = Color(0.16862746, 0.16470589, 0.14901961, 1)
+
+[sub_resource type="ShaderMaterial" id="Mat_back"]
+shader = ExtResource("3_back")
+shader_parameter/corner_radius = 16.0
+shader_parameter/paper_seed = 3.7
+shader_parameter/wear_amount = 1.1
+shader_parameter/ink_wear = 0.55
+shader_parameter/grain_strength = 0.5
+shader_parameter/crack_strength = 0.5
+shader_parameter/crease_strength = 0.5
+shader_parameter/paper_ivory = Color(0.925, 0.878, 0.757, 1)
+shader_parameter/paper_beige = Color(0.855, 0.769, 0.616, 1)
+shader_parameter/paper_ochre = Color(0.8, 0.64, 0.34, 1)
+shader_parameter/paper_cream = Color(0.96, 0.925, 0.83, 1)
+shader_parameter/edge_tan = Color(0.741, 0.525, 0.298, 1)
+shader_parameter/ink_brick = Color(0.686, 0.231, 0.141, 1)
+shader_parameter/ink_orange = Color(0.824, 0.404, 0.145, 1)
+shader_parameter/ink_mustard = Color(0.808, 0.62, 0.157, 1)
+shader_parameter/ink_teal = Color(0.145, 0.38, 0.392, 1)
+
+[sub_resource type="ShaderMaterial" id="Mat_front"]
+shader = ExtResource("2_front")
+shader_parameter/corner_radius = 16.0
+shader_parameter/paper_seed = 3.7
+shader_parameter/note_pip_rect = Vector4(0, 0, 0, 0)
+shader_parameter/verdict_blend = 0.0
+shader_parameter/verdict_mode = 0
+shader_parameter/hover_glow = 0.0
+shader_parameter/frame_rect = Vector4(0, 0, 0, 0)
+shader_parameter/frame_thickness = 10.71
+shader_parameter/wear_amount = 1.1
+shader_parameter/ink_wear = 0.55
+shader_parameter/grain_strength = 0.5
+shader_parameter/crack_strength = 0.5
+shader_parameter/crease_strength = 0.5
+shader_parameter/paper_ivory = Color(0.925, 0.878, 0.757, 1)
+shader_parameter/paper_beige = Color(0.855, 0.769, 0.616, 1)
+shader_parameter/paper_ochre = Color(0.8, 0.64, 0.34, 1)
+shader_parameter/paper_cream = Color(0.96, 0.925, 0.83, 1)
+shader_parameter/edge_tan = Color(0.741, 0.525, 0.298, 1)
+shader_parameter/overlay_pass = false
+shader_parameter/badge_ring_width = 6.0
+shader_parameter/frame_line_width = 7.14
+shader_parameter/frame_outer_color = Color(0.651, 0.227, 0.18, 1)
+shader_parameter/frame_inner_color = Color(0.122, 0.435, 0.42, 1)
+shader_parameter/frame_outer_radius = 17.86
+shader_parameter/frame_inner_radius = 14.29
+shader_parameter/cover_wear = 0.35
+shader_parameter/cover_corner_radius = 4.0
+shader_parameter/note_ink_color = Color(0.12, 0.12, 0.12, 1)
+shader_parameter/verdict_ok_color = Color(0.18, 0.78, 0.34, 1)
+shader_parameter/verdict_ko_color = Color(0.91, 0.22, 0.27, 1)
+shader_parameter/hover_rim_color = Color(1, 0.85, 0.2, 1)
+shader_parameter/hover_rim_thickness = 7.0
+shader_parameter/draw_stripes = true
+shader_parameter/stripe_width = 26.0
+shader_parameter/stripe_red = Color(0.729, 0.2, 0.133, 1)
+shader_parameter/stripe_orange = Color(0.851, 0.435, 0.141, 1)
+shader_parameter/stripe_mustard = Color(0.839, 0.667, 0.2, 1)
+shader_parameter/stripe_teal = Color(0.176, 0.427, 0.51, 1)
+shader_parameter/stripe_navy = Color(0.114, 0.2, 0.322, 1)
+
+[sub_resource type="Resource" id="Style_title"]
+script = ExtResource("4_style")
+font_size = 14
+font_color = Color(0.23529412, 0.2, 0.15686275, 1)
+
+[sub_resource type="ShaderMaterial" id="Mat_wear"]
+shader = ExtResource("2_front")
+shader_parameter/corner_radius = 16.0
+shader_parameter/paper_seed = 3.7
+shader_parameter/card_size = Vector2(140, 210)
+shader_parameter/cover_rect = Vector4(-1, -1, 0, 0)
+shader_parameter/has_cover = false
+shader_parameter/note_pip_rect = Vector4(0, 0, 0, 0)
+shader_parameter/verdict_blend = 0.0
+shader_parameter/verdict_mode = 0
+shader_parameter/hover_glow = 0.0
+shader_parameter/frame_rect = Vector4(0, 0, 0, 0)
+shader_parameter/frame_thickness = 10.71
+shader_parameter/badge_rect = Vector4(0, 0, 0, 0)
+shader_parameter/badge_color = Color(0.94, 0.89, 0.78, 1)
+shader_parameter/wear_amount = 1.1
+shader_parameter/ink_wear = 0.32
+shader_parameter/grain_strength = 0.5
+shader_parameter/crack_strength = 0.5
+shader_parameter/crease_strength = 0.5
+shader_parameter/paper_ivory = Color(0.925, 0.878, 0.757, 1)
+shader_parameter/paper_beige = Color(0.855, 0.769, 0.616, 1)
+shader_parameter/paper_ochre = Color(0.8, 0.64, 0.34, 1)
+shader_parameter/paper_cream = Color(0.96, 0.925, 0.83, 1)
+shader_parameter/edge_tan = Color(0.741, 0.525, 0.298, 1)
+shader_parameter/overlay_pass = true
+shader_parameter/badge_ring_width = 6.0
+shader_parameter/frame_line_width = 7.14
+shader_parameter/frame_outer_color = Color(0.651, 0.227, 0.18, 1)
+shader_parameter/frame_inner_color = Color(0.122, 0.435, 0.42, 1)
+shader_parameter/frame_outer_radius = 17.86
+shader_parameter/frame_inner_radius = 14.29
+shader_parameter/cover_wear = 0.35
+shader_parameter/cover_corner_radius = 4.0
+shader_parameter/note_ink_color = Color(0.12, 0.12, 0.12, 1)
+shader_parameter/verdict_ok_color = Color(0.18, 0.78, 0.34, 1)
+shader_parameter/verdict_ko_color = Color(0.91, 0.22, 0.27, 1)
+shader_parameter/hover_rim_color = Color(1, 0.85, 0.2, 1)
+shader_parameter/hover_rim_thickness = 7.0
+shader_parameter/draw_stripes = true
+shader_parameter/stripe_width = 26.0
+shader_parameter/stripe_red = Color(0.729, 0.2, 0.133, 1)
+shader_parameter/stripe_orange = Color(0.851, 0.435, 0.141, 1)
+shader_parameter/stripe_mustard = Color(0.839, 0.667, 0.2, 1)
+shader_parameter/stripe_teal = Color(0.176, 0.427, 0.51, 1)
+shader_parameter/stripe_navy = Color(0.114, 0.2, 0.322, 1)
+shader_parameter/foil_active = false
+shader_parameter/foil_pattern = 0
+shader_parameter/foil_intensity = 1.0
+shader_parameter/sparkle_intensity = 1.0
+shader_parameter/pattern_scale = 1.0
+shader_parameter/pattern_speed = 0.5
+shader_parameter/shimmer_speed = 0.5
+shader_parameter/foil_blend_mode = 0
+shader_parameter/foil_tint = Color(1, 1, 1, 1)
+shader_parameter/glint_color = Color(1, 0.96, 0.82, 1)
+shader_parameter/rainbow_saturation = 1.0
+shader_parameter/foil_contrast = 1.2
+shader_parameter/foil_paper_weight = 0.25
+shader_parameter/foil_wedge_weight = 0.85
+shader_parameter/foil_banner_weight = 0.55
+shader_parameter/foil_art_weight = 1.0
+shader_parameter/foil_rim_weight = 0.0
+shader_parameter/foil_over_glint = 0.25
+shader_parameter/card_tilt = 0.0
+shader_parameter/motion_offset = Vector2(0, 0)
+shader_parameter/light_pos = Vector2(0.5, 0.35)
+shader_parameter/custom_time = 0.0
+
+[sub_resource type="Resource" id="Style_year"]
+script = ExtResource("4_style")
+font_size = 28
+font_color = Color(0.16862746, 0.16470589, 0.14901961, 1)
+
+[resource]
+script = ExtResource("1_look")
+front_material = SubResource("Mat_front")
+back_material = SubResource("Mat_back")
+wear_material = SubResource("Mat_wear")
+cover_rect = Rect2(30, 130, 440, 440)
+note_pip_rect = Rect2(410.71, 25, 53.57, 67.86)
+year_banner_rect = Rect2(35.71, 2, 367.86, 132.14)
+year_text_rect = Rect2(35.71, 2, 367.86, 132.14)
+year_v_align = 0
+genre_badge_rect = Rect2(368, 468, 78, 78)
+genre_badge_color = Color(0.94, 0.89, 0.78, 1)
+genre_icon_color = Color(0.12, 0.12, 0.12, 1)
+genre_icon_inset = 12.0
+year_style = SubResource("Style_year")
+title_style = SubResource("Style_title")
+artist_style = SubResource("Style_artist")
+default_foil_enabled = true
+foil_presets = Array[ExtResource("5_foil")]([ExtResource("4_sxlyv"), ExtResource("5_kemjq"), ExtResource("6_kywb7"), ExtResource("7_7l0ev"), ExtResource("8_hrq12"), ExtResource("9_bjhgk"), ExtResource("10_ybi8b"), ExtResource("11_5ssxq"), ExtResource("12_o84hy"), ExtResource("13_wysnc")])

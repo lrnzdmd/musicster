@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/components/HandOrderChip.gd" id="1_chip"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/VerdictMark.tscn" id="2_mark"]
+
+[node name="HandOrderChip" type="PanelContainer"]
+size_flags_vertical = 4
+theme_type_variation = &"YearChip"
+script = ExtResource("1_chip")
+
+[node name="HBox" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Text" type="Label" parent="HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"YearChipText"
+text = "?"
+horizontal_alignment = 1
+
+[node name="Mark" parent="HBox" instance=ExtResource("2_mark")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4

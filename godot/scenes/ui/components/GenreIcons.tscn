@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/components/GenreIcons.gd" id="1_icons"]
+
+[node name="GenreIcons" type="HBoxContainer"]
+size_flags_vertical = 4
+theme_override_constants/separation = 2
+script = ExtResource("1_icons")
+
+[node name="Head" type="TextureRect" parent="."]
+unique_name_in_owner = true
+texture_filter = 4
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Second" type="TextureRect" parent="."]
+unique_name_in_owner = true
+texture_filter = 4
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5

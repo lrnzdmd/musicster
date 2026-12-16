@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://game_rules_modal_01"]
+
+[ext_resource type="Script" path="res://scenes/overlays/GameRulesModal.gd" id="1_rules_modal"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ModalHeader.tscn" id="2_header"]
+[ext_resource type="Script" path="res://scenes/ui/CornerMarks.gd" id="3_marks"]
+
+[node name="GameRulesModal" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rules_modal")
+size_class = 4
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_type_variation = &"ModalShell"
+
+[node name="CornerMarks" type="Control" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"CornerMarks"
+script = ExtResource("3_marks")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 32
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Header" parent="CenterContainer/PanelContainer/MarginContainer/VBox" instance=ExtResource("2_header")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "RULES_TITLE"
+
+[node name="ReadOnlyChip" type="PanelContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"ChipPause"
+
+[node name="ReadOnlyText" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox/ReadOnlyChip"]
+layout_mode = 2
+theme_type_variation = &"ChipTextLight"
+text = "RULES_READ_ONLY"
+
+[node name="RulesScroll" type="ScrollContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="RulesVBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/RulesScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 22
+
+[node name="ActionsHBox" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ResetButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/ActionsHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 52)
+layout_mode = 2
+theme_type_variation = &"ActionSecondary"
+text = "RULES_DEFAULTS"
+
+[node name="TutorialButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/ActionsHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 52)
+layout_mode = 2
+theme_type_variation = &"ActionSecondary"
+text = "TUTORIAL_HOW_TO_PLAY"
+
+[node name="Spacer" type="Control" parent="CenterContainer/PanelContainer/MarginContainer/VBox/ActionsHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="CancelButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/ActionsHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 52)
+layout_mode = 2
+theme_type_variation = &"ActionSecondary"
+text = "RULES_CANCEL"
+
+[node name="ConfirmButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/ActionsHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 52)
+layout_mode = 2
+theme_type_variation = &"ActionPrimary"
+text = "RULES_CONFIRM"

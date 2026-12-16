@@ -1,0 +1,217 @@
+[gd_resource type="Resource" script_class="AvatarCatalog" format=3]
+
+[ext_resource type="Script" path="res://data/models/AvatarCatalog.gd" id="1_catalog"]
+[ext_resource type="Script" path="res://data/models/AvatarDef.gd" id="2_avatar"]
+[ext_resource type="Texture2D" path="res://assets/avatars/hippie_singer/hippie_singer_01_standing_guitar.png" id="3_hippie_singer"]
+[ext_resource type="Texture2D" path="res://assets/avatars/hippie_singer/hippie_singer_02_jumping_acoustic.png" id="4_hippie_singer"]
+[ext_resource type="Texture2D" path="res://assets/avatars/hippie_singer/hippie_singer_03_pointing_sing.png" id="5_hippie_singer"]
+[ext_resource type="Texture2D" path="res://assets/avatars/hippie_singer/hippie_singer_04_kneeling_solo.png" id="6_hippie_singer"]
+[ext_resource type="Texture2D" path="res://assets/avatars/elvis_presley/elvis_presley_01_standing_guitar.png" id="7_elvis_presley"]
+[ext_resource type="Texture2D" path="res://assets/avatars/elvis_presley/elvis_presley_02_jumping_solo.png" id="8_elvis_presley"]
+[ext_resource type="Texture2D" path="res://assets/avatars/elvis_presley/elvis_presley_03_pointing_sing.png" id="9_elvis_presley"]
+[ext_resource type="Texture2D" path="res://assets/avatars/elvis_presley/elvis_presley_04_kneeling_pose.png" id="10_elvis_presley"]
+[ext_resource type="Texture2D" path="res://assets/avatars/freddie_mercury/freddie_mercury_01_standing_idle.png" id="11_freddie_mercury"]
+[ext_resource type="Texture2D" path="res://assets/avatars/freddie_mercury/freddie_mercury_02_jumping_fist.png" id="12_freddie_mercury"]
+[ext_resource type="Texture2D" path="res://assets/avatars/freddie_mercury/freddie_mercury_03_pointing_pose.png" id="13_freddie_mercury"]
+[ext_resource type="Texture2D" path="res://assets/avatars/freddie_mercury/freddie_mercury_04_kneeling_mic_stand.png" id="14_freddie_mercury"]
+[ext_resource type="Texture2D" path="res://assets/avatars/david_bowie/david_bowie_01_standing_idle.png" id="15_david_bowie"]
+[ext_resource type="Texture2D" path="res://assets/avatars/david_bowie/david_bowie_02_jumping_solo.png" id="16_david_bowie"]
+[ext_resource type="Texture2D" path="res://assets/avatars/david_bowie/david_bowie_03_pointing_rock.png" id="17_david_bowie"]
+[ext_resource type="Texture2D" path="res://assets/avatars/david_bowie/david_bowie_04_kneeling_slide.png" id="18_david_bowie"]
+[ext_resource type="Texture2D" path="res://assets/avatars/michael_jackson/michael_jackson_01_standing_idle.png" id="19_michael_jackson"]
+[ext_resource type="Texture2D" path="res://assets/avatars/michael_jackson/michael_jackson_02_jumping_dance.png" id="20_michael_jackson"]
+[ext_resource type="Texture2D" path="res://assets/avatars/michael_jackson/michael_jackson_03_pointing_pose.png" id="21_michael_jackson"]
+[ext_resource type="Texture2D" path="res://assets/avatars/michael_jackson/michael_jackson_04_kneeling_finish.png" id="22_michael_jackson"]
+[ext_resource type="Texture2D" path="res://assets/avatars/john_lennon/john_lennon_01_standing_sgt_pepper.png" id="23_john_lennon"]
+[ext_resource type="Texture2D" path="res://assets/avatars/john_lennon/john_lennon_02_jumping_solo.png" id="24_john_lennon"]
+[ext_resource type="Texture2D" path="res://assets/avatars/john_lennon/john_lennon_03_pointing_guitar.png" id="25_john_lennon"]
+[ext_resource type="Texture2D" path="res://assets/avatars/john_lennon/john_lennon_04_kneeling_mic_stand.png" id="26_john_lennon"]
+[ext_resource type="Texture2D" path="res://assets/avatars/bruce_springsteen/bruce_springsteen_01_standing_guitar.png" id="27_bruce_springsteen"]
+[ext_resource type="Texture2D" path="res://assets/avatars/bruce_springsteen/bruce_springsteen_02_jumping_solo.png" id="28_bruce_springsteen"]
+[ext_resource type="Texture2D" path="res://assets/avatars/bruce_springsteen/bruce_springsteen_03_pointing_guitar.png" id="29_bruce_springsteen"]
+[ext_resource type="Texture2D" path="res://assets/avatars/bruce_springsteen/bruce_springsteen_04_kneeling_guitar.png" id="30_bruce_springsteen"]
+[ext_resource type="Texture2D" path="res://assets/avatars/stevie_nicks/stevie_nicks_01_standing_top_hat.png" id="31_stevie_nicks"]
+[ext_resource type="Texture2D" path="res://assets/avatars/stevie_nicks/stevie_nicks_02_floating_shawl.png" id="32_stevie_nicks"]
+[ext_resource type="Texture2D" path="res://assets/avatars/stevie_nicks/stevie_nicks_03_pointing_tambourine.png" id="33_stevie_nicks"]
+[ext_resource type="Texture2D" path="res://assets/avatars/stevie_nicks/stevie_nicks_04_kneeling_mic_stand.png" id="34_stevie_nicks"]
+[ext_resource type="Texture2D" path="res://assets/avatars/slash/slash_01_standing_les_paul.png" id="35_slash"]
+[ext_resource type="Texture2D" path="res://assets/avatars/slash/slash_02_jumping_strut.png" id="36_slash"]
+[ext_resource type="Texture2D" path="res://assets/avatars/slash/slash_03_monitor_foot_solo.png" id="37_slash"]
+[ext_resource type="Texture2D" path="res://assets/avatars/slash/slash_04_kneeling_power_solo.png" id="38_slash"]
+[ext_resource type="Texture2D" path="res://assets/avatars/gene_simmons/gene_simmons_01_standing_axe_bass.png" id="39_gene_simmons"]
+[ext_resource type="Texture2D" path="res://assets/avatars/gene_simmons/gene_simmons_02_jumping_solo.png" id="40_gene_simmons"]
+[ext_resource type="Texture2D" path="res://assets/avatars/gene_simmons/gene_simmons_03_pointing_tongue.png" id="41_gene_simmons"]
+[ext_resource type="Texture2D" path="res://assets/avatars/gene_simmons/gene_simmons_04_kneeling_solo.png" id="42_gene_simmons"]
+[ext_resource type="Texture2D" path="res://assets/avatars/notorious_big/notorious_big_01_standing_coogi_sweater.png" id="43_notorious_big"]
+[ext_resource type="Texture2D" path="res://assets/avatars/notorious_big/notorious_big_02_jumping_mic_fist.png" id="44_notorious_big"]
+[ext_resource type="Texture2D" path="res://assets/avatars/notorious_big/notorious_big_03_pointing_crown_sunglasses.png" id="45_notorious_big"]
+[ext_resource type="Texture2D" path="res://assets/avatars/notorious_big/notorious_big_04_kneeling_mic_stand.png" id="46_notorious_big"]
+[ext_resource type="Texture2D" path="res://assets/avatars/angus_young/angus_young_01_standing_gibson_sg.png" id="47_angus_young"]
+[ext_resource type="Texture2D" path="res://assets/avatars/angus_young/angus_young_02_jumping_duckwalk.png" id="48_angus_young"]
+[ext_resource type="Texture2D" path="res://assets/avatars/angus_young/angus_young_03_pointing_guitar.png" id="49_angus_young"]
+[ext_resource type="Texture2D" path="res://assets/avatars/angus_young/angus_young_04_kneeling_power_solo.png" id="50_angus_young"]
+[ext_resource type="Texture2D" path="res://assets/avatars/gabibbo/gabibbo_01_standing_flying_v.png" id="51_gabibbo"]
+[ext_resource type="Texture2D" path="res://assets/avatars/gabibbo/gabibbo_02_jumping_solo.png" id="52_gabibbo"]
+[ext_resource type="Texture2D" path="res://assets/avatars/gabibbo/gabibbo_03_pointing_guitar.png" id="53_gabibbo"]
+[ext_resource type="Texture2D" path="res://assets/avatars/gabibbo/gabibbo_04_kneeling_power_pose.png" id="54_gabibbo"]
+[ext_resource type="Texture2D" path="res://assets/avatars/acoustic_rocker_cap/acoustic_rocker_cap_01_standing_acoustic.png" id="57_acoustic_rocker_cap"]
+[ext_resource type="Texture2D" path="res://assets/avatars/acoustic_rocker_cap/acoustic_rocker_cap_02_jumping_solo.png" id="58_acoustic_rocker_cap"]
+[ext_resource type="Texture2D" path="res://assets/avatars/acoustic_rocker_cap/acoustic_rocker_cap_03_pointing_acoustic.png" id="59_acoustic_rocker_cap"]
+[ext_resource type="Texture2D" path="res://assets/avatars/acoustic_rocker_cap/acoustic_rocker_cap_04_kneeling_finish.png" id="60_acoustic_rocker_cap"]
+[ext_resource type="Texture2D" path="res://assets/avatars/bearded_bassist/bearded_bassist_01_standing_bass.png" id="61_bearded_bassist"]
+[ext_resource type="Texture2D" path="res://assets/avatars/bearded_bassist/bearded_bassist_02_jumping_groove.png" id="62_bearded_bassist"]
+[ext_resource type="Texture2D" path="res://assets/avatars/bearded_bassist/bearded_bassist_03_pointing_bass.png" id="63_bearded_bassist"]
+[ext_resource type="Texture2D" path="res://assets/avatars/bearded_bassist/bearded_bassist_04_kneeling_headbang.png" id="64_bearded_bassist"]
+[ext_resource type="Texture2D" path="res://assets/avatars/reggae_guitarist/reggae_guitarist_01_standing_stratocaster.png" id="65_reggae_guitarist"]
+[ext_resource type="Texture2D" path="res://assets/avatars/reggae_guitarist/reggae_guitarist_02_jumping_groove.png" id="66_reggae_guitarist"]
+[ext_resource type="Texture2D" path="res://assets/avatars/reggae_guitarist/reggae_guitarist_03_pointing_guitar.png" id="67_reggae_guitarist"]
+[ext_resource type="Texture2D" path="res://assets/avatars/reggae_guitarist/reggae_guitarist_04_kneeling_solo.png" id="68_reggae_guitarist"]
+[ext_resource type="Texture2D" path="res://assets/avatars/maracas_performer/maracas_performer_01_standing_maracas.png" id="69_maracas_performer"]
+[ext_resource type="Texture2D" path="res://assets/avatars/maracas_performer/maracas_performer_02_jumping_shake.png" id="70_maracas_performer"]
+[ext_resource type="Texture2D" path="res://assets/avatars/maracas_performer/maracas_performer_03_pointing_rhythm.png" id="71_maracas_performer"]
+[ext_resource type="Texture2D" path="res://assets/avatars/maracas_performer/maracas_performer_04_kneeling_finish.png" id="72_maracas_performer"]
+[ext_resource type="Texture2D" path="res://assets/avatars/banjo_dog/banjo_dog_01_standing_banjo.png" id="73_banjo_dog"]
+[ext_resource type="Texture2D" path="res://assets/avatars/banjo_dog/banjo_dog_02_jumping_strum.png" id="74_banjo_dog"]
+[ext_resource type="Texture2D" path="res://assets/avatars/banjo_dog/banjo_dog_03_pointing_banjo.png" id="75_banjo_dog"]
+[ext_resource type="Texture2D" path="res://assets/avatars/banjo_dog/banjo_dog_04_kneeling_bluegrass.png" id="76_banjo_dog"]
+[ext_resource type="Texture2D" path="res://assets/avatars/saxophone_dog/saxophone_dog_01_standing_sax.png" id="77_saxophone_dog"]
+[ext_resource type="Texture2D" path="res://assets/avatars/saxophone_dog/saxophone_dog_02_jumping_solo.png" id="78_saxophone_dog"]
+[ext_resource type="Texture2D" path="res://assets/avatars/saxophone_dog/saxophone_dog_03_pointing_sax.png" id="79_saxophone_dog"]
+[ext_resource type="Texture2D" path="res://assets/avatars/saxophone_dog/saxophone_dog_04_kneeling_solo.png" id="80_saxophone_dog"]
+
+[sub_resource type="Resource" id="Avatar_hippie_singer"]
+script = ExtResource("2_avatar")
+id = &"hippie_singer"
+name_key = "AVATAR_HIPPIE_SINGER"
+face_region = Rect2(107, 60, 216, 216)
+frames = Array[Texture2D]([ExtResource("3_hippie_singer"), ExtResource("4_hippie_singer"), ExtResource("5_hippie_singer"), ExtResource("6_hippie_singer")])
+
+[sub_resource type="Resource" id="Avatar_elvis_presley"]
+script = ExtResource("2_avatar")
+id = &"elvis_presley"
+name_key = "AVATAR_ELVIS_PRESLEY"
+face_region = Rect2(98, 62, 214, 214)
+frames = Array[Texture2D]([ExtResource("7_elvis_presley"), ExtResource("8_elvis_presley"), ExtResource("9_elvis_presley"), ExtResource("10_elvis_presley")])
+
+[sub_resource type="Resource" id="Avatar_freddie_mercury"]
+script = ExtResource("2_avatar")
+id = &"freddie_mercury"
+name_key = "AVATAR_FREDDIE_MERCURY"
+face_region = Rect2(146, 61, 214, 214)
+frames = Array[Texture2D]([ExtResource("11_freddie_mercury"), ExtResource("12_freddie_mercury"), ExtResource("13_freddie_mercury"), ExtResource("14_freddie_mercury")])
+
+[sub_resource type="Resource" id="Avatar_david_bowie"]
+script = ExtResource("2_avatar")
+id = &"david_bowie"
+name_key = "AVATAR_DAVID_BOWIE"
+face_region = Rect2(93, 60, 216, 216)
+frames = Array[Texture2D]([ExtResource("15_david_bowie"), ExtResource("16_david_bowie"), ExtResource("17_david_bowie"), ExtResource("18_david_bowie")])
+
+[sub_resource type="Resource" id="Avatar_michael_jackson"]
+script = ExtResource("2_avatar")
+id = &"michael_jackson"
+name_key = "AVATAR_MICHAEL_JACKSON"
+face_region = Rect2(140, 60, 216, 216)
+frames = Array[Texture2D]([ExtResource("19_michael_jackson"), ExtResource("20_michael_jackson"), ExtResource("21_michael_jackson"), ExtResource("22_michael_jackson")])
+
+[sub_resource type="Resource" id="Avatar_john_lennon"]
+script = ExtResource("2_avatar")
+id = &"john_lennon"
+name_key = "AVATAR_JOHN_LENNON"
+face_region = Rect2(165, 73, 216, 216)
+frames = Array[Texture2D]([ExtResource("23_john_lennon"), ExtResource("24_john_lennon"), ExtResource("25_john_lennon"), ExtResource("26_john_lennon")])
+
+[sub_resource type="Resource" id="Avatar_bruce_springsteen"]
+script = ExtResource("2_avatar")
+id = &"bruce_springsteen"
+name_key = "AVATAR_BRUCE_SPRINGSTEEN"
+face_region = Rect2(113, 58, 217, 217)
+frames = Array[Texture2D]([ExtResource("27_bruce_springsteen"), ExtResource("28_bruce_springsteen"), ExtResource("29_bruce_springsteen"), ExtResource("30_bruce_springsteen")])
+
+[sub_resource type="Resource" id="Avatar_stevie_nicks"]
+script = ExtResource("2_avatar")
+id = &"stevie_nicks"
+name_key = "AVATAR_STEVIE_NICKS"
+face_region = Rect2(154, 95, 216, 216)
+frames = Array[Texture2D]([ExtResource("31_stevie_nicks"), ExtResource("32_stevie_nicks"), ExtResource("33_stevie_nicks"), ExtResource("34_stevie_nicks")])
+
+[sub_resource type="Resource" id="Avatar_slash"]
+script = ExtResource("2_avatar")
+id = &"slash"
+name_key = "AVATAR_SLASH"
+face_region = Rect2(106, 97, 216, 216)
+frames = Array[Texture2D]([ExtResource("35_slash"), ExtResource("36_slash"), ExtResource("37_slash"), ExtResource("38_slash")])
+
+[sub_resource type="Resource" id="Avatar_gene_simmons"]
+script = ExtResource("2_avatar")
+id = &"gene_simmons"
+name_key = "AVATAR_GENE_SIMMONS"
+face_region = Rect2(96, 60, 216, 216)
+frames = Array[Texture2D]([ExtResource("39_gene_simmons"), ExtResource("40_gene_simmons"), ExtResource("41_gene_simmons"), ExtResource("42_gene_simmons")])
+
+[sub_resource type="Resource" id="Avatar_notorious_big"]
+script = ExtResource("2_avatar")
+id = &"notorious_big"
+name_key = "AVATAR_NOTORIOUS_BIG"
+face_region = Rect2(147, 61, 216, 216)
+frames = Array[Texture2D]([ExtResource("43_notorious_big"), ExtResource("44_notorious_big"), ExtResource("45_notorious_big"), ExtResource("46_notorious_big")])
+
+[sub_resource type="Resource" id="Avatar_angus_young"]
+script = ExtResource("2_avatar")
+id = &"angus_young"
+name_key = "AVATAR_ANGUS_YOUNG"
+face_region = Rect2(95, 67, 216, 216)
+frames = Array[Texture2D]([ExtResource("47_angus_young"), ExtResource("48_angus_young"), ExtResource("49_angus_young"), ExtResource("50_angus_young")])
+
+[sub_resource type="Resource" id="Avatar_gabibbo"]
+script = ExtResource("2_avatar")
+id = &"gabibbo"
+name_key = "AVATAR_GABIBBO"
+face_region = Rect2(112, 58, 216, 216)
+frames = Array[Texture2D]([ExtResource("51_gabibbo"), ExtResource("52_gabibbo"), ExtResource("53_gabibbo"), ExtResource("54_gabibbo")])
+
+[sub_resource type="Resource" id="Avatar_acoustic_rocker_cap"]
+script = ExtResource("2_avatar")
+id = &"acoustic_rocker_cap"
+name_key = "AVATAR_ACOUSTIC_ROCKER_CAP"
+face_region = Rect2(93, 78, 216, 216)
+frames = Array[Texture2D]([ExtResource("57_acoustic_rocker_cap"), ExtResource("58_acoustic_rocker_cap"), ExtResource("59_acoustic_rocker_cap"), ExtResource("60_acoustic_rocker_cap")])
+
+[sub_resource type="Resource" id="Avatar_bearded_bassist"]
+script = ExtResource("2_avatar")
+id = &"bearded_bassist"
+name_key = "AVATAR_BEARDED_BASSIST"
+face_region = Rect2(91, 58, 216, 216)
+frames = Array[Texture2D]([ExtResource("61_bearded_bassist"), ExtResource("62_bearded_bassist"), ExtResource("63_bearded_bassist"), ExtResource("64_bearded_bassist")])
+
+[sub_resource type="Resource" id="Avatar_reggae_guitarist"]
+script = ExtResource("2_avatar")
+id = &"reggae_guitarist"
+name_key = "AVATAR_REGGAE_GUITARIST"
+face_region = Rect2(81, 90, 216, 216)
+frames = Array[Texture2D]([ExtResource("65_reggae_guitarist"), ExtResource("66_reggae_guitarist"), ExtResource("67_reggae_guitarist"), ExtResource("68_reggae_guitarist")])
+
+[sub_resource type="Resource" id="Avatar_maracas_performer"]
+script = ExtResource("2_avatar")
+id = &"maracas_performer"
+name_key = "AVATAR_MARACAS_PERFORMER"
+face_region = Rect2(135, 70, 216, 216)
+frames = Array[Texture2D]([ExtResource("69_maracas_performer"), ExtResource("70_maracas_performer"), ExtResource("71_maracas_performer"), ExtResource("72_maracas_performer")])
+
+[sub_resource type="Resource" id="Avatar_banjo_dog"]
+script = ExtResource("2_avatar")
+id = &"banjo_dog"
+name_key = "AVATAR_BANJO_DOG"
+face_region = Rect2(124, 62, 216, 216)
+frames = Array[Texture2D]([ExtResource("73_banjo_dog"), ExtResource("74_banjo_dog"), ExtResource("75_banjo_dog"), ExtResource("76_banjo_dog")])
+
+[sub_resource type="Resource" id="Avatar_saxophone_dog"]
+script = ExtResource("2_avatar")
+id = &"saxophone_dog"
+name_key = "AVATAR_SAXOPHONE_DOG"
+face_region = Rect2(140, 62, 216, 216)
+frames = Array[Texture2D]([ExtResource("77_saxophone_dog"), ExtResource("78_saxophone_dog"), ExtResource("79_saxophone_dog"), ExtResource("80_saxophone_dog")])
+
+[resource]
+script = ExtResource("1_catalog")
+avatars = Array[ExtResource("2_avatar")]([SubResource("Avatar_hippie_singer"), SubResource("Avatar_elvis_presley"), SubResource("Avatar_freddie_mercury"), SubResource("Avatar_david_bowie"), SubResource("Avatar_michael_jackson"), SubResource("Avatar_john_lennon"), SubResource("Avatar_bruce_springsteen"), SubResource("Avatar_stevie_nicks"), SubResource("Avatar_slash"), SubResource("Avatar_gene_simmons"), SubResource("Avatar_notorious_big"), SubResource("Avatar_angus_young"), SubResource("Avatar_gabibbo"), SubResource("Avatar_acoustic_rocker_cap"), SubResource("Avatar_bearded_bassist"), SubResource("Avatar_reggae_guitarist"), SubResource("Avatar_maracas_performer"), SubResource("Avatar_banjo_dog"), SubResource("Avatar_saxophone_dog")])

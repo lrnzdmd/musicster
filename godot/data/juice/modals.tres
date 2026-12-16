@@ -1,0 +1,106 @@
+[gd_resource type="Resource" script_class="ModalJuice" format=3 uid="uid://ddkrh1nvqx7hf"]
+
+[ext_resource type="Script" uid="uid://cp4s5es6hbl2q" path="res://data/models/juice/TweenSpec.gd" id="1_8iud4"]
+[ext_resource type="Script" uid="uid://wojw716pw1oa" path="res://data/models/juice/PopSpec.gd" id="2_s802i"]
+[ext_resource type="Script" uid="uid://csygfnvwqwcrh" path="res://data/models/juice/ModalJuice.gd" id="3_k801h"]
+
+[sub_resource type="Resource" id="Resource_45a2d"]
+script = ExtResource("1_8iud4")
+duration = 0.12
+transition = 0
+easing = 2
+
+[sub_resource type="Resource" id="Resource_i7p2e"]
+script = ExtResource("1_8iud4")
+duration = 0.35
+transition = 1
+
+[sub_resource type="Resource" id="Resource_84qd5"]
+script = ExtResource("1_8iud4")
+duration = 0.15
+transition = 7
+easing = 0
+
+[sub_resource type="Resource" id="Resource_nw8x7"]
+script = ExtResource("1_8iud4")
+duration = 0.15
+transition = 1
+easing = 0
+
+[sub_resource type="Resource" id="Resource_al78w"]
+script = ExtResource("1_8iud4")
+duration = 0.15
+transition = 1
+
+[sub_resource type="Resource" id="Resource_80es3"]
+script = ExtResource("1_8iud4")
+duration = 0.18
+transition = 1
+easing = 2
+
+[sub_resource type="Resource" id="Resource_52mbl"]
+script = ExtResource("1_8iud4")
+duration = 0.22
+
+[sub_resource type="Resource" id="Resource_83jfp"]
+script = ExtResource("2_s802i")
+from_scale = Vector2(0.2, 0.2)
+overshoot = 1.25
+tween = SubResource("Resource_52mbl")
+settle = SubResource("Resource_80es3")
+
+[sub_resource type="Resource" id="Resource_8oroc"]
+script = ExtResource("1_8iud4")
+duration = 0.14
+transition = 0
+easing = 2
+
+[sub_resource type="Resource" id="Resource_pk8bu"]
+script = ExtResource("1_8iud4")
+duration = 0.14
+
+[sub_resource type="Resource" id="Resource_vtqcm"]
+script = ExtResource("1_8iud4")
+duration = 0.16
+
+[sub_resource type="Resource" id="Resource_b2rp6"]
+script = ExtResource("2_s802i")
+from_scale = Vector2(0.92, 0.92)
+tween = SubResource("Resource_vtqcm")
+settle = SubResource("Resource_pk8bu")
+
+[sub_resource type="Resource" id="Resource_5nqeu"]
+script = ExtResource("1_8iud4")
+duration = 0.45
+transition = 0
+easing = 2
+
+[sub_resource type="Resource" id="Resource_b4pyg"]
+script = ExtResource("1_8iud4")
+duration = 0.14
+
+[sub_resource type="Resource" id="Resource_3rrm4"]
+script = ExtResource("1_8iud4")
+duration = 0.16
+transition = 7
+delay = 0.25
+
+[sub_resource type="Resource" id="Resource_0pb06"]
+script = ExtResource("2_s802i")
+from_scale = Vector2(0.6, 0.6)
+overshoot = 1.08
+tween = SubResource("Resource_3rrm4")
+settle = SubResource("Resource_b4pyg")
+
+[resource]
+script = ExtResource("3_k801h")
+open_pop = SubResource("Resource_b2rp6")
+open_fade = SubResource("Resource_8oroc")
+close = SubResource("Resource_45a2d")
+countdown_pop = SubResource("Resource_83jfp")
+countdown_fade_in = SubResource("Resource_al78w")
+countdown_exit = SubResource("Resource_84qd5")
+countdown_exit_fade = SubResource("Resource_nw8x7")
+countdown_dismiss = SubResource("Resource_i7p2e")
+podium_pop = SubResource("Resource_0pb06")
+pip_pulse = SubResource("Resource_5nqeu")

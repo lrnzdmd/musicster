@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="PlayerColorSet" format=3 uid="uid://ckw3j258rqub5"]
+
+[ext_resource type="Script" uid="uid://b6f62mka4s23l" path="res://data/models/PlayerColorSet.gd" id="1_colors"]
+
+[resource]
+script = ExtResource("1_colors")

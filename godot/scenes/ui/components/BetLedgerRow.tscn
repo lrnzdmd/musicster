@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/components/BetLedgerRow.gd" id="1_row"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/BetToken.tscn" id="2_token"]
+[ext_resource type="Script" path="res://scenes/ui/AvatarDisc.gd" id="99_disc"]
+
+[node name="BetLedgerRow" type="PanelContainer"]
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_type_variation = &"TrackRow"
+script = ExtResource("1_row")
+
+[node name="HBox" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Token" parent="HBox" instance=ExtResource("2_token")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+compact = true
+
+[node name="Face" type="PanelContainer" parent="HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(34, 34)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("99_disc")
+
+[node name="Credits" type="VBoxContainer" parent="HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="NameLabel" type="Label" parent="HBox/Credits"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_type_variation = &"LabelBody"
+text_overrun_behavior = 3
+
+[node name="WhereLabel" type="Label" parent="HBox/Credits"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_type_variation = &"LabelMutedCaption"
+text_overrun_behavior = 3
+
+[node name="StatusLabel" type="Label" parent="HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_type_variation = &"LabelMutedCaption"
+horizontal_alignment = 2
+text_overrun_behavior = 3

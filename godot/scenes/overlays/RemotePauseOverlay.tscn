@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://remote_pause_overlay_01"]
+
+[ext_resource type="Script" path="res://scenes/overlays/RemotePauseOverlay.gd" id="1_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ModalHeader.tscn" id="2_header"]
+[ext_resource type="Script" path="res://scenes/ui/CornerMarks.gd" id="3_marks"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/PulsePips.tscn" id="4_pips"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/AvatarSticker.tscn" id="99_sticker"]
+
+[node name="RemotePauseOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pause")
+size_class = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ModalShell"
+
+[node name="CornerMarks" type="Control" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"CornerMarksPause"
+script = ExtResource("3_marks")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Header" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" instance=ExtResource("2_header")]
+unique_name_in_owner = true
+layout_mode = 2
+tone = 2
+title = "GAME_PAUSE_BTN"
+show_close = false
+
+[node name="PlayerRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Avatar" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PlayerRow" instance=ExtResource("99_sticker")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+size_flags_vertical = 4
+overflow = 2.0
+
+[node name="TextColumn" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PlayerRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PlayerRow/TextColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+theme_type_variation = &"LabelMedium"
+text = "GAME_PAUSE_SUBTITLE"
+autowrap_mode = 2
+
+[node name="TipLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PlayerRow/TextColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+theme_type_variation = &"FieldHint"
+text = "GAME_PAUSE_TIP"
+autowrap_mode = 2
+
+[node name="WaitPips" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" instance=ExtResource("4_pips")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ButtonsRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="AbortButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 52)
+layout_mode = 2
+theme_type_variation = &"ActionDanger"
+text = "GAME_PAUSE_ABORT"
+
+[node name="Spacer" type="Control" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="ResumeButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 52)
+layout_mode = 2
+theme_type_variation = &"ActionGo"
+text = "GAME_PAUSE_RESUME"

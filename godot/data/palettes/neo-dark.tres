@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="ThemePalette" format=3]
+
+[ext_resource type="Script" path="res://data/models/ThemePalette.gd" id="1_bsdfi"]
+
+[resource]
+script = ExtResource("1_bsdfi")
+theme_path = "res://themes/neo-dark.tres"
+tokens = Dictionary[StringName, Color]({
+&"black": Color(0, 0, 0, 1),
+&"cream": Color(0.98, 0.95, 0.86, 1),
+&"cyan": Color(0, 0.843, 0.922, 1),
+&"cyan_deep": Color(0, 0.62, 0.678, 1),
+&"emerald": Color(0.063, 0.725, 0.506, 1),
+&"frost": Color(0.96, 0.96, 0.98, 1),
+&"green": Color(0.176, 0.804, 0.373, 1),
+&"indigo": Color(0.114, 0.09, 0.227, 1),
+&"indigo_dark": Color(0.106, 0.09, 0.208, 1),
+&"indigo_light": Color(0.125, 0.106, 0.235, 1),
+&"indigo_shade": Color(0.11, 0.09, 0.22, 1),
+&"ink": Color(0.067, 0.067, 0.075, 1),
+&"ivory": Color(0.95, 0.93, 0.88, 1),
+&"lilac_grey": Color(0.65, 0.65, 0.72, 1),
+&"mint": Color(0.204, 0.827, 0.6, 1),
+&"mist": Color(0.85, 0.85, 0.9, 1),
+&"navy": Color(0.08, 0.11, 0.18, 1),
+&"night": Color(0.035, 0.028, 0.075, 1),
+&"night_deep": Color(0.043, 0.035, 0.086, 1),
+&"pink": Color(1, 0.16470589, 0.42745098, 1),
+&"plum": Color(0.086, 0.075, 0.165, 1),
+&"purple": Color(0.549, 0.275, 0.949, 1),
+&"red": Color(1, 0.12, 0.18, 1),
+&"sand": Color(0.957, 0.922, 0.839, 1),
+&"slate": Color(0.55, 0.57, 0.62, 1),
+&"steel": Color(0.0705882, 0.0901961, 0.133333, 1),
+&"violet_dark": Color(0.169, 0.122, 0.329, 1),
+&"violet_mid": Color(0.204, 0.169, 0.388, 1),
+&"void": Color(0.02, 0.015, 0.04, 1),
+&"white": Color(1, 1, 1, 1),
+&"yellow": Color(1, 0.9019608, 0, 1)
+})

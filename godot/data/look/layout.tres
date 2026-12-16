@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="LayoutProfile" format=3 uid="uid://b1efi2kqr18qb"]
+
+[ext_resource type="Script" uid="uid://b0irii32injuw" path="res://data/models/LayoutProfile.gd" id="1_layout"]
+
+[resource]
+script = ExtResource("1_layout")

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://b237cursor_tscn"]
+
+[ext_resource type="Script" path="res://tests/test_cursor_manager.gd" id="1_test"]
+
+[node name="TestCursorManager" type="Node"]
+script = ExtResource("1_test")

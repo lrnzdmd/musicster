@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/components/HandOrderRecap.gd" id="1_recap"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/HandOrderRow.tscn" id="2_row"]
+
+[node name="HandOrderRecap" type="VBoxContainer"]
+visible = false
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+script = ExtResource("1_recap")
+
+[node name="SolutionRow" parent="." instance=ExtResource("2_row")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Grid" type="GridContainer" parent="Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 6
+columns = 2

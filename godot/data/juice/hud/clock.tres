@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="ClockJuice" format=3 uid="uid://06d084w7eawd"]
+
+[ext_resource type="Script" uid="uid://b7drqku7erjjc" path="res://data/models/juice/PunchSpec.gd" id="1_gkob1"]
+[ext_resource type="Script" uid="uid://cp4s5es6hbl2q" path="res://data/models/juice/TweenSpec.gd" id="2_50a88"]
+[ext_resource type="Script" uid="uid://bu1gc07bwx4s7" path="res://data/models/juice/PulseSpec.gd" id="3_ctvd2"]
+[ext_resource type="Script" uid="uid://clavngshahy2o" path="res://data/models/juice/ClockJuice.gd" id="4_xbhc7"]
+[ext_resource type="Script" uid="uid://lg4voss0dr50" path="res://data/models/juice/FlashSpec.gd" id="5_glo4l"]
+
+[sub_resource type="Resource" id="Resource_qalpe"]
+script = ExtResource("2_50a88")
+duration = 0.34
+
+[sub_resource type="Resource" id="Resource_dqyjf"]
+script = ExtResource("1_gkob1")
+scale = 1.14
+tween = SubResource("Resource_qalpe")
+
+[sub_resource type="Resource" id="Resource_58jc6"]
+script = ExtResource("3_ctvd2")
+scale = 1.0
+alpha = 0.55
+half_period = 1.2
+
+[sub_resource type="Resource" id="Resource_81wgy"]
+script = ExtResource("2_50a88")
+duration = 0.4
+transition = 6
+
+[sub_resource type="Resource" id="Resource_8tt67"]
+script = ExtResource("1_gkob1")
+scale = 0.9
+tween = SubResource("Resource_81wgy")
+
+[sub_resource type="Resource" id="Resource_eob5q"]
+script = ExtResource("2_50a88")
+duration = 0.25
+transition = 4
+
+[sub_resource type="Resource" id="Resource_1c3ue"]
+script = ExtResource("5_glo4l")
+tween = SubResource("Resource_eob5q")
+
+[sub_resource type="Resource" id="Resource_txf1u"]
+script = ExtResource("2_50a88")
+duration = 0.28
+
+[sub_resource type="Resource" id="Resource_lgbtd"]
+script = ExtResource("1_gkob1")
+scale = 1.25
+tween = SubResource("Resource_txf1u")
+
+[resource]
+script = ExtResource("4_xbhc7")
+tick_punch = SubResource("Resource_lgbtd")
+tick_flash = SubResource("Resource_1c3ue")
+mode_pop = SubResource("Resource_dqyjf")
+pause_dip = SubResource("Resource_8tt67")
+pause_breath = SubResource("Resource_58jc6")

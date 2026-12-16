@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/test_fuzzy_matcher.gd" id="1"]
+
+[node name="FuzzyMatcherTest" type="Node"]
+script = ExtResource("1")

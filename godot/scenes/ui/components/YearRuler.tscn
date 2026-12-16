@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/components/YearRuler.gd" id="1_ruler"]
+
+[node name="YearRuler" type="Control"]
+custom_minimum_size = Vector2(1100, 220)
+layout_mode = 3
+mouse_filter = 2
+script = ExtResource("1_ruler")
+
+[node name="Track" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 46.0
+offset_bottom = 60.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"ProgressTrack"
+max_value = 1.0
+show_percentage = false
+
+[node name="MinLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+offset_top = 14.0
+offset_right = 80.0
+offset_bottom = 40.0
+theme_type_variation = &"LabelMutedCaption"
+text = "1950"
+
+[node name="MaxLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -80.0
+offset_top = 14.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_type_variation = &"LabelMutedCaption"
+text = "2025"
+horizontal_alignment = 2

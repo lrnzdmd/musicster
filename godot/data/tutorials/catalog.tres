@@ -1,0 +1,422 @@
+[gd_resource type="Resource" script_class="TutorialCatalog" format=3]
+
+[ext_resource type="Script" path="res://data/models/tutorial/TutorialCatalog.gd" id="1_38opf"]
+[ext_resource type="Script" path="res://data/models/tutorial/TutorialDef.gd" id="2_h53oj"]
+[ext_resource type="Script" path="res://data/models/tutorial/TutorialPage.gd" id="3_jwsgq"]
+
+[sub_resource type="Resource" id="Resource_ipq18"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_SCREEN_WELCOME_1_TITLE"
+body_key = "TUTORIAL_SCREEN_WELCOME_1_BODY"
+
+[sub_resource type="Resource" id="Resource_008ex"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_SCREEN_WELCOME_2_TITLE"
+body_key = "TUTORIAL_SCREEN_WELCOME_2_BODY"
+pose = 1
+
+[sub_resource type="Resource" id="Resource_q7lb6"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_SCREEN_WELCOME_3_TITLE"
+body_key = "TUTORIAL_SCREEN_WELCOME_3_BODY"
+pose = 1
+
+[sub_resource type="Resource" id="Resource_8vr6a"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_SCREEN_WELCOME_4_TITLE"
+body_key = "TUTORIAL_SCREEN_WELCOME_4_BODY"
+pose = 2
+
+[sub_resource type="Resource" id="Resource_ms3tn"]
+script = ExtResource("2_h53oj")
+id = &"screen_welcome"
+guide = &"hippie_singer"
+pages = Array[ExtResource("3_jwsgq")]([SubResource("Resource_ipq18"), SubResource("Resource_008ex"), SubResource("Resource_q7lb6"), SubResource("Resource_8vr6a")])
+
+[sub_resource type="Resource" id="Resource_w0ihl"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_SCREEN_PLAY_1_TITLE"
+body_key = "TUTORIAL_SCREEN_PLAY_1_BODY"
+
+[sub_resource type="Resource" id="Resource_ae2gb"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_SCREEN_PLAY_2_TITLE"
+body_key = "TUTORIAL_SCREEN_PLAY_2_BODY"
+pose = 1
+
+[sub_resource type="Resource" id="Resource_mmn41"]
+script = ExtResource("2_h53oj")
+id = &"screen_play"
+guide = &"hippie_singer"
+pages = Array[ExtResource("3_jwsgq")]([SubResource("Resource_w0ihl"), SubResource("Resource_ae2gb")])
+
+[sub_resource type="Resource" id="Resource_qgdoe"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_SCREEN_WAITING_ROOM_1_TITLE"
+body_key = "TUTORIAL_SCREEN_WAITING_ROOM_1_BODY"
+
+[sub_resource type="Resource" id="Resource_tee4h"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_SCREEN_WAITING_ROOM_2_TITLE"
+body_key = "TUTORIAL_SCREEN_WAITING_ROOM_2_BODY"
+pose = 2
+
+[sub_resource type="Resource" id="Resource_ai2cd"]
+script = ExtResource("2_h53oj")
+id = &"screen_waiting_room"
+guide = &"hippie_singer"
+pages = Array[ExtResource("3_jwsgq")]([SubResource("Resource_qgdoe"), SubResource("Resource_tee4h")])
+
+[sub_resource type="Resource" id="Resource_p4s2c"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_SCREEN_COLLECTION_1_TITLE"
+body_key = "TUTORIAL_SCREEN_COLLECTION_1_BODY"
+
+[sub_resource type="Resource" id="Resource_2omni"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_SCREEN_COLLECTION_2_TITLE"
+body_key = "TUTORIAL_SCREEN_COLLECTION_2_BODY"
+pose = 1
+
+[sub_resource type="Resource" id="Resource_apc5h"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_SCREEN_COLLECTION_3_TITLE"
+body_key = "TUTORIAL_SCREEN_COLLECTION_3_BODY"
+pose = 2
+
+[sub_resource type="Resource" id="Resource_aqn2r"]
+script = ExtResource("2_h53oj")
+id = &"screen_collection"
+guide = &"john_lennon"
+pages = Array[ExtResource("3_jwsgq")]([SubResource("Resource_p4s2c"), SubResource("Resource_2omni"), SubResource("Resource_apc5h")])
+
+[sub_resource type="Resource" id="Resource_g2f1j"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_SCREEN_DECK_BUILDER_1_TITLE"
+body_key = "TUTORIAL_SCREEN_DECK_BUILDER_1_BODY"
+
+[sub_resource type="Resource" id="Resource_f6ns4"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_SCREEN_DECK_BUILDER_2_TITLE"
+body_key = "TUTORIAL_SCREEN_DECK_BUILDER_2_BODY"
+pose = 1
+
+[sub_resource type="Resource" id="Resource_rrjgb"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_SCREEN_DECK_BUILDER_3_TITLE"
+body_key = "TUTORIAL_SCREEN_DECK_BUILDER_3_BODY"
+pose = 2
+
+[sub_resource type="Resource" id="Resource_y46k4"]
+script = ExtResource("2_h53oj")
+id = &"screen_deck_builder"
+guide = &"john_lennon"
+pages = Array[ExtResource("3_jwsgq")]([SubResource("Resource_g2f1j"), SubResource("Resource_f6ns4"), SubResource("Resource_rrjgb")])
+
+[sub_resource type="Resource" id="Resource_7y77m"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_SCREEN_DECK_VIEW_1_TITLE"
+body_key = "TUTORIAL_SCREEN_DECK_VIEW_1_BODY"
+
+[sub_resource type="Resource" id="Resource_o37lf"]
+script = ExtResource("2_h53oj")
+id = &"screen_deck_view"
+guide = &"john_lennon"
+pages = Array[ExtResource("3_jwsgq")]([SubResource("Resource_7y77m")])
+
+[sub_resource type="Resource" id="Resource_t7d13"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_SCREEN_ACHIEVEMENTS_1_TITLE"
+body_key = "TUTORIAL_SCREEN_ACHIEVEMENTS_1_BODY"
+
+[sub_resource type="Resource" id="Resource_8qih6"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_SCREEN_ACHIEVEMENTS_2_TITLE"
+body_key = "TUTORIAL_SCREEN_ACHIEVEMENTS_2_BODY"
+pose = 2
+
+[sub_resource type="Resource" id="Resource_blpub"]
+script = ExtResource("2_h53oj")
+id = &"screen_achievements"
+guide = &"john_lennon"
+pages = Array[ExtResource("3_jwsgq")]([SubResource("Resource_t7d13"), SubResource("Resource_8qih6")])
+
+[sub_resource type="Resource" id="Resource_jfpxa"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_SCREEN_AVATARS_1_TITLE"
+body_key = "TUTORIAL_SCREEN_AVATARS_1_BODY"
+
+[sub_resource type="Resource" id="Resource_fhkrg"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_SCREEN_AVATARS_2_TITLE"
+body_key = "TUTORIAL_SCREEN_AVATARS_2_BODY"
+pose = 2
+
+[sub_resource type="Resource" id="Resource_xvh7y"]
+script = ExtResource("2_h53oj")
+id = &"screen_avatars"
+guide = &"john_lennon"
+pages = Array[ExtResource("3_jwsgq")]([SubResource("Resource_jfpxa"), SubResource("Resource_fhkrg")])
+
+[sub_resource type="Resource" id="Resource_58w4e"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_SCREEN_SETTINGS_1_TITLE"
+body_key = "TUTORIAL_SCREEN_SETTINGS_1_BODY"
+
+[sub_resource type="Resource" id="Resource_yfg5e"]
+script = ExtResource("2_h53oj")
+id = &"screen_settings"
+guide = &"hippie_singer"
+pages = Array[ExtResource("3_jwsgq")]([SubResource("Resource_58w4e")])
+
+[sub_resource type="Resource" id="Resource_uuijq"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_CLASSIC_1_TITLE"
+body_key = "TUTORIAL_MODE_CLASSIC_1_BODY"
+
+[sub_resource type="Resource" id="Resource_n4akh"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_CLASSIC_2_TITLE"
+body_key = "TUTORIAL_MODE_CLASSIC_2_BODY"
+pose = 1
+
+[sub_resource type="Resource" id="Resource_2glla"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_CLASSIC_3_TITLE"
+body_key = "TUTORIAL_MODE_CLASSIC_3_BODY"
+pose = 1
+
+[sub_resource type="Resource" id="Resource_4lvb6"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_CLASSIC_4_TITLE"
+body_key = "TUTORIAL_MODE_CLASSIC_4_BODY"
+pose = 2
+
+[sub_resource type="Resource" id="Resource_ncdkr"]
+script = ExtResource("2_h53oj")
+id = &"mode_classic"
+guide = &"elvis_presley"
+pages = Array[ExtResource("3_jwsgq")]([SubResource("Resource_uuijq"), SubResource("Resource_n4akh"), SubResource("Resource_2glla"), SubResource("Resource_4lvb6")])
+
+[sub_resource type="Resource" id="Resource_deqeq"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_PRO_1_TITLE"
+body_key = "TUTORIAL_MODE_PRO_1_BODY"
+
+[sub_resource type="Resource" id="Resource_pklx1"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_PRO_2_TITLE"
+body_key = "TUTORIAL_MODE_PRO_2_BODY"
+pose = 1
+
+[sub_resource type="Resource" id="Resource_auyl2"]
+script = ExtResource("2_h53oj")
+id = &"mode_pro"
+guide = &"elvis_presley"
+pages = Array[ExtResource("3_jwsgq")]([SubResource("Resource_deqeq"), SubResource("Resource_pklx1")])
+
+[sub_resource type="Resource" id="Resource_pkhq4"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_EXPERT_1_TITLE"
+body_key = "TUTORIAL_MODE_EXPERT_1_BODY"
+
+[sub_resource type="Resource" id="Resource_m20jd"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_EXPERT_2_TITLE"
+body_key = "TUTORIAL_MODE_EXPERT_2_BODY"
+pose = 4
+
+[sub_resource type="Resource" id="Resource_3ntw1"]
+script = ExtResource("2_h53oj")
+id = &"mode_expert"
+guide = &"elvis_presley"
+pages = Array[ExtResource("3_jwsgq")]([SubResource("Resource_pkhq4"), SubResource("Resource_m20jd")])
+
+[sub_resource type="Resource" id="Resource_mj21e"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_MUSICQUIZ_1_TITLE"
+body_key = "TUTORIAL_MODE_MUSICQUIZ_1_BODY"
+
+[sub_resource type="Resource" id="Resource_kk50k"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_MUSICQUIZ_2_TITLE"
+body_key = "TUTORIAL_MODE_MUSICQUIZ_2_BODY"
+pose = 2
+
+[sub_resource type="Resource" id="Resource_vjon5"]
+script = ExtResource("2_h53oj")
+id = &"mode_musicquiz"
+guide = &"freddie_mercury"
+pages = Array[ExtResource("3_jwsgq")]([SubResource("Resource_mj21e"), SubResource("Resource_kk50k")])
+
+[sub_resource type="Resource" id="Resource_86exv"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_MUSICABANDA_1_TITLE"
+body_key = "TUTORIAL_MODE_MUSICABANDA_1_BODY"
+
+[sub_resource type="Resource" id="Resource_e7837"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_MUSICABANDA_2_TITLE"
+body_key = "TUTORIAL_MODE_MUSICABANDA_2_BODY"
+pose = 1
+
+[sub_resource type="Resource" id="Resource_l4pwb"]
+script = ExtResource("2_h53oj")
+id = &"mode_musicabanda"
+guide = &"david_bowie"
+pages = Array[ExtResource("3_jwsgq")]([SubResource("Resource_86exv"), SubResource("Resource_e7837")])
+
+[sub_resource type="Resource" id="Resource_m84rv"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_MUSICABANDAHARDCORE_1_TITLE"
+body_key = "TUTORIAL_MODE_MUSICABANDAHARDCORE_1_BODY"
+pose = 1
+
+[sub_resource type="Resource" id="Resource_8p55k"]
+script = ExtResource("2_h53oj")
+id = &"mode_musicabandahardcore"
+guide = &"david_bowie"
+pages = Array[ExtResource("3_jwsgq")]([SubResource("Resource_m84rv")])
+
+[sub_resource type="Resource" id="Resource_1b1yu"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_BERSAGLIO_1_TITLE"
+body_key = "TUTORIAL_MODE_BERSAGLIO_1_BODY"
+
+[sub_resource type="Resource" id="Resource_xfbmy"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_BERSAGLIO_2_TITLE"
+body_key = "TUTORIAL_MODE_BERSAGLIO_2_BODY"
+pose = 2
+
+[sub_resource type="Resource" id="Resource_nl57t"]
+script = ExtResource("2_h53oj")
+id = &"mode_bersaglio"
+guide = &"michael_jackson"
+pages = Array[ExtResource("3_jwsgq")]([SubResource("Resource_1b1yu"), SubResource("Resource_xfbmy")])
+
+[sub_resource type="Resource" id="Resource_yt2bs"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_DECADE_1_TITLE"
+body_key = "TUTORIAL_MODE_DECADE_1_BODY"
+
+[sub_resource type="Resource" id="Resource_7jb26"]
+script = ExtResource("2_h53oj")
+id = &"mode_decade"
+guide = &"michael_jackson"
+pages = Array[ExtResource("3_jwsgq")]([SubResource("Resource_yt2bs")])
+
+[sub_resource type="Resource" id="Resource_mvn8o"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_PRIMAODOPO_1_TITLE"
+body_key = "TUTORIAL_MODE_PRIMAODOPO_1_BODY"
+
+[sub_resource type="Resource" id="Resource_oipo4"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_PRIMAODOPO_2_TITLE"
+body_key = "TUTORIAL_MODE_PRIMAODOPO_2_BODY"
+pose = 2
+
+[sub_resource type="Resource" id="Resource_kdc3d"]
+script = ExtResource("2_h53oj")
+id = &"mode_primaodopo"
+guide = &"michael_jackson"
+pages = Array[ExtResource("3_jwsgq")]([SubResource("Resource_mvn8o"), SubResource("Resource_oipo4")])
+
+[sub_resource type="Resource" id="Resource_khqp6"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_SURVIVAL_1_TITLE"
+body_key = "TUTORIAL_MODE_SURVIVAL_1_BODY"
+pose = 4
+
+[sub_resource type="Resource" id="Resource_76drn"]
+script = ExtResource("2_h53oj")
+id = &"mode_survival"
+guide = &"elvis_presley"
+pages = Array[ExtResource("3_jwsgq")]([SubResource("Resource_khqp6")])
+
+[sub_resource type="Resource" id="Resource_8hm0r"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_SHAREDTIMELINE_1_TITLE"
+body_key = "TUTORIAL_MODE_SHAREDTIMELINE_1_BODY"
+
+[sub_resource type="Resource" id="Resource_6s4gk"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_SHAREDTIMELINE_2_TITLE"
+body_key = "TUTORIAL_MODE_SHAREDTIMELINE_2_BODY"
+pose = 1
+
+[sub_resource type="Resource" id="Resource_yn2ju"]
+script = ExtResource("2_h53oj")
+id = &"mode_sharedtimeline"
+guide = &"elvis_presley"
+pages = Array[ExtResource("3_jwsgq")]([SubResource("Resource_8hm0r"), SubResource("Resource_6s4gk")])
+
+[sub_resource type="Resource" id="Resource_kfgoc"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_TIMEATTACK_1_TITLE"
+body_key = "TUTORIAL_MODE_TIMEATTACK_1_BODY"
+pose = 1
+
+[sub_resource type="Resource" id="Resource_fiufm"]
+script = ExtResource("2_h53oj")
+id = &"mode_timeattack"
+guide = &"elvis_presley"
+pages = Array[ExtResource("3_jwsgq")]([SubResource("Resource_kfgoc")])
+
+[sub_resource type="Resource" id="Resource_obxip"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_ENEMYCHOICE_1_TITLE"
+body_key = "TUTORIAL_MODE_ENEMYCHOICE_1_BODY"
+pose = 1
+
+[sub_resource type="Resource" id="Resource_mp5n1"]
+script = ExtResource("2_h53oj")
+id = &"mode_enemychoice"
+guide = &"elvis_presley"
+pages = Array[ExtResource("3_jwsgq")]([SubResource("Resource_obxip")])
+
+[sub_resource type="Resource" id="Resource_sst5s"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_TEAMS_1_TITLE"
+body_key = "TUTORIAL_MODE_TEAMS_1_BODY"
+pose = 2
+
+[sub_resource type="Resource" id="Resource_mivjt"]
+script = ExtResource("2_h53oj")
+id = &"mode_teams"
+guide = &"elvis_presley"
+pages = Array[ExtResource("3_jwsgq")]([SubResource("Resource_sst5s")])
+
+[sub_resource type="Resource" id="Resource_leihc"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_HANDSORT_1_TITLE"
+body_key = "TUTORIAL_MODE_HANDSORT_1_BODY"
+pose = 1
+
+[sub_resource type="Resource" id="Resource_5nj2o"]
+script = ExtResource("2_h53oj")
+id = &"mode_handsort"
+guide = &"elvis_presley"
+pages = Array[ExtResource("3_jwsgq")]([SubResource("Resource_leihc")])
+
+[sub_resource type="Resource" id="Resource_24pe5"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_INTROFLASH_1_TITLE"
+body_key = "TUTORIAL_MODE_INTROFLASH_1_BODY"
+
+[sub_resource type="Resource" id="Resource_a3nbo"]
+script = ExtResource("3_jwsgq")
+title_key = "TUTORIAL_MODE_INTROFLASH_2_TITLE"
+body_key = "TUTORIAL_MODE_INTROFLASH_2_BODY"
+pose = 2
+
+[sub_resource type="Resource" id="Resource_qjv8j"]
+script = ExtResource("2_h53oj")
+id = &"mode_introflash"
+guide = &"freddie_mercury"
+pages = Array[ExtResource("3_jwsgq")]([SubResource("Resource_24pe5"), SubResource("Resource_a3nbo")])
+
+[resource]
+script = ExtResource("1_38opf")
+tutorials = Array[ExtResource("2_h53oj")]([SubResource("Resource_ms3tn"), SubResource("Resource_mmn41"), SubResource("Resource_ai2cd"), SubResource("Resource_aqn2r"), SubResource("Resource_y46k4"), SubResource("Resource_o37lf"), SubResource("Resource_blpub"), SubResource("Resource_xvh7y"), SubResource("Resource_yfg5e"), SubResource("Resource_ncdkr"), SubResource("Resource_auyl2"), SubResource("Resource_3ntw1"), SubResource("Resource_vjon5"), SubResource("Resource_l4pwb"), SubResource("Resource_8p55k"), SubResource("Resource_nl57t"), SubResource("Resource_7jb26"), SubResource("Resource_kdc3d"), SubResource("Resource_76drn"), SubResource("Resource_yn2ju"), SubResource("Resource_fiufm"), SubResource("Resource_mp5n1"), SubResource("Resource_mivjt"), SubResource("Resource_5nj2o"), SubResource("Resource_qjv8j")])

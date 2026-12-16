@@ -1,0 +1,12 @@
+"AppBuild"
+{
+	"AppID" "{{APP_ID}}"
+	"Desc" "{{DESCRIPTION}}"
+	"ContentRoot" "{{CONTENT_ROOT}}"
+	"BuildOutput" "{{BUILD_OUTPUT}}"
+	"SetLive" "{{SET_LIVE}}"
+	"Depots"
+	{
+		"{{DEPOT_ID}}" "depot_build_{{DEPOT_ID}}.vdf"
+	}
+}

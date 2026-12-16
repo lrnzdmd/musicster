@@ -1,0 +1,165 @@
+[gd_scene load_steps=6 format=3 uid="uid://cassette_player_01"]
+
+[ext_resource type="Script" path="res://scenes/ui/CassettePlayer.gd" id="1_cassette"]
+[ext_resource type="Script" path="res://scenes/ui/CassetteArt.gd" id="2_art"]
+[ext_resource type="Script" path="res://scenes/ui/CassetteReel.gd" id="3_reel"]
+[ext_resource type="Script" path="res://scenes/ui/VuMeter.gd" id="4_vu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TokenWallet.tscn" id="5_wallet"]
+
+[node name="CassettePlayer" type="Control"]
+custom_minimum_size = Vector2(280, 110)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 280.0
+offset_bottom = 110.0
+script = ExtResource("1_cassette")
+
+[node name="TokenWallet" parent="." instance=ExtResource("5_wallet")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -86.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+compact_header = true
+
+[node name="Chassis" type="PanelContainer" parent="."]
+theme_type_variation = &"CassetteChassis"
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HBox" type="HBoxContainer" parent="Chassis"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="TapeWell" type="Control" parent="Chassis/HBox"]
+custom_minimum_size = Vector2(124, 88)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="CassetteBody" type="Control" parent="Chassis/HBox/TapeWell"]
+unique_name_in_owner = true
+theme_type_variation = &"CassetteArt"
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_art")
+
+[node name="ReelsHBox" type="HBoxContainer" parent="Chassis/HBox/TapeWell"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="LeftReel" type="Control" parent="Chassis/HBox/TapeWell/ReelsHBox"]
+unique_name_in_owner = true
+theme_type_variation = &"CassetteArt"
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+pivot_offset = Vector2(11, 11)
+script = ExtResource("3_reel")
+
+[node name="Spacer" type="Control" parent="Chassis/HBox/TapeWell/ReelsHBox"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="RightReel" type="Control" parent="Chassis/HBox/TapeWell/ReelsHBox"]
+unique_name_in_owner = true
+theme_type_variation = &"CassetteArt"
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+pivot_offset = Vector2(11, 11)
+script = ExtResource("3_reel")
+
+[node name="ControlsVBox" type="VBoxContainer" parent="Chassis/HBox"]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="LedHBox" type="HBoxContainer" parent="Chassis/HBox/ControlsVBox"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="StatusLed" type="ColorRect" parent="Chassis/HBox/ControlsVBox/LedHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.176471, 0.803922, 0.372549, 1)
+
+[node name="StatusText" type="Label" parent="Chassis/HBox/ControlsVBox/LedHBox"]
+unique_name_in_owner = true
+theme_type_variation = &"LabelTiny"
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+text = "CASSETTE_PLAYING"
+vertical_alignment = 1
+
+[node name="CounterLabel" type="Label" parent="Chassis/HBox/ControlsVBox/LedHBox"]
+unique_name_in_owner = true
+visible = false
+theme_type_variation = &"LabelHudYellowSmall"
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+text = "042"
+horizontal_alignment = 2
+
+[node name="VuMeter" type="Control" parent="Chassis/HBox/ControlsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 16)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("4_vu")
+
+[node name="PlayPauseButton" type="Button" parent="Chassis/HBox/ControlsVBox"]
+unique_name_in_owner = true
+theme_type_variation = &"ActionDenseGo"
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 10
+text = "CASSETTE_PAUSE"
+
+[node name="StatusLabel" type="Label" parent="Chassis/HBox/ControlsVBox"]
+unique_name_in_owner = true
+visible = false
+theme_type_variation = &"LabelTiny"
+layout_mode = 2
+mouse_filter = 2
+text = "CASSETTE_READY"
+clip_text = true

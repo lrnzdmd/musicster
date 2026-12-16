@@ -1,0 +1,183 @@
+[gd_scene format=3 uid="uid://b23v8sllp40me"]
+
+[ext_resource type="Script" path="res://scenes/overlays/GameOverPodium.gd" id="1_podium"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ModalHeader.tscn" id="2_header"]
+[ext_resource type="Script" path="res://scenes/ui/CornerMarks.gd" id="3_marks"]
+
+[node name="GameOverPodium" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_podium")
+size_class = 3
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ModalShell"
+
+[node name="CornerMarks" type="Control" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"CornerMarksMoment"
+script = ExtResource("3_marks")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Header" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" instance=ExtResource("2_header")]
+unique_name_in_owner = true
+layout_mode = 2
+tone = 3
+title = "PODIUM_TITLE"
+show_close = false
+
+[node name="Body" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Main" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Body"]
+custom_minimum_size = Vector2(680, 0)
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="WinnerBlock" type="PanelContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Body/Main"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WinnerBlock"
+
+[node name="WinnerRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Body/Main/WinnerBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="WinnerColumn" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Body/Main/WinnerBlock/WinnerRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 2
+
+[node name="WinnerCaption" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Body/Main/WinnerBlock/WinnerRow/WinnerColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelHudCream"
+text = "GOP_CAPTION_WON"
+uppercase = true
+
+[node name="WinnerLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Body/Main/WinnerBlock/WinnerRow/WinnerColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_type_variation = &"PodiumWinnerName"
+text = "Dr. GanjaWeed"
+autowrap_mode = 3
+
+[node name="WinnerScore" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Body/Main/WinnerBlock/WinnerRow/WinnerColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelHudCream"
+
+[node name="AwardsList" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Body/Main"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="PodiumSteps" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Body/Main"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="RankingsList" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Body/Main"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RecapColumn" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Body"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(580, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="RecapTitle" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Body/RecapColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ModalSection"
+text = "RECAP_TITLE"
+
+[node name="RecapScroll" type="ScrollContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Body/RecapColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 320)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="RecapList" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Body/RecapColumn/RecapScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="ButtonsRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="MenuButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 52)
+layout_mode = 2
+theme_type_variation = &"ActionSecondary"
+text = "PODIUM_MENU"
+
+[node name="Spacer" type="Control" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="WaitChip" type="PanelContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"ChipPause"
+
+[node name="WaitText" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsRow/WaitChip"]
+layout_mode = 2
+theme_type_variation = &"ChipTextLight"
+text = "GOP_WAIT_HOST"
+
+[node name="WaitingRoomButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(210, 52)
+layout_mode = 2
+theme_type_variation = &"ActionSecondary"
+text = "PODIUM_WAITING_ROOM"
+
+[node name="RematchButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 52)
+layout_mode = 2
+theme_type_variation = &"ActionGo"
+text = "PODIUM_REMATCH"

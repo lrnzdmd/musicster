@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/components/BetToken.gd" id="1_token"]
+[ext_resource type="Shader" path="res://assets/shaders/bet_token.gdshader" id="2_shader"]
+[ext_resource type="Script" path="res://scenes/ui/AvatarDisc.gd" id="3_disc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_token"]
+resource_local_to_scene = true
+shader = ExtResource("2_shader")
+shader_parameter/token_type = 0
+
+[node name="BetToken" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_token")
+
+[node name="Art" type="ColorRect" parent="."]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_token")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Plate" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Face" type="PanelContainer" parent="Plate"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_disc")
+
+[node name="Texts" type="VBoxContainer" parent="Plate"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = -4
+alignment = 1
+
+[node name="PlateSeq" type="Label" parent="Plate/Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BetTokenSeq"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tag" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 30.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"BetTokenTag"
+
+[node name="Row" type="HBoxContainer" parent="Tag"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="NameLabel" type="Label" parent="Tag/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BetTokenTagText"
+vertical_alignment = 1
+
+[node name="SeqLabel" type="Label" parent="Tag/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BetTokenTagText"
+vertical_alignment = 1

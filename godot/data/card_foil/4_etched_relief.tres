@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CardFoilProfile" format=3 uid="uid://dlnukaq4ypg1b"]
+
+[ext_resource type="Script" uid="uid://ceg5vgs4we03x" path="res://data/models/CardFoilProfile.gd" id="1_7cvte"]
+
+[resource]
+resource_name = "4 - Etched Relief"
+script = ExtResource("1_7cvte")
+pattern = 4
+intensity = 1.1
+sparkle = 1.35
+pattern_speed = 0.3
+shimmer_speed = 0.4
+paper_foil = 0.8
+wedge_foil = 1.15
+banner_foil = 1.0
+art_foil = 0.15
+rim_foil = 0.95
+text_foil = 1.0
+over_glint = 0.2
+blend_mode = 2
+foil_tint = Color(0.98, 0.92, 0.78, 1)
+foil_contrast = 1.35

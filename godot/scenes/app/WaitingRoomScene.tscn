@@ -1,0 +1,191 @@
+[gd_scene format=3 uid="uid://b3yvxijeve7m3"]
+
+[ext_resource type="Script" uid="uid://dcoecc77tuk4o" path="res://scenes/app/WaitingRoomScene.gd" id="1_waiting_room"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MusicBackground.tscn" id="2_fyaw2"]
+[ext_resource type="Material" uid="uid://bgemq1jtogkkw" path="res://assets/materials/bg_mat.tres" id="3_fyaw2"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icons/arrow_right.svg" id="go_icon"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/AvatarBand.tscn" id="99_band"]
+
+[node name="WaitingRoomScene" type="Control" unique_id=160499565]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_waiting_room")
+
+[node name="MusicBackground" parent="." unique_id=1755731188 instance=ExtResource("2_fyaw2")]
+material = ExtResource("3_fyaw2")
+layout_mode = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1495914917]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LobbyPanel" type="PanelContainer" parent="CenterContainer" unique_id=1188339238]
+custom_minimum_size = Vector2(760, 640)
+layout_mode = 2
+theme_type_variation = &"ModalShell"
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/LobbyPanel" unique_id=2120018029]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 28
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/LobbyPanel/MarginContainer" unique_id=873635605]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HeaderHBox" type="HBoxContainer" parent="CenterContainer/LobbyPanel/MarginContainer/VBox" unique_id=96438295]
+layout_mode = 2
+
+[node name="TitleVBox" type="VBoxContainer" parent="CenterContainer/LobbyPanel/MarginContainer/VBox/HeaderHBox" unique_id=1188880306]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/LobbyPanel/MarginContainer/VBox/HeaderHBox/TitleVBox" unique_id=1581665415]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelTitle"
+text = "WAITING_TITLE"
+
+[node name="RoomStatusLabel" type="Label" parent="CenterContainer/LobbyPanel/MarginContainer/VBox/HeaderHBox/TitleVBox" unique_id=2068671369]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelMutedCaption"
+text = "WAITING_STATUS"
+
+[node name="RoomCodeBadge" type="PanelContainer" parent="CenterContainer/LobbyPanel/MarginContainer/VBox/HeaderHBox" unique_id=1097817263]
+layout_mode = 2
+theme_type_variation = &"Badge"
+
+[node name="RoomCodeLabel" type="Label" parent="CenterContainer/LobbyPanel/MarginContainer/VBox/HeaderHBox/RoomCodeBadge" unique_id=1030157772]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelMedium"
+text = "WAITING_ROOM_CODE"
+
+[node name="InviteButton" type="Button" parent="CenterContainer/LobbyPanel/MarginContainer/VBox/HeaderHBox" unique_id=1764302215]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(130, 36)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"ActionDenseSecondary"
+text = "WR_INVITE"
+
+[node name="MenuButton" type="Button" parent="CenterContainer/LobbyPanel/MarginContainer/VBox/HeaderHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 36)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"ActionDenseSecondary"
+text = "GAME_MENU"
+
+[node name="HSeparator" type="HSeparator" parent="CenterContainer/LobbyPanel/MarginContainer/VBox" unique_id=1178994300]
+layout_mode = 2
+
+[node name="Band" parent="CenterContainer/LobbyPanel/MarginContainer/VBox" instance=ExtResource("99_band")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ModeBar" type="HBoxContainer" parent="CenterContainer/LobbyPanel/MarginContainer/VBox" unique_id=1423894497]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="GameModeLabel" type="Label" parent="CenterContainer/LobbyPanel/MarginContainer/VBox/ModeBar" unique_id=112424649]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"LabelBody"
+text = "WAITING_MODE_LABEL"
+horizontal_alignment = 2
+
+[node name="GameModeOption" type="OptionButton" parent="CenterContainer/LobbyPanel/MarginContainer/VBox/ModeBar" unique_id=923379802]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 36)
+layout_mode = 2
+theme_type_variation = &"ActionDenseSecondary"
+
+[node name="RulesButton" type="Button" parent="CenterContainer/LobbyPanel/MarginContainer/VBox/ModeBar" unique_id=1181838709]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 36)
+layout_mode = 2
+theme_type_variation = &"ActionDenseSecondary"
+text = "WAITING_RULES"
+
+[node name="DeckBar" type="HBoxContainer" parent="CenterContainer/LobbyPanel/MarginContainer/VBox" unique_id=1480939240]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="RosterHeader" type="Label" parent="CenterContainer/LobbyPanel/MarginContainer/VBox/DeckBar" unique_id=1883137694]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"LabelMedium"
+text = "WAITING_PLAYERS_LABEL"
+
+[node name="AddBotButton" type="Button" parent="CenterContainer/LobbyPanel/MarginContainer/VBox/DeckBar" unique_id=70167450]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 36)
+layout_mode = 2
+theme_type_variation = &"ActionDenseSecondary"
+text = "WAITING_ADD_BOT"
+
+[node name="DeckLabel" type="Label" parent="CenterContainer/LobbyPanel/MarginContainer/VBox/DeckBar" unique_id=1393609829]
+layout_mode = 2
+theme_type_variation = &"LabelBody"
+text = "WAITING_DECK_LABEL"
+
+[node name="DeckOption" type="OptionButton" parent="CenterContainer/LobbyPanel/MarginContainer/VBox/DeckBar" unique_id=678508013]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 36)
+layout_mode = 2
+theme_type_variation = &"ActionDenseSecondary"
+
+[node name="RosterScroll" type="ScrollContainer" parent="CenterContainer/LobbyPanel/MarginContainer/VBox" unique_id=210459755]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"ScrollFrame"
+horizontal_scroll_mode = 0
+
+[node name="PlayerList" type="VBoxContainer" parent="CenterContainer/LobbyPanel/MarginContainer/VBox/RosterScroll" unique_id=118865515]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="BottomActions" type="HBoxContainer" parent="CenterContainer/LobbyPanel/MarginContainer/VBox" unique_id=169505061]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LeaveButton" type="Button" parent="CenterContainer/LobbyPanel/MarginContainer/VBox/BottomActions" unique_id=427511930]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 52)
+layout_mode = 2
+theme_type_variation = &"ActionSecondary"
+text = "WAITING_LEAVE"
+
+[node name="ReadyButton" type="Button" parent="CenterContainer/LobbyPanel/MarginContainer/VBox/BottomActions" unique_id=394599955]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 52)
+layout_mode = 2
+theme_type_variation = &"ActionDanger"
+text = "WAITING_READY"
+
+[node name="StartGameButton" type="Button" parent="CenterContainer/LobbyPanel/MarginContainer/VBox/BottomActions" unique_id=1606587725]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ActionGo"
+text = "WAITING_START"
+icon = ExtResource("go_icon")
+icon_alignment = 2

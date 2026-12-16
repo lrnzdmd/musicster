@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bq4d57y818m1l"]
+
+[ext_resource type="Script" path="res://tests/test_card_look.gd" id="1_test"]
+
+[node name="TestCardLook" type="Node"]
+script = ExtResource("1_test")

@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/components/SortableCardItem.gd" id="1_item"]
+[ext_resource type="PackedScene" path="res://scenes/ui/Card.tscn" id="2_card"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icons/chevron_left.svg" id="prev_icon"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icons/chevron_right.svg" id="next_icon"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icons/volume_2.svg" id="listen_icon"]
+
+[node name="SortableCardItem" type="VBoxContainer"]
+theme_override_constants/separation = 12
+script = ExtResource("1_item")
+
+[node name="Letter" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelHeading"
+horizontal_alignment = 1
+
+[node name="Card" parent="." instance=ExtResource("2_card")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 225)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="NoteField" type="LineEdit" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+tooltip_text = "HS_NOTE_TIP"
+theme_type_variation = &"NameField"
+placeholder_text = "HS_NOTE_PLACEHOLDER"
+alignment = 1
+max_length = 16
+context_menu_enabled = false
+
+[node name="Buttons" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="LeftButton" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 48)
+layout_mode = 2
+theme_type_variation = &"IconDenseSecondary"
+icon = ExtResource("prev_icon")
+icon_alignment = 1
+
+[node name="ListenButton" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 48)
+layout_mode = 2
+tooltip_text = "HS_LISTEN_TIP"
+theme_type_variation = &"IconDenseSecondary"
+icon = ExtResource("listen_icon")
+icon_alignment = 1
+
+[node name="RightButton" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 48)
+layout_mode = 2
+theme_type_variation = &"IconDenseSecondary"
+icon = ExtResource("next_icon")
+icon_alignment = 1

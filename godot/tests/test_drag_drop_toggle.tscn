@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ci15x06xhyx1a"]
+
+[ext_resource type="Script" path="res://tests/test_drag_drop_toggle.gd" id="1_test"]
+
+[node name="TestDragDropToggle" type="Node"]
+script = ExtResource("1_test")

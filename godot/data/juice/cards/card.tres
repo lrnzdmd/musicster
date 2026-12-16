@@ -1,0 +1,86 @@
+[gd_resource type="Resource" script_class="CardJuice" format=3 uid="uid://3uwn1senvhfd"]
+
+[ext_resource type="Script" uid="uid://cp4s5es6hbl2q" path="res://data/models/juice/TweenSpec.gd" id="1_j4h6x"]
+[ext_resource type="Script" uid="uid://rr3cfkee5sa2" path="res://data/models/juice/HoverSpec.gd" id="2_tsnk7"]
+[ext_resource type="Script" uid="uid://61668pkrfak1" path="res://data/models/juice/CardJuice.gd" id="3_1erld"]
+
+[sub_resource type="Resource" id="Resource_jhbi6"]
+script = ExtResource("1_j4h6x")
+duration = 0.14
+
+[sub_resource type="Resource" id="Resource_2uket"]
+script = ExtResource("1_j4h6x")
+duration = 0.08
+transition = 4
+easing = 2
+
+[sub_resource type="Resource" id="Resource_mus3e"]
+script = ExtResource("1_j4h6x")
+duration = 0.13
+transition = 4
+easing = 0
+
+[sub_resource type="Resource" id="Resource_i36px"]
+script = ExtResource("1_j4h6x")
+duration = 0.12
+
+[sub_resource type="Resource" id="Resource_1xgqq"]
+script = ExtResource("1_j4h6x")
+duration = 0.14
+transition = 4
+
+[sub_resource type="Resource" id="Resource_0ylp3"]
+script = ExtResource("2_tsnk7")
+scale = 1.035
+shadow_offset = Vector2(9, 9)
+enter = SubResource("Resource_i36px")
+exit = SubResource("Resource_1xgqq")
+
+[sub_resource type="Resource" id="Resource_gqt7k"]
+script = ExtResource("1_j4h6x")
+duration = 0.25
+transition = 0
+easing = 2
+
+[sub_resource type="Resource" id="Resource_vamj3"]
+script = ExtResource("1_j4h6x")
+duration = 0.25
+
+[sub_resource type="Resource" id="Resource_ln8mo"]
+script = ExtResource("1_j4h6x")
+duration = 0.12
+transition = 7
+
+[sub_resource type="Resource" id="Resource_3fhmn"]
+script = ExtResource("1_j4h6x")
+duration = 0.14
+transition = 7
+
+[sub_resource type="Resource" id="Resource_45pb6"]
+script = ExtResource("1_j4h6x")
+duration = 0.1
+transition = 7
+
+[sub_resource type="Resource" id="Resource_d8pbs"]
+script = ExtResource("1_j4h6x")
+duration = 0.35
+transition = 0
+
+[sub_resource type="Resource" id="Resource_vbk52"]
+script = ExtResource("1_j4h6x")
+duration = 0.35
+transition = 6
+
+[resource]
+script = ExtResource("3_1erld")
+hover = SubResource("Resource_0ylp3")
+shadow_enter = SubResource("Resource_ln8mo")
+shadow_exit = SubResource("Resource_3fhmn")
+shadow_lift = SubResource("Resource_45pb6")
+flip_squash = SubResource("Resource_mus3e")
+flip_open = SubResource("Resource_jhbi6")
+flip_settle = SubResource("Resource_2uket")
+verdict_pop = SubResource("Resource_vbk52")
+verdict_blend = SubResource("Resource_d8pbs")
+option_emphasis = SubResource("Resource_vamj3")
+option_dim = SubResource("Resource_gqt7k")

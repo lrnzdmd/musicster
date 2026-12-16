@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="LocalClipProfile" format=3]
+
+[ext_resource type="Script" path="res://data/models/local_music/LocalClipProfile.gd" id="1_clip"]
+
+[resource]
+script = ExtResource("1_clip")

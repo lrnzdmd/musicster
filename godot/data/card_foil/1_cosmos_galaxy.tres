@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CardFoilProfile" format=3 uid="uid://cpgo8fvyn48yv"]
+
+[ext_resource type="Script" uid="uid://ceg5vgs4we03x" path="res://data/models/CardFoilProfile.gd" id="1_oethk"]
+
+[resource]
+resource_name = "1 - Cosmos Galaxy"
+script = ExtResource("1_oethk")
+pattern = 1
+intensity = 1.25
+sparkle = 1.75
+pattern_speed = 0.45
+shimmer_speed = 0.4
+paper_foil = 0.0
+banner_foil = 0.3
+art_foil = 1.25
+over_glint = 0.35
+blend_mode = 1
+glint_color = Color(1, 0.98, 0.86, 1)

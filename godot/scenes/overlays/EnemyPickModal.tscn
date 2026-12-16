@@ -1,0 +1,157 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/overlays/EnemyPickModal.gd" id="1_pick"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ModalHeader.tscn" id="2_header"]
+[ext_resource type="Script" path="res://scenes/ui/CornerMarks.gd" id="3_marks"]
+[ext_resource type="PackedScene" path="res://scenes/ui/Card.tscn" id="4_card"]
+[ext_resource type="Script" path="res://scenes/ui/components/PreviewPlayer.gd" id="5_preview"]
+
+[node name="EnemyPickModal" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pick")
+size_class = 4
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ModalShell"
+
+[node name="CornerMarks" type="Control" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"CornerMarksMoment"
+script = ExtResource("3_marks")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 32
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Header" parent="CenterContainer/PanelContainer/MarginContainer/VBox" instance=ExtResource("2_header")]
+unique_name_in_owner = true
+layout_mode = 2
+kicker = "EC_PICK_KICKER"
+show_close = false
+
+[node name="HintLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox"]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_type_variation = &"LabelMedium"
+text = "EC_PICK_BODY"
+autowrap_mode = 2
+
+[node name="Cards" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 36
+alignment = 1
+
+[node name="Column0" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/Cards"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Card0" parent="CenterContainer/PanelContainer/MarginContainer/VBox/Cards/Column0" instance=ExtResource("4_card")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 255)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="Listen0" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/Cards/Column0"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"ActionDenseSecondary"
+text = "EC_LISTEN_BTN"
+
+[node name="Pick0" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/Cards/Column0"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"ActionPrimary"
+text = "EC_PICK_BTN"
+
+[node name="Column1" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/Cards"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Card1" parent="CenterContainer/PanelContainer/MarginContainer/VBox/Cards/Column1" instance=ExtResource("4_card")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 255)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="Listen1" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/Cards/Column1"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"ActionDenseSecondary"
+text = "EC_LISTEN_BTN"
+
+[node name="Pick1" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/Cards/Column1"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"ActionPrimary"
+text = "EC_PICK_BTN"
+
+[node name="Column2" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/Cards"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Card2" parent="CenterContainer/PanelContainer/MarginContainer/VBox/Cards/Column2" instance=ExtResource("4_card")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 255)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="Listen2" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/Cards/Column2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"ActionDenseSecondary"
+text = "EC_LISTEN_BTN"
+
+[node name="Pick2" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/Cards/Column2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"ActionPrimary"
+text = "EC_PICK_BTN"
+
+[node name="CountdownLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"FieldHint"
+text = "EC_PICK_SECONDS"
+horizontal_alignment = 1
+
+[node name="PreviewPlayer" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("5_preview")

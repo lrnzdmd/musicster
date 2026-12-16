@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/MusicBackground.gd" id="1_script"]
+[ext_resource type="Material" uid="uid://bgemq1jtogkkw" path="res://assets/materials/bg_mat.tres" id="2_mat"]
+
+[node name="MusicBackground" type="ColorRect"]
+material = ExtResource("2_mat")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.88, 0.86, 0.82, 1)
+script = ExtResource("1_script")
+bus_name = &"Music"

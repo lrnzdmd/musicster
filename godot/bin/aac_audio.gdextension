@@ -1,0 +1,11 @@
+[configuration]
+entry_symbol = "aac_audio_init"
+compatibility_minimum = "4.1"
+
+[libraries]
+macos.debug = "res://bin/libaac_audio.macos.template_debug.arm64.dylib"
+macos.release = "res://bin/libaac_audio.macos.template_release.arm64.dylib"
+windows.debug.x86_64 = "res://bin/libaac_audio.windows.template_debug.x86_64.dll"
+windows.release.x86_64 = "res://bin/libaac_audio.windows.template_release.x86_64.dll"
+linux.debug.x86_64 = "res://bin/libaac_audio.linux.template_debug.x86_64.so"
+linux.release.x86_64 = "res://bin/libaac_audio.linux.template_release.x86_64.so"

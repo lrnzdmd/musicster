@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cany1531l452s"]
+
+[ext_resource type="Shader" uid="uid://dguj8472cj1j3" path="res://assets/shaders/vortex.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/speed = 0.14
+shader_parameter/swirl_strength = 2.8
+shader_parameter/wave_intensity = 0.6
+shader_parameter/color_dark = Color(0.016, 0.038, 0.024, 1)
+shader_parameter/color_felt_dark = Color(0.038, 0.088, 0.058, 1)
+shader_parameter/color_felt_mid = Color(0.075, 0.165, 0.105, 1)
+shader_parameter/color_highlight = Color(0.105, 0.22, 0.145, 1)
+shader_parameter/vignette_radius = 1.35
+shader_parameter/vignette_softness = 0.22
+shader_parameter/scanline_strength = 0.035
+shader_parameter/noise_strength = 0.025

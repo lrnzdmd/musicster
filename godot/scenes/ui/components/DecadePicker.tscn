@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/components/DecadePicker.gd" id="1_picker"]
+
+[node name="DecadePicker" type="HFlowContainer"]
+custom_minimum_size = Vector2(980, 0)
+mouse_filter = 2
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+alignment = 1
+script = ExtResource("1_picker")

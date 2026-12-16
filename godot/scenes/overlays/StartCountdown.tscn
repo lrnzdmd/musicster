@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cd5p8rq57bm1a"]
+
+[ext_resource type="Script" path="res://scenes/overlays/StartCountdown.gd" id="1_start_countdown"]
+
+[node name="StartCountdown" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+visible = false
+script = ExtResource("1_start_countdown")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0, 0, 0, 0.65)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CountLabel" type="Label" parent="CenterContainer"]
+theme_type_variation = "CountdownStep"
+custom_minimum_size = Vector2(240, 200)
+layout_mode = 2
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1

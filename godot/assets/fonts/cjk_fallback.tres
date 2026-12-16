@@ -1,0 +1,4 @@
+[gd_resource type="SystemFont" format=3 uid="uid://cjkfallback001"]
+
+[resource]
+font_names = PackedStringArray("Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", "SimHei", "SimSun", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "WenQuanYi Micro Hei", "sans-serif")

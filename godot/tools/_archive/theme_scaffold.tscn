@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tools/theme_scaffold.gd" id="1_scaffold"]
+
+[node name="ThemeScaffold" type="Node"]
+script = ExtResource("1_scaffold")

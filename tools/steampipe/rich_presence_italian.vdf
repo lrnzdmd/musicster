@@ -1,0 +1,10 @@
+"lang"
+{
+	"Language" "italian"
+	"Tokens"
+	{
+		"#Status_Menu" "Nel menu"
+		"#Status_Waiting" "In sala d'attesa · %mode% · %players%/%max%"
+		"#Status_Playing" "In partita · %mode%"
+	}
+}

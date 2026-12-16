@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="LookProfile" format=3]
+
+[ext_resource type="Script" path="res://data/models/LookProfile.gd" id="1_look"]
+[ext_resource type="Resource" uid="uid://da4yhce0potys" path="res://data/juice/default.tres" id="2_juice"]
+[ext_resource type="Resource" path="res://data/card_skins/catalog.tres" id="3_skins"]
+[ext_resource type="Resource" path="res://data/genres/default.tres" id="4_genres"]
+[ext_resource type="Resource" path="res://data/look/bet_token.tres" id="18_bet_token"]
+[ext_resource type="Resource" path="res://data/palettes/neo-dark.tres" id="5_pal_dark"]
+[ext_resource type="Resource" path="res://data/palettes/neo-light.tres" id="6_pal_light"]
+[ext_resource type="Resource" uid="uid://ckw3j258rqub5" path="res://data/look/player_colors.tres" id="13_colors"]
+[ext_resource type="Resource" uid="uid://b1efi2kqr18qb" path="res://data/look/layout.tres" id="17_layout"]
+[ext_resource type="Theme" uid="uid://5fi468406ct0" path="res://themes/neo-dark.tres" id="7_theme_dark"]
+[ext_resource type="Theme" path="res://themes/neo-light.tres" id="8_theme_light"]
+[ext_resource type="Resource" uid="uid://dbrhpp255lu86" path="res://data/look/background_dark.tres" id="9_bg_dark"]
+[ext_resource type="Resource" uid="uid://cqxnn2nh1qhg0" path="res://data/look/background_light.tres" id="10_bg_light"]
+[ext_resource type="Resource" path="res://data/look/background_perf.tres" id="19_bg_perf"]
+[ext_resource type="Material" uid="uid://bgemq1jtogkkw" path="res://assets/materials/bg_mat.tres" id="14_bg"]
+[ext_resource type="Material" uid="uid://cany1531l452s" path="res://assets/materials/table_felt.tres" id="15_felt"]
+[ext_resource type="Resource" path="res://data/local_music/default_clip.tres" id="12_clip"]
+[ext_resource type="Resource" path="res://data/sfx/default.tres" id="20_sfx"]
+
+[resource]
+script = ExtResource("1_look")
+juice = ExtResource("2_juice")
+card_skins = ExtResource("3_skins")
+genre_icons = ExtResource("4_genres")
+bet_token = ExtResource("18_bet_token")
+palette_dark = ExtResource("5_pal_dark")
+palette_light = ExtResource("6_pal_light")
+player_colors = ExtResource("13_colors")
+layout = ExtResource("17_layout")
+theme_dark = ExtResource("7_theme_dark")
+theme_light = ExtResource("8_theme_light")
+background = ExtResource("14_bg")
+background_dark = ExtResource("9_bg_dark")
+background_light = ExtResource("10_bg_light")
+background_perf = ExtResource("19_bg_perf")
+table_felt = ExtResource("15_felt")
+local_clip = ExtResource("12_clip")
+sfx = ExtResource("20_sfx")

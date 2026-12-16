@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/ModalHeader.gd" id="1_header"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icons/x.svg" id="2_close_icon"]
+
+[node name="ModalHeader" type="VBoxContainer"]
+theme_override_constants/separation = 6
+script = ExtResource("1_header")
+
+[node name="Kicker" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ModalKicker"
+uppercase = true
+
+[node name="TitleRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitlePlate" type="PanelContainer" parent="TitleRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_type_variation = &"ModalTitlePlate"
+
+[node name="TitleText" type="Label" parent="TitleRow/TitlePlate"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ModalTitle"
+uppercase = true
+
+[node name="Spacer" type="Control" parent="TitleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="CloseButton" type="Button" parent="TitleRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"ModalClose"
+icon = ExtResource("2_close_icon")
+icon_alignment = 1

@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[node name="RulerTag" type="PanelContainer"]
+mouse_filter = 2
+theme_type_variation = &"YearChip"
+
+[node name="Text" type="Label" parent="."]
+layout_mode = 2
+theme_type_variation = &"YearChipText"
+horizontal_alignment = 1
+vertical_alignment = 1

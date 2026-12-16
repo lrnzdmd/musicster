@@ -1,0 +1,135 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://qpo0oadt5cax" path="res://scenes/ui/components/TrackRow.gd" id="1_row"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/GenreIcons.tscn" id="2_genre"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icons/play.svg" id="3_play_icon"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icons/x.svg" id="4_remove_icon"]
+
+[node name="TrackRow" type="PanelContainer"]
+size_flags_horizontal = 3
+theme_type_variation = &"TrackRow"
+script = ExtResource("1_row")
+
+[node name="HBox" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="PlayBtn" type="Button" parent="HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+theme_type_variation = &"TrackPlayButton"
+icon = ExtResource("3_play_icon")
+icon_alignment = 1
+
+[node name="YearChip" type="PanelContainer" parent="HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"YearChip"
+
+[node name="YearText" type="Label" parent="HBox/YearChip"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"YearChipText"
+text = "?"
+horizontal_alignment = 1
+
+[node name="ClipChip" type="PanelContainer" parent="HBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"YearChip"
+
+[node name="ClipText" type="Label" parent="HBox/ClipChip"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"YearChipText"
+text = "DB_CLIP_AUTO_SHORT"
+horizontal_alignment = 1
+
+[node name="GenreIcons" parent="HBox" instance=ExtResource("2_genre")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 0)
+layout_mode = 2
+mouse_filter = 1
+keep_space = true
+
+[node name="TitleLabel" type="Label" parent="HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.4
+theme_type_variation = &"LabelBody"
+text_overrun_behavior = 3
+
+[node name="ArtistLabel" type="Label" parent="HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"LabelMuted"
+text_overrun_behavior = 3
+
+[node name="FoilChip" type="PanelContainer" parent="HBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"Chip"
+
+[node name="FoilText" type="Label" parent="HBox/FoilChip"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelOnGold"
+text = "FOIL_CHIP"
+horizontal_alignment = 1
+
+[node name="DifficultyLabel" type="Label" parent="HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+mouse_filter = 0
+theme_type_variation = &"LabelMutedCaption"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WarnBadge" type="Label" parent="HBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(24, 32)
+layout_mode = 2
+mouse_filter = 0
+theme_type_variation = &"LabelWarning"
+text = "!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AddBtn" type="Button" parent="HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 32)
+layout_mode = 2
+theme_type_variation = &"TrackAddButton"
+text = "DB_ROW_ADD"
+icon_alignment = 2
+
+[node name="RemoveBtn" type="Button" parent="HBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+theme_type_variation = &"TrackRemoveButton"
+icon = ExtResource("4_remove_icon")
+icon_alignment = 1
+
+[connection signal="pressed" from="HBox/PlayBtn" to="." method="_on_play_btn_pressed"]
+[connection signal="pressed" from="HBox/AddBtn" to="." method="_on_add_btn_pressed"]
+[connection signal="pressed" from="HBox/RemoveBtn" to="." method="_on_remove_btn_pressed"]

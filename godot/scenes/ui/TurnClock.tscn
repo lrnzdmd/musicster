@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/TurnClock.gd" id="1_script"]
+
+[node name="TurnClock" type="Control"]
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Caption" type="Label" parent="."]
+visible = false
+layout_mode = 0
+theme_type_variation = &"ClockCaption"
+vertical_alignment = 1
+
+[node name="Digits" type="Label" parent="."]
+layout_mode = 0
+theme_type_variation = &"ClockDigitsPaused"
+text = "—"
+horizontal_alignment = 1
+vertical_alignment = 1

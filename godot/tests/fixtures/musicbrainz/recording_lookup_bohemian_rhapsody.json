@@ -1,0 +1,117 @@
+{
+    "id":  "b1a9c0e9-d987-4042-ae91-78d6a3267d69",
+    "title":  "Bohemian Rhapsody",
+    "genres":  [
+                   {
+                       "name":  "alternative rock",
+                       "count":  1
+                   },
+                   {
+                       "name":  "arena rock",
+                       "count":  1
+                   },
+                   {
+                       "name":  "art rock",
+                       "count":  4
+                   },
+                   {
+                       "name":  "baroque pop",
+                       "count":  2
+                   },
+                   {
+                       "name":  "classic rock",
+                       "count":  4
+                   },
+                   {
+                       "name":  "glam",
+                       "count":  1
+                   },
+                   {
+                       "name":  "glam rock",
+                       "count":  3
+                   },
+                   {
+                       "name":  "hard rock",
+                       "count":  9
+                   },
+                   {
+                       "name":  "heavy metal",
+                       "count":  1
+                   },
+                   {
+                       "name":  "pop",
+                       "count":  1
+                   },
+                   {
+                       "name":  "pop rock",
+                       "count":  2
+                   },
+                   {
+                       "name":  "progressive rock",
+                       "count":  8
+                   },
+                   {
+                       "name":  "rock",
+                       "count":  13
+                   },
+                   {
+                       "name":  "rock opera",
+                       "count":  2
+                   }
+               ],
+    "artist-credit":  [
+                          {
+                              "name":  "Queen",
+                              "artist":  {
+                                             "id":  "0383dadf-2a4e-4d10-a46a-e9e041da8eb3",
+                                             "name":  "Queen",
+                                             "genres":  [
+                                                            {
+                                                                "name":  "art rock",
+                                                                "count":  15
+                                                            },
+                                                            {
+                                                                "name":  "baroque pop",
+                                                                "count":  1
+                                                            },
+                                                            {
+                                                                "name":  "classic rock",
+                                                                "count":  8
+                                                            },
+                                                            {
+                                                                "name":  "disco",
+                                                                "count":  1
+                                                            },
+                                                            {
+                                                                "name":  "glam rock",
+                                                                "count":  25
+                                                            },
+                                                            {
+                                                                "name":  "hard rock",
+                                                                "count":  22
+                                                            },
+                                                            {
+                                                                "name":  "pop",
+                                                                "count":  1
+                                                            },
+                                                            {
+                                                                "name":  "pop rock",
+                                                                "count":  11
+                                                            },
+                                                            {
+                                                                "name":  "progressive rock",
+                                                                "count":  6
+                                                            },
+                                                            {
+                                                                "name":  "rock",
+                                                                "count":  44
+                                                            },
+                                                            {
+                                                                "name":  "symphonic rock",
+                                                                "count":  6
+                                                            }
+                                                        ]
+                                         }
+                          }
+                      ]
+}

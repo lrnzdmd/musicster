@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CardSkinCatalog" format=3]
+
+[ext_resource type="Script" path="res://data/models/CardSkinCatalog.gd" id="1_catalog"]
+[ext_resource type="Script" path="res://data/models/CardSkin.gd" id="2_skin"]
+[ext_resource type="Resource" uid="uid://dpckx277xpba4" path="res://data/card_looks/neo.tres" id="3_neo"]
+[ext_resource type="Resource" path="res://data/card_looks/vintage.tres" id="4_vintage"]
+
+[sub_resource type="Resource" id="Skin_neo"]
+script = ExtResource("2_skin")
+id = &"neo"
+name_key = "SKIN_NEO"
+look = ExtResource("3_neo")
+
+[sub_resource type="Resource" id="Skin_vintage"]
+script = ExtResource("2_skin")
+id = &"vintage"
+name_key = "SKIN_VINTAGE"
+look = ExtResource("4_vintage")
+
+[resource]
+script = ExtResource("1_catalog")
+skins = Array[ExtResource("2_skin")]([SubResource("Skin_neo"), SubResource("Skin_vintage")])

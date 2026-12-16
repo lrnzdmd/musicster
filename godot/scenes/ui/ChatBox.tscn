@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://df7h2y3m1vpaa"]
+
+[ext_resource type="Script" path="res://scenes/ui/ChatBox.gd" id="1_chat"]
+
+[node name="ChatBox" type="Control"]
+custom_minimum_size = Vector2(280, 48)
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -48.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("1_chat")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+theme_type_variation = "ChassisTerminal"
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="HeaderButton" type="Button" parent="PanelContainer/VBoxContainer"]
+unique_name_in_owner = true
+theme_type_variation = "ChassisHeader"
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer/HeaderButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_right = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="PanelContainer/VBoxContainer/HeaderButton/HBoxContainer"]
+unique_name_in_owner = true
+theme_type_variation = "LabelSmall"
+layout_mode = 2
+size_flags_horizontal = 3
+text = "CHAT_TITLE"
+
+[node name="UnreadBadge" type="Label" parent="PanelContainer/VBoxContainer/HeaderButton/HBoxContainer"]
+unique_name_in_owner = true
+visible = false
+theme_type_variation = "LabelDanger"
+layout_mode = 2
+text = " (1) "
+
+[node name="BodyContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="BodyMargin" type="MarginContainer" parent="PanelContainer/VBoxContainer/BodyContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="InnerVBox" type="VBoxContainer" parent="PanelContainer/VBoxContainer/BodyContainer/BodyMargin"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="MessagesScroll" type="ScrollContainer" parent="PanelContainer/VBoxContainer/BodyContainer/BodyMargin/InnerVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer/BodyContainer/BodyMargin/InnerVBox/MessagesScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 4
+
+[node name="MessagesList" type="VBoxContainer" parent="PanelContainer/VBoxContainer/BodyContainer/BodyMargin/InnerVBox/MessagesScroll/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="InputRow" type="HBoxContainer" parent="PanelContainer/VBoxContainer/BodyContainer/BodyMargin/InnerVBox"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LineEdit" type="LineEdit" parent="PanelContainer/VBoxContainer/BodyContainer/BodyMargin/InnerVBox/InputRow"]
+unique_name_in_owner = true
+theme_type_variation = "NameField"
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "CHAT_PLACEHOLDER"
+
+[node name="SendButton" type="Button" parent="PanelContainer/VBoxContainer/BodyContainer/BodyMargin/InnerVBox/InputRow"]
+unique_name_in_owner = true
+theme_type_variation = "ActionSecondary"
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "CHAT_SEND"

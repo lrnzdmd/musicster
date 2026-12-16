@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/components/SettingRow.gd" id="1_row"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icons/minus.svg" id="minus_icon"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icons/plus.svg" id="plus_icon"]
+
+[node name="SettingRow" type="HBoxContainer"]
+theme_override_constants/separation = 16
+script = ExtResource("1_row")
+
+[node name="TextColumn" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="TextColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"FieldLabel"
+
+[node name="Hint" type="Label" parent="TextColumn"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_type_variation = &"FieldHint"
+autowrap_mode = 3
+
+[node name="Slider" type="HSlider" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(196, 28)
+layout_mode = 2
+size_flags_vertical = 4
+step = 1.0
+
+[node name="Stepper" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(268, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Minus" type="Button" parent="Stepper"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+theme_type_variation = &"IconSecondary"
+icon = ExtResource("minus_icon")
+icon_alignment = 1
+
+[node name="StepValue" type="Label" parent="Stepper"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"LabelSubheading"
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Plus" type="Button" parent="Stepper"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+theme_type_variation = &"IconSecondary"
+icon = ExtResource("plus_icon")
+icon_alignment = 1
+
+[node name="Check" type="CheckButton" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="ValueLabel" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"LabelSubheading"
+text = "0"
+horizontal_alignment = 2
+
+[node name="DotSlot" type="Control" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Dot" type="Panel" parent="DotSlot"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "RULES_CHANGED_TIP"
+theme_type_variation = &"ChangedDot"

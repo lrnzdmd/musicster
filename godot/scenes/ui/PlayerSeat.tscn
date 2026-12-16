@@ -1,0 +1,163 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/PlayerSeat.gd" id="1_seat"]
+[ext_resource type="Script" path="res://scenes/ui/CornerMarks.gd" id="2_marks"]
+[ext_resource type="Texture2D" uid="uid://k5faykjmu8rk" path="res://assets/textures/ui/coin.svg" id="3_coin"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/AvatarSticker.tscn" id="4_sticker"]
+
+[node name="PlayerSeat" type="VBoxContainer"]
+mouse_filter = 2
+theme_override_constants/separation = 5
+script = ExtResource("1_seat")
+
+[node name="TurnTag" type="Label" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_type_variation = &"SeatTurnTag"
+text = "SEAT_TURN_TAG"
+horizontal_alignment = 1
+
+[node name="Panel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"PlayerSeat"
+
+[node name="Marks" type="Control" parent="Panel"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"CornerMarksSeat"
+script = ExtResource("2_marks")
+top_right = false
+bottom_right = true
+bottom_left = false
+top_left = true
+
+[node name="Row" type="HBoxContainer" parent="Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Avatar" parent="Panel/Row" instance=ExtResource("4_sticker")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+size_flags_vertical = 4
+overflow = 2.7
+sprite_offset = Vector2(-18, 0)
+
+[node name="Info" type="VBoxContainer" parent="Panel/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="Panel/Row/Info"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="NameLabel" type="Label" parent="Panel/Row/Info/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"PlayerSeatName"
+text = "PLAYER"
+
+[node name="YouTag" type="PanelContainer" parent="Panel/Row/Info/TopRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"SeatYouTag"
+
+[node name="YouText" type="Label" parent="Panel/Row/Info/TopRow/YouTag"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SeatYouText"
+text = "SEAT_YOU"
+
+[node name="TeamTag" type="PanelContainer" parent="Panel/Row/Info/TopRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"SeatYouTag"
+
+[node name="TeamText" type="Label" parent="Panel/Row/Info/TopRow/TeamTag"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SeatYouText"
+
+[node name="Spacer" type="Control" parent="Panel/Row/Info/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="TokensBox" type="HBoxContainer" parent="Panel/Row/Info/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="TokenCoin" type="TextureRect" parent="Panel/Row/Info/TopRow/TokensBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TokensLabel" type="Label" parent="Panel/Row/Info/TopRow/TokensBox"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"PlayerSeatTokens"
+text = "0"
+horizontal_alignment = 2
+
+[node name="PipsRow" type="HBoxContainer" parent="Panel/Row/Info"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Pips" type="HBoxContainer" parent="Panel/Row/Info/PipsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="ScoreLabel" type="Label" parent="Panel/Row/Info/PipsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"PlayerSeatScore"
+text = "♪ 0/10"
+
+[node name="StatusChip" type="PanelContainer" parent="Panel/Row/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_type_variation = &"SeatStatus"
+
+[node name="StatusLabel" type="Label" parent="Panel/Row/Info/StatusChip"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SeatStatusTextLight"
+text = ""

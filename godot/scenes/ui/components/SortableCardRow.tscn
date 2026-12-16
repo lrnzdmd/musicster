@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/components/SortableCardRow.gd" id="1_row"]
+
+[node name="SortableCardRow" type="HBoxContainer"]
+mouse_filter = 2
+theme_override_constants/separation = 24
+alignment = 1
+script = ExtResource("1_row")

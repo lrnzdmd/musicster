@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/test_data_cleanup.gd" id="1_script"]
+
+[node name="TestDataCleanup" type="Node"]
+script = ExtResource("1_script")

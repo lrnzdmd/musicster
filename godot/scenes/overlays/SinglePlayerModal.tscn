@@ -1,0 +1,209 @@
+[gd_scene format=3 uid="uid://single_player_modal_01"]
+
+[ext_resource type="Script" path="res://scenes/overlays/SinglePlayerModal.gd" id="1_single_modal"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ModalHeader.tscn" id="2_header"]
+[ext_resource type="Script" path="res://scenes/ui/CornerMarks.gd" id="3_marks"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icons/arrow_right.svg" id="go_icon"]
+
+[node name="SinglePlayerModal" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_single_modal")
+size_class = 5
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_type_variation = &"ModalShell"
+
+[node name="CornerMarks" type="Control" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"CornerMarks"
+script = ExtResource("3_marks")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 32
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" parent="CenterContainer/PanelContainer/MarginContainer/VBox" instance=ExtResource("2_header")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "SOLO_TITLE"
+kicker = "SOLO_SUBTITLE"
+
+[node name="ModeLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox"]
+layout_mode = 2
+theme_type_variation = &"ModalSection"
+text = "SOLO_GAME_MODE"
+
+[node name="ModesScroll" type="ScrollContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 350)
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="ModesMargin" type="MarginContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/ModesScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 6
+
+[node name="ModesGrid" type="GridContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/ModesScroll/ModesMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+columns = 2
+
+[node name="MatchSection" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SectionLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox/MatchSection"]
+layout_mode = 2
+theme_type_variation = &"ModalSection"
+text = "SOLO_MATCH_TYPE"
+
+[node name="TypesHBox" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/MatchSection"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SoloSegment" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/MatchSection/TypesHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+theme_type_variation = &"Segment"
+text = "SOLO_SOLO_MODE"
+
+[node name="BotsSegment" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/MatchSection/TypesHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+toggle_mode = true
+theme_type_variation = &"Segment"
+text = "SOLO_BOTS_MODE"
+
+[node name="SoloReason" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox/MatchSection/TypesHBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"FieldHint"
+autowrap_mode = 2
+
+[node name="BotsSection" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BotsHeaderHBox" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BotsSection"]
+layout_mode = 2
+
+[node name="BotsTitleLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BotsSection/BotsHeaderHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"FieldLabel"
+text = "SOLO_BOTS_HEADER"
+
+[node name="AddBotButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BotsSection/BotsHeaderHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_type_variation = &"ActionDenseSecondary"
+text = "SOLO_ADD_BOT"
+
+[node name="BotsScroll" type="ScrollContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BotsSection"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 92)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="BotsList" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BotsSection/BotsScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="DeckSection" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DeckLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox/DeckSection"]
+layout_mode = 2
+theme_type_variation = &"ModalSection"
+text = "SOLO_DECK"
+
+[node name="DeckOption" type="OptionButton" parent="CenterContainer/PanelContainer/MarginContainer/VBox/DeckSection"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+
+[node name="RulesRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/DeckSection"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="RulesSummary" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox/DeckSection/RulesRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"LabelMedium"
+autowrap_mode = 2
+
+[node name="RulesButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/DeckSection/RulesRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"ActionDenseSecondary"
+text = "SOLO_RULES"
+
+[node name="ActionsHBox" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="CancelButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/ActionsHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 52)
+layout_mode = 2
+theme_type_variation = &"ActionSecondary"
+text = "SOLO_CANCEL"
+
+[node name="Spacer" type="Control" parent="CenterContainer/PanelContainer/MarginContainer/VBox/ActionsHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="StartButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/ActionsHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 52)
+layout_mode = 2
+theme_type_variation = &"IconPrimary"
+text = "SOLO_START"
+icon = ExtResource("go_icon")
+icon_alignment = 2

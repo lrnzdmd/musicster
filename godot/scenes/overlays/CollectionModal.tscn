@@ -1,0 +1,321 @@
+[gd_scene format=3 uid="uid://dm85tq201pkga"]
+
+[ext_resource type="Script" path="res://scenes/overlays/CollectionModal.gd" id="1_collection"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ModalHeader.tscn" id="2_header"]
+[ext_resource type="Script" path="res://scenes/ui/CornerMarks.gd" id="3_marks"]
+[ext_resource type="Script" path="res://scenes/ui/DecadeBar.gd" id="4_decades"]
+[ext_resource type="Script" path="res://scenes/ui/VinylMark.gd" id="5_vinyl"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icons/arrow_right.svg" id="go_icon"]
+
+[node name="CollectionModal" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_collection")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(1440, 880)
+layout_mode = 2
+theme_type_variation = &"ModalShell"
+
+[node name="CornerMarks" type="Control" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"CornerMarks"
+script = ExtResource("3_marks")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 44
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 44
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Header" parent="CenterContainer/PanelContainer/MarginContainer/VBox" instance=ExtResource("2_header")]
+unique_name_in_owner = true
+layout_mode = 2
+kicker = "COLLECTION_KICKER"
+title = "COLLECTION_TITLE"
+
+[node name="BodyHBox" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 28
+
+[node name="ListColumn" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.8
+theme_override_constants/separation = 14
+
+[node name="ListActions" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/ListColumn"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NewDeckButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/ListColumn/ListActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ActionDenseSecondary"
+text = "COLLECTION_NEW_DECK"
+
+[node name="ImportDeckButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/ListColumn/ListActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 46)
+layout_mode = 2
+tooltip_text = "COL_IMPORT_TIP"
+theme_type_variation = &"ActionDenseSecondary"
+text = "COL_IMPORT"
+
+[node name="DeckListScroll" type="ScrollContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/ListColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ListMargin" type="MarginContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/ListColumn/DeckListScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="DeckListBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/ListColumn/DeckListScroll/ListMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="RightPreview" type="PanelContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.2
+theme_type_variation = &"Preview"
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="PreviewVBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="EmptyState" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="EmptyVinyl" type="Control" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/EmptyState"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_type_variation = &"VinylMark"
+script = ExtResource("5_vinyl")
+
+[node name="EmptyTitle" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/EmptyState"]
+layout_mode = 2
+theme_type_variation = &"LabelHeading"
+text = "COL_NO_DECKS"
+horizontal_alignment = 1
+
+[node name="EmptyHint" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/EmptyState"]
+layout_mode = 2
+theme_type_variation = &"FieldHint"
+text = "COL_EMPTY_DESC"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="DetailBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="HeadRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/DetailBox"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="CoverFrame" type="PanelContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/DetailBox/HeadRow"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"CoverFrame"
+
+[node name="DetailMosaic" type="GridContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/DetailBox/HeadRow/CoverFrame"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 2
+
+[node name="TitleColumn" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/DetailBox/HeadRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="DeckTitleLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/DetailBox/HeadRow/TitleColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelTitle"
+text = "COLLECTION_DECK_TITLE"
+text_overrun_behavior = 3
+
+[node name="ChipsRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/DetailBox/HeadRow/TitleColumn"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ActiveBadge" type="PanelContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/DetailBox/HeadRow/TitleColumn/ChipsRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"BadgeReady"
+
+[node name="ActiveBadgeText" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/DetailBox/HeadRow/TitleColumn/ChipsRow/ActiveBadge"]
+layout_mode = 2
+theme_type_variation = &"BadgeTextReady"
+text = "COL_BADGE_ACTIVE"
+
+[node name="CardsChip" type="PanelContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/DetailBox/HeadRow/TitleColumn/ChipsRow"]
+layout_mode = 2
+theme_type_variation = &"StatChip"
+
+[node name="CardsChipText" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/DetailBox/HeadRow/TitleColumn/ChipsRow/CardsChip"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelSmall"
+text = "0"
+
+[node name="PlayersChip" type="PanelContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/DetailBox/HeadRow/TitleColumn/ChipsRow"]
+layout_mode = 2
+theme_type_variation = &"StatChip"
+
+[node name="PlayersChipText" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/DetailBox/HeadRow/TitleColumn/ChipsRow/PlayersChip"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelSmall"
+text = "0"
+
+[node name="CardCountLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/DetailBox/HeadRow/TitleColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelWarning"
+text = "COLLECTION_AVAILABILITY"
+autowrap_mode = 2
+
+[node name="DeckDescLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/DetailBox/HeadRow/TitleColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelMuted"
+text = "COLLECTION_LOADING"
+autowrap_mode = 2
+
+[node name="DeckToolsRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/DetailBox/HeadRow/TitleColumn"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DuplicateDeckButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/DetailBox/HeadRow/TitleColumn/DeckToolsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+tooltip_text = "COL_DUPLICATE_TIP"
+theme_type_variation = &"ActionDenseSecondary"
+text = "COL_DUPLICATE"
+
+[node name="ExportDeckButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/DetailBox/HeadRow/TitleColumn/DeckToolsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+tooltip_text = "COL_EXPORT_TIP"
+theme_type_variation = &"ActionDenseSecondary"
+text = "COL_EXPORT"
+
+[node name="DecadesLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/DetailBox"]
+layout_mode = 2
+theme_type_variation = &"ModalSection"
+text = "COL_SECTION_DECADES"
+
+[node name="DetailDecades" type="Control" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/DetailBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"DecadeBar"
+script = ExtResource("4_decades")
+show_labels = true
+
+[node name="TracksTitle" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/DetailBox"]
+layout_mode = 2
+theme_type_variation = &"ModalSection"
+text = "COLLECTION_TRACKS_TITLE"
+
+[node name="SampleTracksBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/DetailBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="DeckActionsBox" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SelectDeckButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/DeckActionsBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"IconPrimary"
+text = "COLLECTION_SELECT"
+icon = ExtResource("go_icon")
+icon_alignment = 2
+
+[node name="EditDeckButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/DeckActionsBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(130, 50)
+layout_mode = 2
+theme_type_variation = &"ActionSecondary"
+text = "COLLECTION_EDIT"
+
+[node name="DeleteDeckButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/DeckActionsBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(130, 50)
+layout_mode = 2
+theme_type_variation = &"ActionDanger"
+text = "COLLECTION_DELETE"
+
+[node name="ViewCardsButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/BodyHBox/RightPreview/MarginContainer/PreviewVBox/DeckActionsBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+theme_type_variation = &"ActionSecondary"
+text = "COLLECTION_VIEW_CARDS"

@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="GenreIconSet" format=3]
+
+[ext_resource type="Script" path="res://data/models/GenreIconSet.gd" id="1_set"]
+[ext_resource type="Texture2D" path="res://assets/icons/genres/rock.svg" id="2_rock"]
+[ext_resource type="Texture2D" path="res://assets/icons/genres/metal.svg" id="3_metal"]
+[ext_resource type="Texture2D" path="res://assets/icons/genres/punk.svg" id="4_punk"]
+[ext_resource type="Texture2D" path="res://assets/icons/genres/pop.svg" id="5_pop"]
+[ext_resource type="Texture2D" path="res://assets/icons/genres/hiphop.svg" id="6_hiphop"]
+[ext_resource type="Texture2D" path="res://assets/icons/genres/electronic.svg" id="7_electronic"]
+[ext_resource type="Texture2D" path="res://assets/icons/genres/disco.svg" id="8_disco"]
+[ext_resource type="Texture2D" path="res://assets/icons/genres/jazz.svg" id="9_jazz"]
+[ext_resource type="Texture2D" path="res://assets/icons/genres/soul.svg" id="10_soul"]
+[ext_resource type="Texture2D" path="res://assets/icons/genres/classical.svg" id="11_classical"]
+[ext_resource type="Texture2D" path="res://assets/icons/genres/country.svg" id="12_country"]
+[ext_resource type="Texture2D" path="res://assets/icons/genres/folk.svg" id="13_folk"]
+[ext_resource type="Texture2D" path="res://assets/icons/genres/reggae.svg" id="14_reggae"]
+[ext_resource type="Texture2D" path="res://assets/icons/genres/latin.svg" id="15_latin"]
+[ext_resource type="Texture2D" path="res://assets/icons/genres/world.svg" id="16_world"]
+[ext_resource type="Texture2D" path="res://assets/icons/genres/soundtrack.svg" id="17_soundtrack"]
+[ext_resource type="Texture2D" path="res://assets/icons/genres/children.svg" id="18_children"]
+[ext_resource type="Texture2D" path="res://assets/icons/genres/holiday.svg" id="19_holiday"]
+[ext_resource type="Texture2D" path="res://assets/icons/genres/comedy.svg" id="20_comedy"]
+[ext_resource type="Texture2D" path="res://assets/icons/genres/modern.svg" id="21_modern"]
+
+[resource]
+script = ExtResource("1_set")
+icons = Dictionary[StringName, Texture2D]({
+&"rock": ExtResource("2_rock"),
+&"metal": ExtResource("3_metal"),
+&"punk": ExtResource("4_punk"),
+&"pop": ExtResource("5_pop"),
+&"hiphop": ExtResource("6_hiphop"),
+&"electronic": ExtResource("7_electronic"),
+&"disco": ExtResource("8_disco"),
+&"jazz": ExtResource("9_jazz"),
+&"soul": ExtResource("10_soul"),
+&"classical": ExtResource("11_classical"),
+&"country": ExtResource("12_country"),
+&"folk": ExtResource("13_folk"),
+&"reggae": ExtResource("14_reggae"),
+&"latin": ExtResource("15_latin"),
+&"world": ExtResource("16_world"),
+&"soundtrack": ExtResource("17_soundtrack"),
+&"children": ExtResource("18_children"),
+&"holiday": ExtResource("19_holiday"),
+&"comedy": ExtResource("20_comedy"),
+&"modern": ExtResource("21_modern")
+})

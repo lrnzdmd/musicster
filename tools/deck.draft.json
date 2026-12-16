@@ -1,0 +1,702 @@
+[
+  {
+    "id": "hit-001",
+    "year": 1999,
+    "artist": "Geek Music",
+    "title": "Jaws Main Theme",
+    "url": "https://youtu.be/KkEpFjGI98A"
+  },
+  {
+    "id": "hit-002",
+    "year": 1987,
+    "artist": "Bill Medley, Jennifer Warnes",
+    "title": "(I've Had) The Time of My Life",
+    "url": "https://youtu.be/4BQLE_RrTSU"
+  },
+  {
+    "id": "hit-003",
+    "year": 1980,
+    "artist": "Vladimir Cosma, Richard Sanderson",
+    "title": "Reality",
+    "url": "https://youtu.be/Gq_M8YKdOJo"
+  },
+  {
+    "id": "hit-004",
+    "year": 1959,
+    "artist": "Percy Faith & His Orchestra",
+    "title": "The Theme from \"A Summer Place\"",
+    "url": "https://youtu.be/tSsiS-v6_6M"
+  },
+  {
+    "id": "hit-005",
+    "year": 2015,
+    "artist": "Rodrigo Amarante",
+    "title": "Tuyo",
+    "url": "https://youtu.be/npL0_ZAXg9E"
+  },
+  {
+    "id": "hit-006",
+    "year": 2013,
+    "artist": "Fergie, Q-Tip, GoonRock",
+    "title": "A Little Party Never Killed Nobody",
+    "url": "https://youtu.be/0ZgjmE6xdaw"
+  },
+  {
+    "id": "hit-007",
+    "year": 2001,
+    "artist": "Yann Tiersen",
+    "title": "La valse d'Amélie",
+    "url": "https://youtu.be/uj9BihmugmI"
+  },
+  {
+    "id": "hit-008",
+    "year": 1991,
+    "artist": "Bryan Adams",
+    "title": "(Everything I Do) I Do It For You",
+    "url": "https://youtu.be/Y0pdQU87dc8"
+  },
+  {
+    "id": "hit-009",
+    "year": 0,
+    "artist": "Vittorio Amandola",
+    "title": "Stia Con Noi",
+    "url": "https://youtu.be/6w1a77g8-bM"
+  },
+  {
+    "id": "hit-010",
+    "year": 1975,
+    "artist": "Queen",
+    "title": "Bohemian Rhapsody",
+    "url": "https://youtu.be/fJ9rUzIMcZQ"
+  },
+  {
+    "id": "hit-011",
+    "year": 2009,
+    "artist": "Cast",
+    "title": "I Say A Little Prayer",
+    "url": "https://youtu.be/j5Ql0rfixa4"
+  },
+  {
+    "id": "hit-012",
+    "year": 2017,
+    "artist": "Cristina D'Avena",
+    "title": "I Puffi sanno",
+    "url": "https://youtu.be/CiFnb8Uxhxk"
+  },
+  {
+    "id": "hit-013",
+    "year": 1984,
+    "artist": "Ray Parker Jr.",
+    "title": "Ghostbusters",
+    "url": "https://youtu.be/Fe93CLbHjxQ"
+  },
+  {
+    "id": "hit-014",
+    "year": 1984,
+    "artist": "Prince",
+    "title": "Purple Rain",
+    "url": "https://youtu.be/OOM6TiWJdps"
+  },
+  {
+    "id": "hit-015",
+    "year": 1992,
+    "artist": "Whitney Houston",
+    "title": "I Will Always Love You",
+    "url": "https://youtu.be/3JWTaaS7LdU"
+  },
+  {
+    "id": "hit-016",
+    "year": 2012,
+    "artist": "Madagascar Gang",
+    "title": "Mi piace se ti muovi",
+    "url": "https://youtu.be/AUbrVg9UrYc"
+  },
+  {
+    "id": "hit-017",
+    "year": 1982,
+    "artist": "The Clash",
+    "title": "Rock the Casbah",
+    "url": "https://youtu.be/bJ9r8LMU9bQ"
+  },
+  {
+    "id": "hit-018",
+    "year": 1988,
+    "artist": "Pixies",
+    "title": "Where Is My Mind?",
+    "url": "https://youtu.be/OJ62RzJkYUo"
+  },
+  {
+    "id": "hit-019",
+    "year": 0,
+    "artist": "Simone Iuè, Emiliano Coltorti",
+    "title": "Che loco che mi sento!",
+    "url": "https://youtu.be/3JAabFZ4Rxk"
+  },
+  {
+    "id": "hit-020",
+    "year": 1957,
+    "artist": "Ella Fitzgerald, Louis Armstrong",
+    "title": "Let's Call The Whole Thing Off",
+    "url": "https://youtu.be/qfu_PD-7EtM"
+  },
+  {
+    "id": "hit-021",
+    "year": 2017,
+    "artist": "Cecilia Krull",
+    "title": "My Life Is Going On",
+    "url": "https://youtu.be/9KKqFjCpPL4"
+  },
+  {
+    "id": "hit-022",
+    "year": 2014,
+    "artist": "alt-J",
+    "title": "Every Other Freckle",
+    "url": "https://youtu.be/axTSc3e6wu8"
+  },
+  {
+    "id": "hit-023",
+    "year": 0,
+    "artist": "Pino Calvi",
+    "title": "La dolce vita",
+    "url": "https://youtu.be/j07L9OsMhxU"
+  },
+  {
+    "id": "hit-024",
+    "year": 2011,
+    "artist": "lùisa, The Vocalist",
+    "title": "Far l'amore",
+    "url": "https://youtu.be/boXh4KQ8xY0"
+  },
+  {
+    "id": "hit-025",
+    "year": 2025,
+    "artist": "Audio 2",
+    "title": "Alle venti...",
+    "url": "https://youtu.be/6YMlX1Mv0f8"
+  },
+  {
+    "id": "hit-026",
+    "year": 1997,
+    "artist": "Paula Cole",
+    "title": "I Don't Want to Wait",
+    "url": "https://youtu.be/L_dVEtLPdDE"
+  },
+  {
+    "id": "hit-027",
+    "year": 2017,
+    "artist": "Ryan Gosling, Emma Stone",
+    "title": "City Of Stars",
+    "url": "https://youtu.be/fQLAyvDNmUU"
+  },
+  {
+    "id": "hit-028",
+    "year": 1981,
+    "artist": "John Williams",
+    "title": "Raiders March",
+    "url": "https://youtu.be/VVYFvL5S7nU"
+  },
+  {
+    "id": "hit-029",
+    "year": 2003,
+    "artist": "Tiziano Ferro",
+    "title": "Sere nere",
+    "url": "https://youtu.be/Ga9sIlmVh50"
+  },
+  {
+    "id": "hit-030",
+    "year": 1975,
+    "artist": "Goblin",
+    "title": "Profondo rosso",
+    "url": "https://youtu.be/yiC1POpKZXM"
+  },
+  {
+    "id": "hit-031",
+    "year": 2004,
+    "artist": "Nouvelle Vague",
+    "title": "Too Drunk To ****",
+    "url": "https://youtu.be/DElRqo8u1vQ"
+  },
+  {
+    "id": "hit-032",
+    "year": 1964,
+    "artist": "Mina",
+    "title": "E se domani",
+    "url": "https://youtu.be/egkZViGsoLs"
+  },
+  {
+    "id": "hit-033",
+    "year": 1979,
+    "artist": "Joe Walsh",
+    "title": "In The City",
+    "url": "https://youtu.be/J39LK_wDzKw"
+  },
+  {
+    "id": "hit-034",
+    "year": 1974,
+    "artist": "Lynyrd Skynyrd",
+    "title": "Free Bird",
+    "url": "https://youtu.be/MQNRKX8GwPo"
+  },
+  {
+    "id": "hit-035",
+    "year": 1971,
+    "artist": "The Who",
+    "title": "Won't Get Fooled Again",
+    "url": "https://youtu.be/UDfAdHBtK_Q"
+  },
+  {
+    "id": "hit-036",
+    "year": 1999,
+    "artist": "La Banda Dei Bucanieri",
+    "title": "Capitan Harlock",
+    "url": "https://youtu.be/KoH-ITDhWIc"
+  },
+  {
+    "id": "hit-037",
+    "year": 1987,
+    "artist": "INXS",
+    "title": "New Sensation",
+    "url": "https://youtu.be/azfG5H-pCVg"
+  },
+  {
+    "id": "hit-038",
+    "year": 1979,
+    "artist": "The Clash",
+    "title": "London Calling",
+    "url": "https://youtu.be/EfK-WX2pa8c"
+  },
+  {
+    "id": "hit-039",
+    "year": 1985,
+    "artist": "Kate Bush",
+    "title": "Running Up That Hill",
+    "url": "https://youtu.be/wp43OdtAAkM"
+  },
+  {
+    "id": "hit-040",
+    "year": 1995,
+    "artist": "Vitamin String Quartet",
+    "title": "thank u, next",
+    "url": "https://youtu.be/tmljfYBkGVg"
+  },
+  {
+    "id": "hit-041",
+    "year": 1994,
+    "artist": "Bruce Springsteen",
+    "title": "Streets of Philadelphia",
+    "url": "https://youtu.be/4z2DtNW79sQ"
+  },
+  {
+    "id": "hit-042",
+    "year": 1987,
+    "artist": "U2",
+    "title": "I Still Haven't Found What I'm Looking For",
+    "url": "https://youtu.be/e3-5YC_oHjE"
+  },
+  {
+    "id": "hit-043",
+    "year": 1980,
+    "artist": "Dolly Parton",
+    "title": "9 to 5",
+    "url": "https://youtu.be/UbxUSsFXYo4"
+  },
+  {
+    "id": "hit-044",
+    "year": 1998,
+    "artist": "S Pozzoli, V Matteucci, V Giannetti, G Giannolla, M Cataldi, E Papi",
+    "title": "Farò di Te un Uomo",
+    "url": "https://youtu.be/21pOYyMBz_E"
+  },
+  {
+    "id": "hit-045",
+    "year": 1965,
+    "artist": "The Beatles",
+    "title": "Yesterday",
+    "url": "https://youtu.be/oedtz_Kzrt0"
+  },
+  {
+    "id": "hit-046",
+    "year": 2004,
+    "artist": "Norah Jones",
+    "title": "Sunrise",
+    "url": "https://youtu.be/fd02pGJx0s0"
+  },
+  {
+    "id": "hit-047",
+    "year": 1972,
+    "artist": "Liza Minnelli",
+    "title": "Cabaret",
+    "url": "https://youtu.be/xKiLdy6Fyo8"
+  },
+  {
+    "id": "hit-048",
+    "year": 1998,
+    "artist": "Aerosmith",
+    "title": "I Don't Want to Miss a Thing",
+    "url": "https://youtu.be/JkK8g6FMEXE"
+  },
+  {
+    "id": "hit-049",
+    "year": 2007,
+    "artist": "Giorgia",
+    "title": "Dolce Lassie",
+    "url": "https://youtu.be/usOCbUSnuRQ"
+  },
+  {
+    "id": "hit-050",
+    "year": 2018,
+    "artist": "Geek Music",
+    "title": "The Office - Main Theme",
+    "url": "https://youtu.be/LoBhRuJxFLg"
+  },
+  {
+    "id": "hit-051",
+    "year": 1999,
+    "artist": "Herman Hupfeld, José Carreras, Robert Farnon And His Orchestra",
+    "title": "As Time Goes By",
+    "url": "https://youtu.be/Tz_kbAkAVTA"
+  },
+  {
+    "id": "hit-052",
+    "year": 2018,
+    "artist": "Post Malone, Swae Lee",
+    "title": "Sunflower",
+    "url": "https://youtu.be/ApXoWvfEYVU"
+  },
+  {
+    "id": "hit-053",
+    "year": 0,
+    "artist": "Luca Laurenti",
+    "title": "Giù per il bayou",
+    "url": "https://youtu.be/S6hIPyqMjJs"
+  },
+  {
+    "id": "hit-054",
+    "year": 1966,
+    "artist": "John Williams, London Symphony Orchestra",
+    "title": "Star Wars (Main Theme)",
+    "url": "https://youtu.be/54hoKbTWon4"
+  },
+  {
+    "id": "hit-055",
+    "year": 1966,
+    "artist": "The Rolling Stones",
+    "title": "Paint It, Black",
+    "url": "https://youtu.be/O4irXQhgMqg"
+  },
+  {
+    "id": "hit-056",
+    "year": 1943,
+    "artist": "Johnny Cash",
+    "title": "Satisfied Mind",
+    "url": "https://youtu.be/8AHCfZTRGiI"
+  },
+  {
+    "id": "hit-057",
+    "year": 0,
+    "artist": "TV Sounds Unlimited",
+    "title": "Charmed - How Soon Is Now?",
+    "url": "https://youtu.be/NNeebVjTUT0"
+  },
+  {
+    "id": "hit-058",
+    "year": 2012,
+    "artist": "Alan Silvestri",
+    "title": "The Avengers",
+    "url": "https://youtu.be/XNCQZ0wxphY"
+  },
+  {
+    "id": "hit-059",
+    "year": 1997,
+    "artist": "Nicola Piovani",
+    "title": "La Vita È Bella",
+    "url": "https://youtu.be/jV3im7nkIFs"
+  },
+  {
+    "id": "hit-060",
+    "year": 2013,
+    "artist": "Pharrell Williams",
+    "title": "Happy",
+    "url": "https://youtu.be/ZbZSe6N_BXs"
+  },
+  {
+    "id": "hit-061",
+    "year": 1970,
+    "artist": "Nicola Di Bari",
+    "title": "La prima cosa bella",
+    "url": "https://youtu.be/OpA3kWnNjng"
+  },
+  {
+    "id": "hit-062",
+    "year": 1964,
+    "artist": "Ennio Morricone",
+    "title": "Per un pugno di dollari",
+    "url": "https://youtu.be/_3lGa6nsdlQ"
+  },
+  {
+    "id": "hit-063",
+    "year": 1996,
+    "artist": "Mal",
+    "title": "Furia",
+    "url": "https://youtu.be/7bH2uBLg_sI"
+  },
+  {
+    "id": "hit-064",
+    "year": 1975,
+    "artist": "David Bowie",
+    "title": "\"Heroes\"",
+    "url": "https://youtu.be/lXgkuM2NhYI"
+  },
+  {
+    "id": "hit-065",
+    "year": 2004,
+    "artist": "Jeff Beal",
+    "title": "House Of Cards Main Title Theme",
+    "url": "https://youtu.be/BcfMTSHHfu4"
+  },
+  {
+    "id": "hit-066",
+    "year": 2008,
+    "artist": "Negramaro",
+    "title": "Meraviglioso",
+    "url": "https://youtu.be/EikicSEKi4M"
+  },
+  {
+    "id": "hit-067",
+    "year": 1998,
+    "artist": "blink-182",
+    "title": "Mutt",
+    "url": "https://youtu.be/yFr-qpAmfts"
+  },
+  {
+    "id": "hit-068",
+    "year": 1996,
+    "artist": "Ottmar Liebert",
+    "title": "2 the Night",
+    "url": "https://youtu.be/eCmZGXqwnfc"
+  },
+  {
+    "id": "hit-069",
+    "year": 2000,
+    "artist": "Dido",
+    "title": "Thank You",
+    "url": "https://youtu.be/1TO48Cnl66w"
+  },
+  {
+    "id": "hit-070",
+    "year": 1978,
+    "artist": "Village People",
+    "title": "Macho Man",
+    "url": "https://youtu.be/AO43p2Wqc08"
+  },
+  {
+    "id": "hit-071",
+    "year": 1981,
+    "artist": "Glee Cast",
+    "title": "Don't Stop Believin'",
+    "url": "https://youtu.be/kNw38HBDkOo"
+  },
+  {
+    "id": "hit-072",
+    "year": 2016,
+    "artist": "Checco Zalone, Mitili Ignoti",
+    "title": "Angela",
+    "url": "https://youtu.be/eKuTQXE6lc8"
+  },
+  {
+    "id": "hit-073",
+    "year": 0,
+    "artist": "John Travolta",
+    "title": "Greased Lighten'",
+    "url": "https://youtu.be/wK63eUyk-iM"
+  },
+  {
+    "id": "hit-074",
+    "year": 1952,
+    "artist": "Gene Kelly",
+    "title": "Singin' In The Rain",
+    "url": "https://youtu.be/swloMVFALXw"
+  },
+  {
+    "id": "hit-075",
+    "year": 1994,
+    "artist": "Vangelis",
+    "title": "One More Kiss, Dear",
+    "url": "https://youtu.be/8MwxeYnyrRs"
+  },
+  {
+    "id": "hit-076",
+    "year": 0,
+    "artist": "Ludwig van Beethoven, Wiener Philharmoniker, Hans Schmidt-Isserstedt",
+    "title": "Symphony No. 9 in D Minor, Op. 125 \"Choral\": II. Molto vivace",
+    "url": "https://youtu.be/J3yzhkw_XJQ"
+  },
+  {
+    "id": "hit-077",
+    "year": 2004,
+    "artist": "Sufjan Stevens",
+    "title": "Mystery of Love",
+    "url": "https://youtu.be/4WTt69YO2VI"
+  },
+  {
+    "id": "hit-078",
+    "year": 1974,
+    "artist": "Main Station",
+    "title": "I'm Always Here",
+    "url": "https://youtu.be/ilAJJ3WHg6g"
+  },
+  {
+    "id": "hit-079",
+    "year": 1979,
+    "artist": "Blondie",
+    "title": "One Way or Another",
+    "url": "https://youtu.be/FIXIsYWS8CA"
+  },
+  {
+    "id": "hit-080",
+    "year": 1979,
+    "artist": "Donna Summer",
+    "title": "Hot Stuff",
+    "url": "https://youtu.be/KhcaPNuaJNU"
+  },
+  {
+    "id": "hit-081",
+    "year": 1970,
+    "artist": "Derek & The Dominos",
+    "title": "Layla",
+    "url": "https://youtu.be/ufQUxoidxkM"
+  },
+  {
+    "id": "hit-082",
+    "year": 2004,
+    "artist": "Keane",
+    "title": "Somewhere Only We Know",
+    "url": "https://youtu.be/Oextk-If8HQ"
+  },
+  {
+    "id": "hit-083",
+    "year": 1935,
+    "artist": "Fred Astaire",
+    "title": "Cheek to Cheek",
+    "url": "https://youtu.be/P1u2G16fq_Y"
+  },
+  {
+    "id": "hit-084",
+    "year": 1984,
+    "artist": "The Pointer Sisters",
+    "title": "Jump (For My Love)",
+    "url": "https://youtu.be/uyTVyCp7xrw"
+  },
+  {
+    "id": "hit-085",
+    "year": 2016,
+    "artist": "Chiara Grispo",
+    "title": "Oltre l'orizzonte",
+    "url": "https://youtu.be/Wt41rJ-ycag"
+  },
+  {
+    "id": "hit-086",
+    "year": 2006,
+    "artist": "Chris Cornell",
+    "title": "You Know My Name",
+    "url": "https://youtu.be/YnzgdBAKyJo"
+  },
+  {
+    "id": "hit-087",
+    "year": 0,
+    "artist": "Manuela Villa",
+    "title": "Dopo Il Fiume Cosa C'è",
+    "url": "https://youtu.be/TH59WzxQeEw"
+  },
+  {
+    "id": "hit-088",
+    "year": 2014,
+    "artist": "Scarda",
+    "title": "Smetto quando voglio",
+    "url": "https://youtu.be/y_zbZYv8rQw"
+  },
+  {
+    "id": "hit-089",
+    "year": 1990,
+    "artist": "John Williams",
+    "title": "Theme From Jurassic Park",
+    "url": "https://youtu.be/-NqaupGcCpw"
+  },
+  {
+    "id": "hit-090",
+    "year": 2011,
+    "artist": "Judy Garland",
+    "title": "Over the Rainbow",
+    "url": "https://youtu.be/V1bFr2SWP1I"
+  },
+  {
+    "id": "hit-091",
+    "year": 1993,
+    "artist": "Stadio",
+    "title": "Grande figlio di puttana",
+    "url": "https://youtu.be/764jvI4rcqc"
+  },
+  {
+    "id": "hit-092",
+    "year": 1991,
+    "artist": "Glenn Frey",
+    "title": "Part Of Me, Part Of You",
+    "url": "https://youtu.be/bmolOw2WUCg"
+  },
+  {
+    "id": "hit-093",
+    "year": 1984,
+    "artist": "Stevie Wonder",
+    "title": "I Just Called To Say I Love You",
+    "url": "https://youtu.be/VtPLdL5GWDg"
+  },
+  {
+    "id": "hit-094",
+    "year": 1969,
+    "artist": "Creedence Clearwater Revival",
+    "title": "Fortunate Son",
+    "url": "https://youtu.be/ZWijx_AgPiA"
+  },
+  {
+    "id": "hit-095",
+    "year": 1990,
+    "artist": "Angelo Badalamenti",
+    "title": "Twin Peaks Theme",
+    "url": "https://youtu.be/e-eqgr_gn4k"
+  },
+  {
+    "id": "hit-096",
+    "year": 1998,
+    "artist": "Ligabue",
+    "title": "Ho perso le parole",
+    "url": "https://youtu.be/yjae97_IPhg"
+  },
+  {
+    "id": "hit-097",
+    "year": 0,
+    "artist": "Geek Music",
+    "title": "The Nanny Named Fran",
+    "url": "https://youtu.be/X6iqm8w6Vew"
+  },
+  {
+    "id": "hit-098",
+    "year": 2014,
+    "artist": "Ntò, Lucariello",
+    "title": "Nuje vulimme 'na speranza",
+    "url": "https://youtu.be/17MBllYf6OY"
+  },
+  {
+    "id": "hit-099",
+    "year": 1997,
+    "artist": "Céline Dion",
+    "title": "My Heart Will Go On",
+    "url": "https://youtu.be/9bFHsd3o1w0"
+  },
+  {
+    "id": "hit-100",
+    "year": 1967,
+    "artist": "Frankie Valli",
+    "title": "Can't Take My Eyes off You",
+    "url": "https://youtu.be/J36z7AnhvOM"
+  }
+]

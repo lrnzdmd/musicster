@@ -1,0 +1,91 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
+[application]
+
+config/name="Musicster"
+config/description="Musical trivia deck placement game"
+config/version="0.5.0"
+run/main_scene="res://scenes/app/Main.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+boot_splash/show_image=false
+config/icon="uid://d4gybt4fsgiap"
+
+[autoload]
+
+SceneRouter="*res://core/SceneRouter.gd"
+OverlayManager="*res://core/OverlayManager.gd"
+NetworkManager="*res://core/NetworkManager.gd"
+GameRules="*res://core/GameRules.gd"
+GameSession="*res://core/GameSession.gd"
+AudioDirector="*res://core/AudioDirector.gd"
+ThemeManager="*res://core/ThemeManager.gd"
+CardSkins="*res://core/CardSkins.gd"
+Avatars="*res://core/Avatars.gd"
+SettingsManager="*res://core/SettingsManager.gd"
+EOSGRuntime="*res://addons/epic-online-services-godot/runtime.gd"
+HPlatform="*res://addons/epic-online-services-godot/heos/hplatform.gd"
+HAuth="*res://addons/epic-online-services-godot/heos/hauth.gd"
+HLobbies="*res://addons/epic-online-services-godot/heos/hlobbies.gd"
+HP2P="*res://addons/epic-online-services-godot/heos/hp2p.gd"
+EosService="*res://core/EosService.gd"
+SoundManager="*res://core/SoundManager.gd"
+LanDiscovery="*res://core/LanDiscovery.gd"
+ArtCache="*uid://pgwkkju5ymkv"
+DecksManager="*res://core/DecksManager.gd"
+SongLibrary="*res://core/SongLibrary.gd"
+LocalMusicLibrary="*res://core/LocalMusicLibrary.gd"
+ItunesClient="*res://core/ItunesClient.gd"
+CursorManager="*res://core/CursorManager.gd"
+MusicBrainzClient="*res://core/MusicBrainzClient.gd"
+TrackRelay="*res://core/TrackRelay.gd"
+Progression="*res://core/Progression.gd"
+Tutorials="*res://core/Tutorials.gd"
+
+[debug]
+
+gdscript/warnings/integer_division=0
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+
+[dotnet]
+
+project/assembly_name="Musicster"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/epic-online-services-godot/plugin.cfg", "res://addons/musicster_tuning/plugin.cfg")
+
+[gdscript]
+
+warnings/integer_division=0
+
+[gui]
+
+theme/custom="res://themes/neo-dark.tres"
+theme/custom_font="res://assets/fonts/SpaceGrotesk-Bold.ttf"
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://translations/strings.de.translation", "res://translations/strings.en.translation", "res://translations/strings.es.translation", "res://translations/strings.fr.translation", "res://translations/strings.it.translation", "res://translations/strings.ja.translation", "res://translations/strings.ko.translation", "res://translations/strings.pt.translation", "res://translations/strings.ru.translation", "res://translations/strings.tr.translation", "res://translations/strings.zh.translation")
+locale/fallback="it"
+
+[rendering]
+
+anti_aliasing/quality/msaa_2d=1
+anti_aliasing/canvas_textures/default_texture_filter=1

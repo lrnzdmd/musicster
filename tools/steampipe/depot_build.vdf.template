@@ -1,0 +1,15 @@
+"DepotBuild"
+{
+	"DepotID" "{{DEPOT_ID}}"
+	"ContentRoot" "{{CONTENT_ROOT}}"
+	"FileMapping"
+	{
+		"LocalPath" "*"
+		"DepotPath" "."
+		"Recursive" "1"
+	}
+	// Never shipped, even if a stray copy lands in the staging folder.
+	"FileExclusion" "steam_appid.txt"
+	"FileExclusion" "*.console.exe"
+	"FileExclusion" "*.pdb"
+}

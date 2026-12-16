@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/components/AvatarSticker.gd" id="1_sticker"]
+
+[node name="AvatarSticker" type="Control"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 48.0
+offset_bottom = 48.0
+mouse_filter = 2
+script = ExtResource("1_sticker")
+
+[node name="Sprite" type="TextureRect" parent="."]
+unique_name_in_owner = true
+z_index = 1
+layout_mode = 0
+offset_left = -14.4
+offset_top = -14.4
+offset_right = 62.4
+offset_bottom = 62.4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Mystery" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"LabelHeading"
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1

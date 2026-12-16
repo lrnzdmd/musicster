@@ -1,0 +1,395 @@
+[gd_scene format=3 uid="uid://bd26qds5240ur"]
+
+[ext_resource type="Script" uid="uid://brc8il5lh4jsy" path="res://scenes/app/GameScene.gd" id="1_game"]
+[ext_resource type="PackedScene" uid="uid://cassette_player_01" path="res://scenes/ui/CassettePlayer.tscn" id="2_cassette"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MusicBackground.tscn" id="2_g58vx"]
+[ext_resource type="PackedScene" uid="uid://vk6elf3ceqy2" path="res://scenes/ui/Card.tscn" id="3_card"]
+[ext_resource type="Material" uid="uid://bgemq1jtogkkw" path="res://assets/materials/bg_mat.tres" id="3_g58vx"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TimelineView.tscn" id="4_timeline"]
+[ext_resource type="PackedScene" uid="uid://df7h2y3m1vpaa" path="res://scenes/ui/ChatBox.tscn" id="7_chat"]
+[ext_resource type="PackedScene" uid="uid://cd5p8rq57bm1a" path="res://scenes/overlays/StartCountdown.tscn" id="8_countdown"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PhaseBanner.tscn" id="12_phase_banner"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TurnClock.tscn" id="13_turn_clock"]
+[ext_resource type="Texture2D" uid="uid://k5faykjmu8rk" path="res://assets/textures/ui/coin.svg" id="15_coin"]
+[ext_resource type="Script" path="res://scenes/ui/components/PauseSync.gd" id="pm_pause"]
+[ext_resource type="Script" path="res://scenes/ui/components/MatchLifecycle.gd" id="pm_life"]
+[ext_resource type="Script" path="res://scenes/ui/components/MatchRecap.gd" id="pm_recap"]
+[ext_resource type="Script" path="res://scenes/ui/components/ProgressTracker.gd" id="pm_progress"]
+[ext_resource type="Script" path="res://scenes/ui/components/MatchClock.gd" id="pm_clock"]
+[ext_resource type="Script" path="res://scenes/ui/components/TapeDrop.gd" id="pm_tape"]
+[ext_resource type="Script" path="res://scenes/ui/components/SeatsRowView.gd" id="pm_seats"]
+[ext_resource type="Script" path="res://scenes/app/CardFlightAnimator.gd" id="pm_flight"]
+[ext_resource type="Script" path="res://scenes/app/CardDragController.gd" id="pm_drag"]
+[ext_resource type="Script" path="res://scenes/app/HudPresenter.gd" id="pm_hud"]
+[ext_resource type="Script" path="res://scenes/app/BettingController.gd" id="pm_bet"]
+[ext_resource type="Script" path="res://scenes/app/NamingController.gd" id="pm_naming"]
+[ext_resource type="Script" path="res://scenes/ui/StageDeckPile.gd" id="pm_deck_pile"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TurnStinger.tscn" id="16_stinger"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/RecentSongsPanel.tscn" id="17_recent"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/BetLedgerPanel.tscn" id="18_ledger"]
+
+[node name="GameScene" type="Control" unique_id=1361635507]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_game")
+
+[node name="MusicBackground" parent="." unique_id=1644898901 instance=ExtResource("2_g58vx")]
+material = ExtResource("3_g58vx")
+layout_mode = 1
+
+[node name="TopHud" type="MarginContainer" parent="." unique_id=595176187]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 40.0
+offset_top = 10.0
+offset_right = -40.0
+offset_bottom = 66.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="HudRow" type="HBoxContainer" parent="TopHud" unique_id=1861028656]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="PhaseBanner" parent="TopHud/HudRow" unique_id=223344556 instance=ExtResource("12_phase_banner")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 56)
+layout_mode = 2
+pill_mode = true
+
+[node name="TurnClock" parent="TopHud/HudRow" unique_id=1861028658 instance=ExtResource("13_turn_clock")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ButtonsGroup" type="HBoxContainer" parent="TopHud/HudRow" unique_id=1861028659]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 2
+
+[node name="MenuButton" type="Button" parent="TopHud/HudRow/ButtonsGroup" unique_id=112233445]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 56)
+layout_mode = 2
+theme_type_variation = &"ActionSecondary"
+text = "GAME_MENU"
+
+[node name="SeatsRow" type="HBoxContainer" parent="." unique_id=883344]
+script = ExtResource("pm_seats")
+separation_normal = 22
+separation_compact = 10
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 84.0
+offset_bottom = 190.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 22
+alignment = 1
+
+[node name="StageArea" type="Control" parent="." unique_id=667788990]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -112.0
+offset_top = 304.0
+offset_right = 112.0
+offset_bottom = 532.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="DeckPile" type="Control" parent="StageArea" unique_id=1718703440]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("pm_deck_pile")
+
+[node name="MysteryCardSlot" type="CenterContainer" parent="StageArea" unique_id=1718703443]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MysteryCard" parent="StageArea/MysteryCardSlot" unique_id=1990739355 instance=ExtResource("3_card")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="RecentSongs" parent="." instance=ExtResource("17_recent")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -560.0
+offset_top = 214.0
+offset_right = -60.0
+offset_bottom = 254.0
+grow_horizontal = 0
+
+[node name="BetLedger" parent="." instance=ExtResource("18_ledger")]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 60.0
+offset_top = 214.0
+offset_right = 560.0
+offset_bottom = 254.0
+max_rows = 4
+
+[node name="TimelineArea" type="VBoxContainer" parent="." unique_id=445566770]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 40.0
+offset_top = 562.0
+offset_right = -40.0
+offset_bottom = 846.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="TimelineHeader" type="Label" parent="TimelineArea" unique_id=445566771]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"LabelHudYellowSmall"
+text = "GAME_TIMELINE_HEADER"
+horizontal_alignment = 1
+
+[node name="TimelineView" parent="TimelineArea" unique_id=445566778 instance=ExtResource("4_timeline")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BottomBar" type="Control" parent="." unique_id=990011000]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -136.0
+offset_right = -32.0
+offset_bottom = -26.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="CassettePlayer" parent="BottomBar" unique_id=990088 instance=ExtResource("2_cassette")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 280.0
+offset_bottom = 0.0
+grow_vertical = 2
+
+[node name="ActionControls" type="HBoxContainer" parent="BottomBar" unique_id=990011223]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -580.0
+offset_top = -24.0
+offset_right = 580.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="SkipButton" type="Button" parent="BottomBar/ActionControls" unique_id=101112131]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 48)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ActionSkip"
+text = "BTN_SKIP"
+icon_alignment = 2
+
+[node name="TradeButton" type="Button" parent="BottomBar/ActionControls" unique_id=121314151]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ActionTrade"
+text = "BTN_TRADE"
+icon_alignment = 2
+
+[node name="GuessButton" type="Button" parent="BottomBar/ActionControls" unique_id=125127500]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 48)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ActionPrimary"
+text = "BTN_GUESS"
+icon_alignment = 2
+
+[node name="RecallButton" type="Button" parent="BottomBar/ActionControls" unique_id=1165623989]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(190, 48)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ActionSecondary"
+text = "BTN_RECALL"
+
+[node name="WithdrawBetButton" type="Button" parent="BottomBar/ActionControls" unique_id=1165623990]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(230, 48)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ActionSecondary"
+text = "BTN_WITHDRAW_BET"
+icon = ExtResource("15_coin")
+icon_alignment = 2
+
+[node name="PassBetButton" type="Button" parent="BottomBar/ActionControls" unique_id=1165623991]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(230, 48)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ActionSecondary"
+text = "BTN_PASS_BET"
+
+[node name="ConfirmBetButton" type="Button" parent="BottomBar/ActionControls" unique_id=1165623992]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ActionGo"
+text = "BTN_CONFIRM_BET"
+
+[node name="RevealButton" type="Button" parent="BottomBar/ActionControls" unique_id=141516171]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(280, 56)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ActionGo"
+text = "BTN_REVEAL"
+
+[node name="ActionHint" type="Label" parent="BottomBar/ActionControls" unique_id=141516172]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"ActionHint"
+horizontal_alignment = 1
+
+[node name="ActionReason" type="Label" parent="BottomBar" unique_id=424914711]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -380.0
+offset_top = -26.0
+offset_right = 380.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"LabelHudYellowSmall"
+horizontal_alignment = 1
+
+[node name="ChatBox" parent="BottomBar" unique_id=998811 instance=ExtResource("7_chat")]
+unique_name_in_owner = true
+z_index = 50
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -48.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="TurnStinger" parent="." unique_id=218095591 node_paths=PackedStringArray("tape_drop") instance=ExtResource("16_stinger")]
+tape_drop = NodePath("../TapeDrop")
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="StartCountdown" parent="." unique_id=218095590 instance=ExtResource("8_countdown")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="PauseSync" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("pm_pause")
+
+[node name="MatchLifecycle" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("pm_life")
+
+[node name="MatchRecap" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("pm_recap")
+
+[node name="ProgressTracker" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("pm_progress")
+
+[node name="MatchClock" type="Node" parent="." node_paths=PackedStringArray("tape_drop")]
+unique_name_in_owner = true
+script = ExtResource("pm_clock")
+tape_drop = NodePath("../TapeDrop")
+
+[node name="TapeDrop" type="Node" parent="." node_paths=PackedStringArray("cassette", "pause_sync")]
+unique_name_in_owner = true
+script = ExtResource("pm_tape")
+cassette = NodePath("../BottomBar/CassettePlayer")
+pause_sync = NodePath("../PauseSync")
+
+[node name="CardFlightAnimator" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("pm_flight")
+
+[node name="CardDragController" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("pm_drag")
+
+[node name="HudPresenter" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("pm_hud")
+
+[node name="BettingController" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("pm_bet")
+
+[node name="NamingController" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("pm_naming")

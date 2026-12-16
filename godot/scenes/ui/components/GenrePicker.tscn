@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/components/GenrePicker.gd" id="1_picker"]
+
+[node name="GenrePicker" type="OptionButton"]
+custom_minimum_size = Vector2(220, 38)
+tooltip_text = "DB_GENRE_TIP"
+theme_type_variation = &"GenrePicker"
+fit_to_longest_item = false
+script = ExtResource("1_picker")

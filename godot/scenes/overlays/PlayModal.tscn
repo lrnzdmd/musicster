@@ -1,0 +1,314 @@
+[gd_scene format=3 uid="uid://play_modal_01"]
+
+[ext_resource type="Script" path="res://scenes/overlays/PlayModal.gd" id="1_play_modal"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ModalHeader.tscn" id="2_header"]
+[ext_resource type="Script" path="res://scenes/ui/CornerMarks.gd" id="3_marks"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/PulsePips.tscn" id="4_pips"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icons/arrow_right.svg" id="go_icon"]
+
+[node name="PlayModal" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_play_modal")
+size_class = 5
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_type_variation = &"ModalShell"
+
+[node name="CornerMarks" type="Control" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"CornerMarks"
+script = ExtResource("3_marks")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Header" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" instance=ExtResource("2_header")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "PLAY_TITLE"
+kicker = "PLAY_SUBTITLE"
+
+[node name="NameBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="NameLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/NameBox"]
+layout_mode = 2
+theme_type_variation = &"FieldLabel"
+text = "PLAY_NAME_LABEL"
+
+[node name="NameLineEdit" type="LineEdit" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/NameBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"NameField"
+text = "Giocatore"
+placeholder_text = "PLAY_NAME_PLACEHOLDER"
+
+[node name="ColumnsHBox" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="HostCard" type="PanelContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"FieldCard"
+
+[node name="HostVBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/HostCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HostTitle" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/HostCard/HostVBox"]
+layout_mode = 2
+theme_type_variation = &"ModalSection"
+text = "PLAY_HOST_TITLE"
+
+[node name="HostSub" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/HostCard/HostVBox"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_type_variation = &"FieldHint"
+text = "PLAY_HOST_SUB"
+autowrap_mode = 2
+
+[node name="PasswordBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/HostCard/HostVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PasswordLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/HostCard/HostVBox/PasswordBox"]
+layout_mode = 2
+theme_type_variation = &"FieldHint"
+text = "PLAY_PASSWORD_LABEL"
+
+[node name="PasswordLineEdit" type="LineEdit" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/HostCard/HostVBox/PasswordBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"NameField"
+placeholder_text = "PLAY_PASSWORD_PLACEHOLDER"
+max_length = 32
+secret = true
+
+[node name="HostButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/HostCard/HostVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_type_variation = &"IconPrimary"
+text = "PLAY_HOST_BUTTON"
+icon = ExtResource("go_icon")
+icon_alignment = 2
+
+[node name="LanHostButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/HostCard/HostVBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_type_variation = &"ActionDenseSecondary"
+text = "PLAY_HOST_LAN"
+
+[node name="HostIpLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/HostCard/HostVBox"]
+layout_mode = 2
+theme_type_variation = &"FieldHint"
+text = "PLAY_HOST_IP"
+
+[node name="JoinCard" type="PanelContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"FieldCard"
+
+[node name="JoinVBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="OfflineHint" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard/JoinVBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_type_variation = &"FieldHint"
+text = "PLAY_STEAM_OFF"
+autowrap_mode = 2
+
+[node name="OnlineBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard/JoinVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="OnlineHeader" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard/JoinVBox/OnlineBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="OnlineTitle" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard/JoinVBox/OnlineBox/OnlineHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ModalSection"
+text = "PLAY_ONLINE_TITLE"
+
+[node name="FriendsToggle" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard/JoinVBox/OnlineBox/OnlineHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+toggle_mode = true
+theme_type_variation = &"ActionDenseSecondary"
+text = "PLAY_FRIENDS_ONLY"
+
+[node name="RefreshButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard/JoinVBox/OnlineBox/OnlineHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_type_variation = &"ActionDenseSecondary"
+text = "PLAY_REFRESH"
+
+[node name="OnlineRoomsScroll" type="ScrollContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard/JoinVBox/OnlineBox"]
+custom_minimum_size = Vector2(0, 190)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="OnlineRoomsList" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard/JoinVBox/OnlineBox/OnlineRoomsScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="OnlineEmptyLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard/JoinVBox/OnlineBox/OnlineRoomsScroll/OnlineRoomsList"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"FieldHint"
+text = "PLAY_SEARCHING"
+horizontal_alignment = 1
+
+[node name="OnlineCodeRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard/JoinVBox/OnlineBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="OnlineCodeEdit" type="LineEdit" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard/JoinVBox/OnlineBox/OnlineCodeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"NameField"
+placeholder_text = "PLAY_CODE_PLACEHOLDER"
+max_length = 4
+
+[node name="OnlineCodeButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard/JoinVBox/OnlineBox/OnlineCodeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+theme_type_variation = &"ActionSecondary"
+text = "PLAY_ENTER"
+
+[node name="JoinTitle" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard/JoinVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ModalSection"
+text = "PLAY_JOIN_TITLE"
+
+[node name="LanRoomsScroll" type="ScrollContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard/JoinVBox"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="LanRoomsList" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard/JoinVBox/LanRoomsScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="NoRoomsBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard/JoinVBox/LanRoomsScroll/LanRoomsList"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="SearchPips" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard/JoinVBox/LanRoomsScroll/LanRoomsList/NoRoomsBox" instance=ExtResource("4_pips")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="NoRoomsLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard/JoinVBox/LanRoomsScroll/LanRoomsList/NoRoomsBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"FieldHint"
+text = "PLAY_SEARCHING"
+horizontal_alignment = 1
+
+[node name="ManualToggle" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard/JoinVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 0
+toggle_mode = true
+theme_type_variation = &"ActionDenseSecondary"
+text = "PLAY_MANUAL_TOGGLE"
+
+[node name="ManualBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard/JoinVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="IpLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard/JoinVBox/ManualBox"]
+layout_mode = 2
+theme_type_variation = &"FieldHint"
+text = "PLAY_MANUAL_IP"
+
+[node name="IpLineEdit" type="LineEdit" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard/JoinVBox/ManualBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"NameField"
+text = "127.0.0.1"
+placeholder_text = "PLAY_IP_PLACEHOLDER"
+
+[node name="JoinRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard/JoinVBox/ManualBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CodeLineEdit" type="LineEdit" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard/JoinVBox/ManualBox/JoinRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"NameField"
+placeholder_text = "PLAY_CODE_PLACEHOLDER"
+max_length = 4
+
+[node name="JoinButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ColumnsHBox/JoinCard/JoinVBox/ManualBox/JoinRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+theme_type_variation = &"ActionSecondary"
+text = "PLAY_CONNECT"
+
+[node name="StatusLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"LabelDangerCaption"
+autowrap_mode = 2

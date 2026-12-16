@@ -1,0 +1,71 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/PhaseBanner.gd" id="1_script"]
+[ext_resource type="Script" path="res://scenes/ui/CornerMarks.gd" id="2_marks"]
+
+[node name="PhaseBanner" type="CenterContainer"]
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Panel" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(960, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"BannerGold"
+
+[node name="Marks" type="Control" parent="Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"CornerMarksMoment"
+script = ExtResource("2_marks")
+
+[node name="Pad" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 10
+
+[node name="Row" type="HBoxContainer" parent="Panel/Pad"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 28
+
+[node name="Spacer" type="Control" parent="Panel/Pad/Row"]
+visible = false
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Texts" type="VBoxContainer" parent="Panel/Pad/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="TitlePlate" type="PanelContainer" parent="Panel/Pad/Row/Texts"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_type_variation = &"PhasePlate"
+
+[node name="Title" type="Label" parent="Panel/Pad/Row/Texts/TitlePlate"]
+layout_mode = 2
+theme_type_variation = &"PhaseTitle"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Panel/Pad/Row/Texts"]
+layout_mode = 2
+theme_type_variation = &"PhaseSubtitle"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Countdown" type="Label" parent="Panel/Pad/Row"]
+visible = false
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_type_variation = &"PhaseCountdown"
+horizontal_alignment = 1
+vertical_alignment = 1

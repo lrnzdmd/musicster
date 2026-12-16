@@ -1,0 +1,262 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/app/AnswerRoundScene.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MusicBackground.tscn" id="2_bg"]
+[ext_resource type="PackedScene" uid="uid://cassette_player_01" path="res://scenes/ui/CassettePlayer.tscn" id="3"]
+[ext_resource type="Material" uid="uid://bgemq1jtogkkw" path="res://assets/materials/bg_mat.tres" id="3_bg_mat"]
+[ext_resource type="PackedScene" uid="uid://df7h2y3m1vpaa" path="res://scenes/ui/ChatBox.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PhaseBanner.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TurnClock.tscn" id="6"]
+[ext_resource type="Script" path="res://scenes/ui/components/PauseSync.gd" id="pm_pause"]
+[ext_resource type="Script" path="res://scenes/ui/components/MatchLifecycle.gd" id="pm_life"]
+[ext_resource type="Script" path="res://scenes/ui/components/MatchRecap.gd" id="pm_recap"]
+[ext_resource type="Script" path="res://scenes/ui/components/ProgressTracker.gd" id="pm_progress"]
+[ext_resource type="Script" path="res://scenes/ui/components/MatchClock.gd" id="pm_clock"]
+[ext_resource type="Script" path="res://scenes/ui/components/TapeDrop.gd" id="pm_tape"]
+[ext_resource type="Script" path="res://scenes/ui/components/SeatsRowView.gd" id="pm_seats"]
+[ext_resource type="PackedScene" uid="uid://cd5p8rq57bm1a" path="res://scenes/overlays/StartCountdown.tscn" id="pm_count"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/YearPicker.tscn" id="w_year"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/DecadePicker.tscn" id="w_decade"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/OrderPicker.tscn" id="w_order"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/YearRuler.tscn" id="w_ruler"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TurnStinger.tscn" id="pm_stinger"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/RecentSongsPanel.tscn" id="w_recent"]
+
+[node name="AnswerRoundScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="MusicBackground" parent="." instance=ExtResource("2_bg")]
+material = ExtResource("3_bg_mat")
+layout_mode = 1
+
+[node name="TopHud" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 40.0
+offset_top = 10.0
+offset_right = -40.0
+offset_bottom = 66.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="HudRow" type="HBoxContainer" parent="TopHud"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="HudPlate" type="PanelContainer" parent="TopHud/HudRow"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"Chassis"
+
+[node name="HudLeft" type="HBoxContainer" parent="TopHud/HudRow/HudPlate"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="ModeLabel" type="Label" parent="TopHud/HudRow/HudPlate/HudLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelMutedCaption"
+vertical_alignment = 1
+
+[node name="RoundLabel" type="Label" parent="TopHud/HudRow/HudPlate/HudLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelHudCream"
+text = "AR_HUD_ROUND"
+vertical_alignment = 1
+
+[node name="PhasePill" parent="TopHud/HudRow" instance=ExtResource("5")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 56)
+layout_mode = 2
+pill_mode = true
+
+[node name="TurnClock" parent="TopHud/HudRow" instance=ExtResource("6")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ButtonsGroup" type="HBoxContainer" parent="TopHud/HudRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 2
+
+[node name="MenuButton" type="Button" parent="TopHud/HudRow/ButtonsGroup"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 56)
+layout_mode = 2
+theme_type_variation = &"ActionSecondary"
+text = "GAME_MENU"
+
+[node name="SeatsRow" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 82.0
+offset_bottom = 188.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 22
+alignment = 1
+script = ExtResource("pm_seats")
+separation_normal = 22
+separation_compact = 10
+
+[node name="PhaseBanner" parent="." instance=ExtResource("5")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 208.0
+offset_bottom = 298.0
+grow_horizontal = 2
+
+[node name="StageArea" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 314.0
+offset_right = -40.0
+offset_bottom = -150.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Center" type="CenterContainer" parent="StageArea"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Widgets" type="VBoxContainer" parent="StageArea/Center"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="YearPicker" parent="StageArea/Center/Widgets" instance=ExtResource("w_year")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DecadePicker" parent="StageArea/Center/Widgets" instance=ExtResource("w_decade")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="OrderPicker" parent="StageArea/Center/Widgets" instance=ExtResource("w_order")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="YearRuler" parent="StageArea/Center/Widgets" instance=ExtResource("w_ruler")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="RecentSongs" parent="." instance=ExtResource("w_recent")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -560.0
+offset_top = 204.0
+offset_right = -60.0
+offset_bottom = 244.0
+grow_horizontal = 0
+max_rows = 3
+
+[node name="BottomBar" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -136.0
+offset_right = -32.0
+offset_bottom = -26.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="CassettePlayer" parent="BottomBar" instance=ExtResource("3")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 280.0
+offset_bottom = 0.0
+grow_vertical = 2
+
+[node name="ChatBox" parent="BottomBar" instance=ExtResource("4")]
+unique_name_in_owner = true
+z_index = 50
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -48.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="PauseSync" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("pm_pause")
+
+[node name="MatchLifecycle" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("pm_life")
+
+[node name="MatchRecap" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("pm_recap")
+
+[node name="ProgressTracker" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("pm_progress")
+
+[node name="MatchClock" type="Node" parent="." node_paths=PackedStringArray("tape_drop")]
+unique_name_in_owner = true
+script = ExtResource("pm_clock")
+tape_drop = NodePath("../TapeDrop")
+
+[node name="TapeDrop" type="Node" parent="." node_paths=PackedStringArray("cassette", "pause_sync")]
+unique_name_in_owner = true
+script = ExtResource("pm_tape")
+cassette = NodePath("../BottomBar/CassettePlayer")
+pause_sync = NodePath("../PauseSync")
+
+[node name="TurnStinger" parent="." node_paths=PackedStringArray("tape_drop") instance=ExtResource("pm_stinger")]
+tape_drop = NodePath("../TapeDrop")
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="StartCountdown" parent="." instance=ExtResource("pm_count")]
+unique_name_in_owner = true
+layout_mode = 1

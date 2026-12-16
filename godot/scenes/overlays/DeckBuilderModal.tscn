@@ -1,0 +1,699 @@
+[gd_scene format=3 uid="uid://dihe7iy45n63j"]
+
+[ext_resource type="Script" uid="uid://ywfd0xk62hal" path="res://scenes/overlays/DeckBuilderModal.gd" id="1_deckbld"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ModalHeader.tscn" id="2_header"]
+[ext_resource type="Script" path="res://scenes/ui/CornerMarks.gd" id="3_marks"]
+[ext_resource type="Script" path="res://scenes/ui/DecadeBar.gd" id="4_decades"]
+[ext_resource type="Script" path="res://scenes/ui/VinylMark.gd" id="5_vinyl"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/SearchField.tscn" id="6_search"]
+[ext_resource type="Script" uid="uid://dnn2tlkb1e0u0" path="res://scenes/ui/components/PreviewPlayer.gd" id="7_preview"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/DecadeChips.tscn" id="8_chips"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/DominantGenre.tscn" id="9_genre"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/GenrePicker.tscn" id="genre_picker"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icons/arrow_right.svg" id="go_icon"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icons/check.svg" id="check_icon"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icons/chevron_down.svg" id="drop_icon"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_tabs"]
+
+[node name="DeckBuilderModal" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_deckbld")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(1480, 900)
+layout_mode = 2
+theme_type_variation = &"ModalShell"
+
+[node name="CornerMarks" type="Control" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"CornerMarks"
+script = ExtResource("3_marks")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 44
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 40
+
+[node name="MainVBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox" instance=ExtResource("2_header")]
+unique_name_in_owner = true
+layout_mode = 2
+kicker = "DECKBUILDER_SUBTITLE"
+title = "DECKBUILDER_TITLE"
+
+[node name="MetadataHBox" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="NameLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/MetadataHBox"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"FieldLabel"
+text = "DECKBUILDER_NAME_LABEL"
+
+[node name="DeckNameEdit" type="LineEdit" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/MetadataHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_type_variation = &"NameField"
+placeholder_text = "DECKBUILDER_NAME_PLACEHOLDER"
+
+[node name="DescLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/MetadataHBox"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"FieldLabel"
+text = "DECKBUILDER_DESC_LABEL"
+
+[node name="DeckDescEdit" type="TextEdit" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/MetadataHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.3
+placeholder_text = "DECKBUILDER_DESC_PLACEHOLDER"
+wrap_mode = 1
+
+[node name="BodyHBox" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="LeftColumn" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.15
+theme_override_constants/separation = -3
+
+[node name="TabsHBox" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn"]
+z_index = 1
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TabLibBtn" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/TabsHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_type_variation = &"TabChip"
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_tabs")
+text = "DECKBUILDER_TAB_LIBRARY"
+
+[node name="TabLocalBtn" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/TabsHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_type_variation = &"TabChip"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_tabs")
+text = "DECKBUILDER_TAB_LOCAL"
+
+[node name="TabSearchBtn" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/TabsHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_type_variation = &"TabChip"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_tabs")
+text = "DECKBUILDER_TAB_SEARCH"
+
+[node name="TabBatchBtn" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/TabsHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_type_variation = &"TabChip"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_tabs")
+text = "DECKBUILDER_TAB_BATCH"
+
+[node name="LeftPanel" type="PanelContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"WellDeep"
+
+[node name="LeftMargin" type="MarginContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="TabContentContainer" type="MarginContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LibraryView" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="LibSearchHBox" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/LibraryView"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LibSearchEdit" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/LibraryView/LibSearchHBox" instance=ExtResource("6_search")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "DECKBUILDER_LIB_FILTER"
+
+[node name="LibGenre" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/LibraryView/LibSearchHBox" instance=ExtResource("genre_picker")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="LibSearchClearBtn" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/LibraryView/LibSearchHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 38)
+layout_mode = 2
+theme_type_variation = &"ActionDenseSecondary"
+text = "DECKBUILDER_LIB_CLEAR"
+
+[node name="LibDecades" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/LibraryView" instance=ExtResource("8_chips")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="LibInfoRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/LibraryView"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LibCountLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/LibraryView/LibInfoRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"FieldHint"
+text = "DB_LIB_COUNT"
+
+[node name="LibAddAllBtn" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/LibraryView/LibInfoRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_type_variation = &"ActionDenseSecondary"
+text = "DB_ADD_ALL"
+
+[node name="LibScroll" type="ScrollContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/LibraryView"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="SearchView" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="SearchInputHBox" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/SearchView"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SearchEdit" type="LineEdit" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/SearchView/SearchInputHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"NameField"
+placeholder_text = "DECKBUILDER_SEARCH_PLACEHOLDER"
+
+[node name="SearchBtn" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/SearchView/SearchInputHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 38)
+layout_mode = 2
+theme_type_variation = &"ActionDensePrimary"
+text = "DECKBUILDER_SEARCH_BTN"
+
+[node name="SearchStatusRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/SearchView"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SearchSpinner" type="Control" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/SearchView/SearchStatusRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"VinylMark"
+script = ExtResource("5_vinyl")
+
+[node name="SearchStatusLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/SearchView/SearchStatusRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"FieldHint"
+text = "DECKBUILDER_SEARCH_STATUS"
+autowrap_mode = 2
+
+[node name="SearchAddAllBtn" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/SearchView/SearchStatusRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"ActionDenseSecondary"
+text = "DB_ADD_ALL"
+
+[node name="SearchScroll" type="ScrollContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/SearchView"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ResolveMoreBtn" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/SearchView"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"ActionDenseSecondary"
+text = "DB_RESOLVE_MORE"
+
+[node name="ResolveStatusLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/SearchView"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"LabelCaption"
+autowrap_mode = 2
+
+[node name="ResolveActions" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/SearchView"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ResolveCancelBtn" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/SearchView/ResolveActions"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ActionDenseSecondary"
+text = "CONFIRM_CANCEL"
+
+[node name="ResolveRetryBtn" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/SearchView/ResolveActions"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"ActionDenseSecondary"
+text = "DB_RESOLVE_RETRY"
+
+[node name="BatchView" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="BatchHelpLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/BatchView"]
+layout_mode = 2
+theme_type_variation = &"FieldHint"
+text = "DECKBUILDER_BATCH_HELP"
+autowrap_mode = 2
+
+[node name="BatchTextEdit" type="TextEdit" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/BatchView"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+size_flags_vertical = 3
+placeholder_text = "DB_BATCH_PLACEHOLDER"
+
+[node name="BatchProgressBar" type="ProgressBar" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/BatchView"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+theme_type_variation = &"ProgressTrack"
+
+[node name="BatchStatusLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/BatchView"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"FieldHint"
+text = "DECKBUILDER_BATCH_STATUS"
+autowrap_mode = 2
+
+[node name="BatchActionsHBox" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/BatchView"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BatchStartBtn" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/BatchView/BatchActionsHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"IconDensePrimary"
+text = "DECKBUILDER_BATCH_START"
+icon = ExtResource("go_icon")
+icon_alignment = 2
+
+[node name="BatchCancelBtn" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/BatchView/BatchActionsHBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(130, 42)
+layout_mode = 2
+theme_type_variation = &"ActionDenseDanger"
+text = "DECKBUILDER_BATCH_CANCEL"
+
+[node name="BatchFailedBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/BatchView"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="BatchFailedTitle" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/BatchView/BatchFailedBox"]
+layout_mode = 2
+theme_type_variation = &"FieldLabel"
+text = "DB_BATCH_FAILED_TITLE"
+
+[node name="BatchFailedScroll" type="ScrollContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/BatchView/BatchFailedBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="BatchFailedList" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/BatchView/BatchFailedBox/BatchFailedScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="LocalView" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="LocalHelpLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/LocalView"]
+layout_mode = 2
+theme_type_variation = &"FieldHint"
+text = "DB_LOCAL_HELP"
+autowrap_mode = 2
+
+[node name="LocalActionsHBox" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/LocalView"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LocalPickBtn" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/LocalView/LocalActionsHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ActionDensePrimary"
+text = "DB_LOCAL_PICK"
+
+[node name="LocalCancelBtn" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/LocalView/LocalActionsHBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(130, 42)
+layout_mode = 2
+theme_type_variation = &"ActionDenseDanger"
+text = "DECKBUILDER_BATCH_CANCEL"
+
+[node name="LocalProgressBar" type="ProgressBar" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/LocalView"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+theme_type_variation = &"ProgressTrack"
+
+[node name="LocalStatusRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/LocalView"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LocalStatusLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/LocalView/LocalStatusRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"FieldHint"
+text = "DB_LOCAL_STATUS"
+autowrap_mode = 2
+
+[node name="LocalAddAllBtn" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/LocalView/LocalStatusRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"ActionDenseSecondary"
+text = "DB_ADD_ALL"
+
+[node name="LocalScroll" type="ScrollContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/LeftColumn/LeftPanel/LeftMargin/TabContentContainer/LocalView"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="RightPanel" type="PanelContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Preview"
+
+[node name="RightMargin" type="MarginContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="RightVBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="DeckHeaderHBox" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin/RightVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="DeckCountLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin/RightVBox/DeckHeaderHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"LabelHeading"
+text = "DECKBUILDER_DECK_COUNT"
+
+[node name="DeckGenre" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin/RightVBox/DeckHeaderHBox" instance=ExtResource("9_genre")]
+unique_name_in_owner = true
+layout_mode = 2
+compact = true
+
+[node name="UndoBtn" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin/RightVBox/DeckHeaderHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+tooltip_text = "DB_UNDO_TIP"
+theme_type_variation = &"ActionDenseSecondary"
+disabled = true
+text = "DB_UNDO"
+
+[node name="RedoBtn" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin/RightVBox/DeckHeaderHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+tooltip_text = "DB_REDO_TIP"
+theme_type_variation = &"ActionDenseSecondary"
+disabled = true
+text = "DB_REDO"
+
+[node name="PlayBarRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin/RightVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PlayBar" type="ProgressBar" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin/RightVBox/PlayBarRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"ProgressTrack"
+max_value = 25.0
+show_percentage = false
+
+[node name="PlayLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin/RightVBox/PlayBarRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_type_variation = &"FieldLabel"
+text = "DB_PLAY_NEEDS"
+horizontal_alignment = 2
+
+[node name="DecadeWarningLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin/RightVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"LabelWarning"
+autowrap_mode = 2
+
+[node name="DeckDecades" type="Control" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin/RightVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"DecadeBar"
+script = ExtResource("4_decades")
+show_labels = true
+
+[node name="DeckToolsRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin/RightVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="DeckFilterEdit" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin/RightVBox/DeckToolsRow" instance=ExtResource("6_search")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "DB_DECK_FILTER"
+
+[node name="DeckSortOption" type="OptionButton" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin/RightVBox/DeckToolsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 36)
+layout_mode = 2
+tooltip_text = "DB_SORT_TIP"
+theme_type_variation = &"OptionDense"
+
+[node name="DeckStatusLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin/RightVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"FieldHint"
+autowrap_mode = 2
+
+[node name="DeckScroll" type="ScrollContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin/RightVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="EmptyState" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin/RightVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="EmptyVinyl" type="Control" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin/RightVBox/EmptyState"]
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_type_variation = &"VinylMark"
+script = ExtResource("5_vinyl")
+
+[node name="EmptyTitle" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin/RightVBox/EmptyState"]
+layout_mode = 2
+theme_type_variation = &"LabelHeading"
+text = "DB_EMPTY_DECK_TITLE"
+horizontal_alignment = 1
+
+[node name="EmptyHint" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin/RightVBox/EmptyState"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"FieldHint"
+text = "DB_EMPTY_DECK_HINT"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="DeckBottomHBox" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin/RightVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="RandomBtn" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin/RightVBox/DeckBottomHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_type_variation = &"ActionDenseSecondary"
+text = "DB_RANDOM_BTN"
+
+[node name="FromDeckBtn" type="MenuButton" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin/RightVBox/DeckBottomHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_type_variation = &"IconDenseSecondary"
+text = "DB_FROM_DECK"
+flat = false
+icon = ExtResource("drop_icon")
+icon_alignment = 2
+
+[node name="CheckAudioBtn" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin/RightVBox/DeckBottomHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+tooltip_text = "DB_CHECK_AUDIO_TIP"
+theme_type_variation = &"ActionDenseSecondary"
+text = "DB_CHECK_AUDIO"
+
+[node name="Spacer" type="Control" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin/RightVBox/DeckBottomHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="ClearDeckBtn" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/BodyHBox/RightPanel/RightMargin/RightVBox/DeckBottomHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_type_variation = &"ActionDenseDanger"
+text = "DECKBUILDER_CLEAR_DECK"
+
+[node name="FooterHBox" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CancelBtn" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/FooterHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 50)
+layout_mode = 2
+theme_type_variation = &"ActionSecondary"
+text = "DECKBUILDER_CANCEL"
+
+[node name="FooterInfoLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/FooterHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"FieldHint"
+text = "DECKBUILDER_FOOTER_INFO"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="SaveDeckBtn" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/MainVBox/FooterHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+theme_type_variation = &"IconPrimary"
+text = "DECKBUILDER_SAVE_DECK"
+icon = ExtResource("check_icon")
+icon_alignment = 2
+
+[node name="PreviewPlayer" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("7_preview")
+
+[node name="LocalFolderDialog" type="FileDialog" parent="."]
+unique_name_in_owner = true
+title = "DB_LOCAL_PICK_TITLE"
+visible = false
+ok_button_text = "DB_LOCAL_PICK_OK"
+file_mode = 2
+access = 2
+use_native_dialog = true

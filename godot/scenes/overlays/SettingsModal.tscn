@@ -1,0 +1,246 @@
+[gd_scene format=3 uid="uid://b7v2t56k0lm3a"]
+
+[ext_resource type="Script" path="res://scenes/overlays/SettingsModal.gd" id="1_settings"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ModalHeader.tscn" id="2_header"]
+[ext_resource type="Script" path="res://scenes/ui/CornerMarks.gd" id="3_marks"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/SettingRow.tscn" id="4_row"]
+
+[node name="SettingsModal" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_settings")
+size_class = 3
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_type_variation = &"ModalShell"
+
+[node name="CornerMarks" type="Control" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"CornerMarks"
+script = ExtResource("3_marks")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 32
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Header" parent="CenterContainer/PanelContainer/MarginContainer/VBox" instance=ExtResource("2_header")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "SETTINGS_HEADER"
+
+[node name="AudioLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox"]
+layout_mode = 2
+theme_type_variation = &"ModalSection"
+text = "SETTINGS_AUDIO_SECTION"
+
+[node name="AudioRows" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="MasterRow" parent="CenterContainer/PanelContainer/MarginContainer/VBox/AudioRows" instance=ExtResource("4_row")]
+unique_name_in_owner = true
+layout_mode = 2
+label_text = "SETTINGS_MASTER_VOLUME"
+step = 0.01
+value = 100.0
+suffix = "%"
+slider_min_width = 300.0
+value_min_width = 64.0
+value_variation = &"FieldLabel"
+label_expands = false
+label_min_width = 250.0
+show_changed_dot = false
+
+[node name="GameMusicRow" parent="CenterContainer/PanelContainer/MarginContainer/VBox/AudioRows" instance=ExtResource("4_row")]
+unique_name_in_owner = true
+layout_mode = 2
+label_text = "SETTINGS_GAME_MUSIC_VOLUME"
+step = 0.01
+value = 100.0
+suffix = "%"
+slider_min_width = 300.0
+value_min_width = 64.0
+value_variation = &"FieldLabel"
+label_expands = false
+label_min_width = 250.0
+show_changed_dot = false
+
+[node name="LobbyMusicRow" parent="CenterContainer/PanelContainer/MarginContainer/VBox/AudioRows" instance=ExtResource("4_row")]
+unique_name_in_owner = true
+layout_mode = 2
+label_text = "SETTINGS_LOBBY_MUSIC_VOLUME"
+step = 0.01
+value = 100.0
+suffix = "%"
+slider_min_width = 300.0
+value_min_width = 64.0
+value_variation = &"FieldLabel"
+label_expands = false
+label_min_width = 250.0
+show_changed_dot = false
+
+[node name="PreviewRow" parent="CenterContainer/PanelContainer/MarginContainer/VBox/AudioRows" instance=ExtResource("4_row")]
+unique_name_in_owner = true
+layout_mode = 2
+label_text = "SETTINGS_PREVIEW_VOLUME"
+step = 0.01
+value = 100.0
+suffix = "%"
+slider_min_width = 300.0
+value_min_width = 64.0
+value_variation = &"FieldLabel"
+label_expands = false
+label_min_width = 250.0
+show_changed_dot = false
+
+[node name="SfxRow" parent="CenterContainer/PanelContainer/MarginContainer/VBox/AudioRows" instance=ExtResource("4_row")]
+unique_name_in_owner = true
+layout_mode = 2
+label_text = "SETTINGS_SFX_VOLUME"
+step = 0.01
+value = 100.0
+suffix = "%"
+slider_min_width = 300.0
+value_min_width = 64.0
+value_variation = &"FieldLabel"
+label_expands = false
+label_min_width = 250.0
+show_changed_dot = false
+
+[node name="NormalizeRow" parent="CenterContainer/PanelContainer/MarginContainer/VBox/AudioRows" instance=ExtResource("4_row")]
+unique_name_in_owner = true
+layout_mode = 2
+kind = 2
+label_text = "SETTINGS_NORMALIZE_LABEL"
+label_expands = false
+label_min_width = 250.0
+show_changed_dot = false
+
+[node name="DisplayLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox"]
+layout_mode = 2
+theme_type_variation = &"ModalSection"
+text = "SETTINGS_DISPLAY_SECTION"
+
+[node name="DisplayRows" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="FullscreenRow" parent="CenterContainer/PanelContainer/MarginContainer/VBox/DisplayRows" instance=ExtResource("4_row")]
+unique_name_in_owner = true
+layout_mode = 2
+kind = 2
+label_text = "SETTINGS_FULLSCREEN_LABEL"
+label_expands = false
+label_min_width = 250.0
+show_changed_dot = false
+
+[node name="DragDropRow" parent="CenterContainer/PanelContainer/MarginContainer/VBox/DisplayRows" instance=ExtResource("4_row")]
+unique_name_in_owner = true
+layout_mode = 2
+kind = 2
+label_text = "SETTINGS_DRAG_DROP_LABEL"
+label_expands = false
+label_min_width = 250.0
+show_changed_dot = false
+
+[node name="TutorialsRow" parent="CenterContainer/PanelContainer/MarginContainer/VBox/DisplayRows" instance=ExtResource("4_row")]
+unique_name_in_owner = true
+layout_mode = 2
+kind = 2
+label_text = "TUTORIAL_ENABLE"
+label_expands = false
+label_min_width = 250.0
+show_changed_dot = false
+
+[node name="DisplayGrid" type="GridContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/DisplayRows"]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 14
+columns = 2
+
+[node name="ThemeLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox/DisplayRows/DisplayGrid"]
+layout_mode = 2
+custom_minimum_size = Vector2(250, 0)
+theme_type_variation = &"FieldLabel"
+text = "SETTINGS_THEME_LABEL"
+
+[node name="ThemeOption" type="OptionButton" parent="CenterContainer/PanelContainer/MarginContainer/VBox/DisplayRows/DisplayGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 44)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="CardSkinLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox/DisplayRows/DisplayGrid"]
+layout_mode = 2
+custom_minimum_size = Vector2(250, 0)
+theme_type_variation = &"FieldLabel"
+text = "SETTINGS_CARD_SKIN_LABEL"
+
+[node name="CardSkinOption" type="OptionButton" parent="CenterContainer/PanelContainer/MarginContainer/VBox/DisplayRows/DisplayGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 44)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="LanguageLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox/DisplayRows/DisplayGrid"]
+layout_mode = 2
+custom_minimum_size = Vector2(250, 0)
+theme_type_variation = &"FieldLabel"
+text = "SETTINGS_LANGUAGE_LABEL"
+
+[node name="LanguageOption" type="OptionButton" parent="CenterContainer/PanelContainer/MarginContainer/VBox/DisplayRows/DisplayGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 44)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="ActionsHBox" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="CancelButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/ActionsHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 52)
+layout_mode = 2
+theme_type_variation = &"ActionSecondary"
+text = "SETTINGS_CANCEL"
+
+[node name="ReplayTutorialsButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/ActionsHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 52)
+layout_mode = 2
+theme_type_variation = &"ActionSecondary"
+text = "TUTORIAL_REPLAY"
+
+[node name="Spacer" type="Control" parent="CenterContainer/PanelContainer/MarginContainer/VBox/ActionsHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="SaveButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/ActionsHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+theme_type_variation = &"ActionPrimary"
+text = "SETTINGS_SAVE"

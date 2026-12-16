@@ -1,0 +1,24 @@
+# Line endings: LF in the repository and in the working tree, on every OS.
+# Godot writes LF. With Windows' core.autocrlf the working tree was a mix of CRLF and LF, so a
+# file re-saved by the editor showed up as changed, and multi-line edits by tools missed.
+* text=auto eol=lf
+
+# Binary files: never converted.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ogg binary
+*.mp3 binary
+*.wav binary
+*.m4a binary
+*.ttf binary
+*.otf binary
+*.woff2 binary
+*.dll binary
+*.dylib binary
+*.so binary
+*.exe binary
+*.pck binary
+*.res binary
+*.scn binary

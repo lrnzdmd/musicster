@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardFoilProfile" format=3 uid="uid://l5xxhf8jqgme"]
+
+[ext_resource type="Script" uid="uid://ceg5vgs4we03x" path="res://data/models/CardFoilProfile.gd" id="1_c0viw"]
+
+[resource]
+resource_name = "0 - Rainbow Sheen"
+script = ExtResource("1_c0viw")
+intensity = 1.05
+pattern_speed = 0.45
+shimmer_speed = 0.45
+paper_foil = 0.28
+wedge_foil = 0.9
+banner_foil = 0.65
+over_glint = 0.15
+foil_contrast = 1.15

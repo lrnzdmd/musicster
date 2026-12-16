@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://df67b4mkm6o01"]
+
+[ext_resource type="Script" uid="uid://cbxx03pa6o13p" path="res://tools/dev/card_benchmark.gd" id="1_bench"]
+
+[node name="CardBenchmark" type="Control" unique_id=272530801]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bench")

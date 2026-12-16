@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="CardLook" format=3 uid="uid://dpckx277xpba4"]
+
+[ext_resource type="Script" uid="uid://btexe08w48adv" path="res://data/models/CardLook.gd" id="1_look"]
+[ext_resource type="Shader" uid="uid://d0ngisdm67i0n" path="res://assets/shaders/card_neo.gdshader" id="2_front"]
+[ext_resource type="Shader" uid="uid://ovvwik64b8bt" path="res://assets/shaders/card_back_neo.gdshader" id="3_back"]
+[ext_resource type="Script" uid="uid://075qlnpeis4j" path="res://data/models/CardTextStyle.gd" id="4_style"]
+
+[sub_resource type="Resource" id="Style_artist"]
+script = ExtResource("4_style")
+font_size = 14
+
+[sub_resource type="ShaderMaterial" id="Mat_back"]
+shader = ExtResource("3_back")
+shader_parameter/corner_radius = 38.0
+shader_parameter/paper_seed = 3.7
+shader_parameter/border_width = 11.0
+shader_parameter/grain = 0.0
+shader_parameter/neo_cream = Color(0.957, 0.922, 0.839, 1)
+shader_parameter/neo_black = Color(0.067, 0.067, 0.075, 1)
+
+[sub_resource type="ShaderMaterial" id="Mat_front"]
+shader = ExtResource("2_front")
+shader_parameter/corner_radius = 16.0
+shader_parameter/paper_seed = 3.7
+shader_parameter/card_corner_radius = 38.0
+shader_parameter/cover_corner_radius = 8.0
+shader_parameter/banner_rect = Vector4(0, 0, 0, 0)
+shader_parameter/banner_scale = 1.0
+shader_parameter/banner_verdict = 0
+shader_parameter/wear_amount = 1.1
+shader_parameter/ink_wear = 0.55
+shader_parameter/grain_strength = 0.5
+shader_parameter/crack_strength = 0.5
+shader_parameter/crease_strength = 0.5
+shader_parameter/paper_ivory = Color(0.925, 0.878, 0.757, 1)
+shader_parameter/paper_beige = Color(0.855, 0.769, 0.616, 1)
+shader_parameter/paper_ochre = Color(0.8, 0.64, 0.34, 1)
+shader_parameter/paper_cream = Color(0.96, 0.925, 0.83, 1)
+shader_parameter/edge_tan = Color(0.741, 0.525, 0.298, 1)
+shader_parameter/verdict_ok_color = Color(0.176, 0.804, 0.373, 1)
+shader_parameter/verdict_ko_color = Color(1, 0.165, 0.427, 1)
+shader_parameter/card_bg = Color(0.957, 0.922, 0.839, 1)
+shader_parameter/cover_border = Color(0.067, 0.067, 0.075, 1)
+shader_parameter/ink_color = Color(0.067, 0.067, 0.075, 1)
+shader_parameter/card_border_width = 11.0
+shader_parameter/cover_frame_width = 5.0
+shader_parameter/cover_shadow_offset = 1.55
+shader_parameter/banner_border_width = 5.0
+shader_parameter/wedge_scale = 1.0
+shader_parameter/show_screws = true
+
+[sub_resource type="Resource" id="Style_title"]
+script = ExtResource("4_style")
+
+[sub_resource type="Resource" id="Style_year"]
+script = ExtResource("4_style")
+font_size = 18
+font_color = Color(0.98, 0.95, 0.86, 1)
+
+[resource]
+script = ExtResource("1_look")
+front_material = SubResource("Mat_front")
+back_material = SubResource("Mat_back")
+corner_radius = 21.43
+cover_rect = Rect2(35, 140, 430, 430)
+year_banner_rect = Rect2(150, 30, 200, 84)
+year_text_rect = Rect2(100, 30, 300, 84)
+year_h_align = 1
+artist_text_rect = Rect2(100, 650, 300, 80)
+artist_h_align = 1
+title_text_rect = Rect2(30, 580, 440, 50)
+title_h_align = 1
+genre_badge_rect = Rect2(361, 466, 84, 84)
+verdict_mark_rect = Rect2(362, 32, 80, 80)
+year_style = SubResource("Style_year")
+title_style = SubResource("Style_title")
+artist_style = SubResource("Style_artist")

@@ -1,0 +1,810 @@
+[
+  {
+    "n": 1,
+    "title": "Jaws Main Theme",
+    "artist": "Geek Music",
+    "year": 1999,
+    "flags": [
+      "year? wikipedia:Deep Blue Sea (1999 film) vs apple 2020",
+      "cover artist"
+    ],
+    "source": "wikipedia:Deep Blue Sea (1999 film) vs apple 2020",
+    "apple": [
+      2020
+    ],
+    "video": "JAWS - Main Theme By John Williams | Universal Pictures"
+  },
+  {
+    "n": 4,
+    "title": "The Theme from \"A Summer Place\"",
+    "artist": "Percy Faith & His Orchestra",
+    "year": 1959,
+    "flags": [
+      "year? wikipedia:Theme from A Summer Place vs apple 1955"
+    ],
+    "source": "wikipedia:Theme from A Summer Place vs apple 1955",
+    "apple": [
+      1955,
+      1960,
+      1961,
+      1963,
+      1969
+    ],
+    "video": "Percy Faith - Theme From A Summer Place"
+  },
+  {
+    "n": 9,
+    "title": "Stia Con Noi",
+    "artist": "Vittorio Amandola",
+    "year": null,
+    "flags": [
+      "NO YEAR"
+    ],
+    "source": "",
+    "apple": [],
+    "video": "Stia Con Noi"
+  },
+  {
+    "n": 19,
+    "title": "Che loco che mi sento!",
+    "artist": "Simone Iuè, Emiliano Coltorti",
+    "year": null,
+    "flags": [
+      "NO YEAR"
+    ],
+    "source": "",
+    "apple": [],
+    "video": "Simone Iuè, Fabrizio Russotto - Che loco che mi sento! (di \\\"Coco\\\")"
+  },
+  {
+    "n": 20,
+    "title": "Let's Call The Whole Thing Off",
+    "artist": "Ella Fitzgerald, Louis Armstrong",
+    "year": 1957,
+    "flags": [
+      "year? apple (1957/1959/1983/2017)"
+    ],
+    "source": "apple (1957/1959/1983/2017)",
+    "apple": [
+      1957,
+      1959,
+      1983,
+      2017
+    ],
+    "video": "Ella Fitzgerald, Louis Armstrong - Let's Call The Whole Thing Off (Audio)"
+  },
+  {
+    "n": 23,
+    "title": "La dolce vita",
+    "artist": "Pino Calvi",
+    "year": null,
+    "flags": [
+      "NO YEAR"
+    ],
+    "source": "",
+    "apple": [],
+    "video": "La dolce vita"
+  },
+  {
+    "n": 24,
+    "title": "Far l'amore",
+    "artist": "lùisa, The Vocalist",
+    "year": 2011,
+    "flags": [
+      "year? wikipedia:Far l'amore vs apple 2000"
+    ],
+    "source": "wikipedia:Far l'amore vs apple 2000",
+    "apple": [
+      2000,
+      2011,
+      2012
+    ],
+    "video": "A far l'amore"
+  },
+  {
+    "n": 25,
+    "title": "Alle venti...",
+    "artist": "Audio 2",
+    "year": 2025,
+    "flags": [
+      "year? wikipedia:Chiamo io chiami tu vs apple 1990"
+    ],
+    "source": "wikipedia:Chiamo io chiami tu vs apple 1990",
+    "apple": [
+      1990,
+      1998,
+      2012,
+      2019
+    ],
+    "video": "AUDIO 2  ALLE VENTI  [FESTIVALBAR 1995]"
+  },
+  {
+    "n": 26,
+    "title": "I Don't Want to Wait",
+    "artist": "Paula Cole",
+    "year": 1997,
+    "flags": [
+      "year? wikipedia:I Don't Want to Wait vs apple 1996"
+    ],
+    "source": "wikipedia:I Don't Want to Wait vs apple 1996",
+    "apple": [
+      1996,
+      1997,
+      2016,
+      2026
+    ],
+    "video": "Paula Cole - I Don't Want to Wait (Official Music Video)"
+  },
+  {
+    "n": 27,
+    "title": "City Of Stars",
+    "artist": "Ryan Gosling, Emma Stone",
+    "year": 2017,
+    "flags": [
+      "year? wikipedia:City of Stars vs apple 2016"
+    ],
+    "source": "wikipedia:City of Stars vs apple 2016",
+    "apple": [
+      2016
+    ],
+    "video": "City Of Stars - Ryan Gosling (Lyrics)"
+  },
+  {
+    "n": 28,
+    "title": "Raiders March",
+    "artist": "John Williams",
+    "year": 1981,
+    "flags": [
+      "year? apple (1981/1991/2006/2008/2020/2022/2024/2026)"
+    ],
+    "source": "apple (1981/1991/2006/2008/2020/2022/2024/2026)",
+    "apple": [
+      1981,
+      1991,
+      2006,
+      2008,
+      2020,
+      2022
+    ],
+    "video": "Raiders March from Indiana Jones and the Raiders of the Lost Ark - John Williams in Vienna 2020"
+  },
+  {
+    "n": 32,
+    "title": "E se domani",
+    "artist": "Mina",
+    "year": 1964,
+    "flags": [
+      "year? apple (1964/1968/1988)"
+    ],
+    "source": "apple (1964/1968/1988)",
+    "apple": [
+      1964,
+      1968,
+      1988
+    ],
+    "video": "E SE DOMANI MINA"
+  },
+  {
+    "n": 34,
+    "title": "Free Bird",
+    "artist": "Lynyrd Skynyrd",
+    "year": 1974,
+    "flags": [
+      "year? wikipedia:Free Bird vs apple 1973"
+    ],
+    "source": "wikipedia:Free Bird vs apple 1973",
+    "apple": [
+      1973,
+      1976,
+      1996,
+      1998,
+      2000,
+      2004
+    ],
+    "video": "Lynyrd Skynyrd - Free Bird"
+  },
+  {
+    "n": 37,
+    "title": "New Sensation",
+    "artist": "INXS",
+    "year": 1987,
+    "flags": [
+      "year? apple (1987/1991/2005)"
+    ],
+    "source": "apple (1987/1991/2005)",
+    "apple": [
+      1987,
+      1991,
+      2005
+    ],
+    "video": "INXS - New Sensation (Official Music Video)"
+  },
+  {
+    "n": 40,
+    "title": "thank u, next",
+    "artist": "Vitamin String Quartet",
+    "year": 1995,
+    "flags": [
+      "year? wikipedia:Post (Björk album) vs apple 2019",
+      "cover artist"
+    ],
+    "source": "wikipedia:Post (Björk album) vs apple 2019",
+    "apple": [
+      2019
+    ],
+    "video": "Vitamin String Quartet - thank u, next | Bridgerton 1x01 (Soundtrack)"
+  },
+  {
+    "n": 41,
+    "title": "Streets of Philadelphia",
+    "artist": "Bruce Springsteen",
+    "year": 1994,
+    "flags": [
+      "year? wikipedia:Streets of Philadelphia vs apple 1993"
+    ],
+    "source": "wikipedia:Streets of Philadelphia vs apple 1993",
+    "apple": [
+      1993,
+      1994,
+      1995
+    ],
+    "video": "Bruce Springsteen - Streets of Philadelphia (Official Video)"
+  },
+  {
+    "n": 42,
+    "title": "I Still Haven't Found What I'm Looking For",
+    "artist": "U2",
+    "year": 1987,
+    "flags": [
+      "year? apple (1987/1988/2002/2006/2008/2010/2011/2023)"
+    ],
+    "source": "apple (1987/1988/2002/2006/2008/2010/2011/2023)",
+    "apple": [
+      1987,
+      1988,
+      2002,
+      2006,
+      2008,
+      2010
+    ],
+    "video": "U2 - I Still Haven't Found What I'm Looking For (Official Music Video)"
+  },
+  {
+    "n": 47,
+    "title": "Cabaret",
+    "artist": "Liza Minnelli",
+    "year": 1972,
+    "flags": [
+      "year? apple (1972/1973/1974/1991/2001/2002)"
+    ],
+    "source": "apple (1972/1973/1974/1991/2001/2002)",
+    "apple": [
+      1972,
+      1973,
+      1974,
+      1991,
+      2001,
+      2002
+    ],
+    "video": "Liza Minnelli - Cabaret \\\"Life Is A Cabaret\\\" (1972) - (HD)"
+  },
+  {
+    "n": 48,
+    "title": "I Don't Want to Miss a Thing",
+    "artist": "Aerosmith",
+    "year": 1998,
+    "flags": [
+      "year? wikipedia:I Don't Want to Miss a Thing vs apple 1990"
+    ],
+    "source": "wikipedia:I Don't Want to Miss a Thing vs apple 1990",
+    "apple": [
+      1990,
+      1998
+    ],
+    "video": "Aerosmith - I Don't Want to Miss a Thing (Official HD Video)"
+  },
+  {
+    "n": 50,
+    "title": "The Office - Main Theme",
+    "artist": "Geek Music",
+    "year": 2018,
+    "flags": [
+      "cover artist"
+    ],
+    "source": "apple (2018)",
+    "apple": [
+      2018
+    ],
+    "video": "THE OFFICE - Main Theme By Jay Ferguson | NBC"
+  },
+  {
+    "n": 53,
+    "title": "Giù per il bayou",
+    "artist": "Luca Laurenti",
+    "year": null,
+    "flags": [
+      "NO YEAR"
+    ],
+    "source": "",
+    "apple": [],
+    "video": "Luca Laurenti - Giù per il bayou (Di \\\"La Principessa e il Ranocchio\\\"/Official Video)"
+  },
+  {
+    "n": 54,
+    "title": "Star Wars (Main Theme)",
+    "artist": "John Williams, London Symphony Orchestra",
+    "year": 1966,
+    "flags": [
+      "year? apple (1966/1980/2002)"
+    ],
+    "source": "apple (1966/1980/2002)",
+    "apple": [
+      1966,
+      1980,
+      2002
+    ],
+    "video": "John Williams \\u0026 Wiener Philharmoniker – \\\"Main Title\\\" from \\\"Star Wars: A New Hope\\\""
+  },
+  {
+    "n": 56,
+    "title": "Satisfied Mind",
+    "artist": "Johnny Cash",
+    "year": 1943,
+    "flags": [
+      "year? wikipedia:Born to Lose (Ted Daffan song) vs apple 2010"
+    ],
+    "source": "wikipedia:Born to Lose (Ted Daffan song) vs apple 2010",
+    "apple": [
+      2010
+    ],
+    "video": "Satisfied Mind -- Johnny Cash"
+  },
+  {
+    "n": 57,
+    "title": "Charmed - How Soon Is Now?",
+    "artist": "TV Sounds Unlimited",
+    "year": null,
+    "flags": [
+      "NO YEAR",
+      "cover artist"
+    ],
+    "source": "",
+    "apple": [],
+    "video": "How Soon Is Now? (From \\\"Charmed\\\")"
+  },
+  {
+    "n": 58,
+    "title": "The Avengers",
+    "artist": "Alan Silvestri",
+    "year": 2012,
+    "flags": [
+      "year? apple (2012/2018)"
+    ],
+    "source": "apple (2012/2018)",
+    "apple": [
+      2012,
+      2018
+    ],
+    "video": "Alan Silvestri - The Avengers (From \\\"The Avengers\\\")"
+  },
+  {
+    "n": 59,
+    "title": "La Vita È Bella",
+    "artist": "Nicola Piovani",
+    "year": 1997,
+    "flags": [
+      "year? wikipedia:Life Is Beautiful vs apple 2011"
+    ],
+    "source": "wikipedia:Life Is Beautiful vs apple 2011",
+    "apple": [
+      2011
+    ],
+    "video": "Nicola Piovani: La vita è bella, Boian Videnoff - Mannheimer Philharmoniker"
+  },
+  {
+    "n": 63,
+    "title": "Furia",
+    "artist": "Mal",
+    "year": 1996,
+    "flags": [
+      "year? apple (1996/1999/2000/2006)"
+    ],
+    "source": "apple (1996/1999/2000/2006)",
+    "apple": [
+      1996,
+      1999,
+      2000,
+      2006
+    ],
+    "video": "Mal - Furia 1992 (Pony Remix)"
+  },
+  {
+    "n": 64,
+    "title": "\"Heroes\"",
+    "artist": "David Bowie",
+    "year": 1975,
+    "flags": [
+      "year? apple (1975/1977/1978/1985/1987/1997/1998/2005/2007/2010/2017/2018/2021/2022)"
+    ],
+    "source": "apple (1975/1977/1978/1985/1987/1997/1998/2005/2007/2010/2017/2018/2021/2022)",
+    "apple": [
+      1975,
+      1977,
+      1978,
+      1985,
+      1987,
+      1997
+    ],
+    "video": "David Bowie - \\\"Heroes\\\" (Official Video) [HD]"
+  },
+  {
+    "n": 65,
+    "title": "House Of Cards Main Title Theme",
+    "artist": "Jeff Beal",
+    "year": 2004,
+    "flags": [
+      "year? apple (2004/2007/2017/2018/2024/2025)"
+    ],
+    "source": "apple (2004/2007/2017/2018/2024/2025)",
+    "apple": [
+      2004,
+      2007,
+      2017,
+      2018,
+      2024,
+      2025
+    ],
+    "video": "House Of Cards Main Title Theme"
+  },
+  {
+    "n": 66,
+    "title": "Meraviglioso",
+    "artist": "Negramaro",
+    "year": 2008,
+    "flags": [
+      "year? wikipedia:Meraviglioso vs apple 1968"
+    ],
+    "source": "wikipedia:Meraviglioso vs apple 1968",
+    "apple": [
+      1968,
+      2008,
+      2016
+    ],
+    "video": "Negramaro - Meraviglioso"
+  },
+  {
+    "n": 67,
+    "title": "Mutt",
+    "artist": "blink-182",
+    "year": 1998,
+    "flags": [
+      "year? wikipedia:Mutt (Blink-182 song) vs apple 1999"
+    ],
+    "source": "wikipedia:Mutt (Blink-182 song) vs apple 1999",
+    "apple": [
+      1999
+    ],
+    "video": "American Pie - Running Scene (Mutt by blink-182)"
+  },
+  {
+    "n": 68,
+    "title": "2 the Night",
+    "artist": "Ottmar Liebert",
+    "year": 1996,
+    "flags": [
+      "year? wikipedia:Opium (Ottmar Liebert album) vs apple 1990"
+    ],
+    "source": "wikipedia:Opium (Ottmar Liebert album) vs apple 1990",
+    "apple": [
+      1990,
+      1993,
+      1999,
+      2000,
+      2016,
+      2018
+    ],
+    "video": "Ottmar Liebert (The Night)"
+  },
+  {
+    "n": 69,
+    "title": "Thank You",
+    "artist": "Dido",
+    "year": 2000,
+    "flags": [
+      "year? wikipedia:Thank You (Dido song) vs apple 1998"
+    ],
+    "source": "wikipedia:Thank You (Dido song) vs apple 1998",
+    "apple": [
+      1998,
+      1999,
+      2013,
+      2019,
+      2023,
+      2024
+    ],
+    "video": "Dido - Thank You (Official Video)"
+  },
+  {
+    "n": 71,
+    "title": "Don't Stop Believin'",
+    "artist": "Glee Cast",
+    "year": 1981,
+    "flags": [
+      "year? wikipedia:Don't Stop Believin' vs apple 2009",
+      "cover artist"
+    ],
+    "source": "wikipedia:Don't Stop Believin' vs apple 2009",
+    "apple": [
+      2009,
+      2010,
+      2011,
+      2013,
+      2014
+    ],
+    "video": "Don't Stop Believin' (Glee Cast - Rachel/Lea Michele solo audition version)"
+  },
+  {
+    "n": 72,
+    "title": "Angela",
+    "artist": "Checco Zalone, Mitili Ignoti",
+    "year": 2016,
+    "flags": [
+      "year? wikipedia:Quo vado? vs apple 2009"
+    ],
+    "source": "wikipedia:Quo vado? vs apple 2009",
+    "apple": [
+      2009
+    ],
+    "video": "checco Zalone - Angela"
+  },
+  {
+    "n": 73,
+    "title": "Greased Lighten'",
+    "artist": "John Travolta",
+    "year": null,
+    "flags": [
+      "NO YEAR"
+    ],
+    "source": "",
+    "apple": [],
+    "video": "GREASE - Greased Lightnin’ (By: John Travolta \\u0026 Jeff Conaway) (Subtitulado Español + Lyrics)"
+  },
+  {
+    "n": 76,
+    "title": "Symphony No. 9 in D Minor, Op. 125 \"Choral\": II. Molto vivace",
+    "artist": "Ludwig van Beethoven, Wiener Philharmoniker, Hans Schmidt-Isserstedt",
+    "year": null,
+    "flags": [
+      "NO YEAR"
+    ],
+    "source": "",
+    "apple": [],
+    "video": "Beethoven: Symphony No. 9 in D Minor, Op. 125 \\\"Choral\\\": II. Molto vivace"
+  },
+  {
+    "n": 77,
+    "title": "Mystery of Love",
+    "artist": "Sufjan Stevens",
+    "year": 2004,
+    "flags": [
+      "year? apple (2004/2015)"
+    ],
+    "source": "apple (2004/2015)",
+    "apple": [
+      2004,
+      2015
+    ],
+    "video": "Sufjan Stevens - Mystery of Love (From \\\"Call Me By Your Name\\\" Soundtrack)"
+  },
+  {
+    "n": 79,
+    "title": "One Way or Another",
+    "artist": "Blondie",
+    "year": 1979,
+    "flags": [
+      "year? wikipedia:One Way or Another vs apple 1978"
+    ],
+    "source": "wikipedia:One Way or Another vs apple 1978",
+    "apple": [
+      1978,
+      1979,
+      1981,
+      1995,
+      1997,
+      1999
+    ],
+    "video": "Blondie - One Way Or Another (1978) • TopPop"
+  },
+  {
+    "n": 81,
+    "title": "Layla",
+    "artist": "Derek & The Dominos",
+    "year": 1970,
+    "flags": [
+      "year? apple (1970/1972/1982/1990/2018)"
+    ],
+    "source": "apple (1970/1972/1982/1990/2018)",
+    "apple": [
+      1970,
+      1972,
+      1982,
+      1990,
+      2018
+    ],
+    "video": "Derek And The Dominos - Layla (Lyrics)"
+  },
+  {
+    "n": 84,
+    "title": "Jump (For My Love)",
+    "artist": "The Pointer Sisters",
+    "year": 1984,
+    "flags": [
+      "year? wikipedia:Jump (For My Love) vs apple 1973"
+    ],
+    "source": "wikipedia:Jump (For My Love) vs apple 1973",
+    "apple": [
+      1973,
+      1983,
+      1984,
+      2017
+    ],
+    "video": "The Pointer Sisters - Jump (For My Love) (Official Video)"
+  },
+  {
+    "n": 86,
+    "title": "You Know My Name",
+    "artist": "Chris Cornell",
+    "year": 2006,
+    "flags": [
+      "year? apple (2006/2013)"
+    ],
+    "source": "apple (2006/2013)",
+    "apple": [
+      2006,
+      2013
+    ],
+    "video": "Casino Royale - Chris Cornell - You Know My Name"
+  },
+  {
+    "n": 87,
+    "title": "Dopo Il Fiume Cosa C'è",
+    "artist": "Manuela Villa",
+    "year": null,
+    "flags": [
+      "NO YEAR"
+    ],
+    "source": "",
+    "apple": [],
+    "video": "Dopo Il Fiume Cosa C'è"
+  },
+  {
+    "n": 89,
+    "title": "Theme From Jurassic Park",
+    "artist": "John Williams",
+    "year": 1990,
+    "flags": [
+      "year? apple (1990/1993/2020/2022/2024)"
+    ],
+    "source": "apple (1990/1993/2020/2022/2024)",
+    "apple": [
+      1990,
+      1993,
+      2020,
+      2022,
+      2024
+    ],
+    "video": "John Williams \\u0026 Vienna Philharmonic – Williams: Theme from “Jurassic Park”"
+  },
+  {
+    "n": 90,
+    "title": "Over the Rainbow",
+    "artist": "Judy Garland",
+    "year": 2011,
+    "flags": [
+      "year? wikipedia:End of the Rainbow vs apple 1939"
+    ],
+    "source": "wikipedia:End of the Rainbow vs apple 1939",
+    "apple": [
+      1939,
+      1955,
+      1959,
+      1961,
+      1965,
+      1984
+    ],
+    "video": "Judy Garland - Somewhere Over The Rainbow - HIGHEST QUALITY Music Video - The Wizard Of Oz, 1939"
+  },
+  {
+    "n": 91,
+    "title": "Grande figlio di puttana",
+    "artist": "Stadio",
+    "year": 1993,
+    "flags": [
+      "year? apple (1993/1998/2000/2007)"
+    ],
+    "source": "apple (1993/1998/2000/2007)",
+    "apple": [
+      1993,
+      1998,
+      2000,
+      2007
+    ],
+    "video": "Stadio - Grande figlio di puttana - 1982"
+  },
+  {
+    "n": 92,
+    "title": "Part Of Me, Part Of You",
+    "artist": "Glenn Frey",
+    "year": 1991,
+    "flags": [
+      "year? apple (1991/1992)"
+    ],
+    "source": "apple (1991/1992)",
+    "apple": [
+      1991,
+      1992
+    ],
+    "video": "Glenn Frey - Part Of Me, Part Of You (From \\\"Thelma \\u0026 Louise\\\" Soundtrack)"
+  },
+  {
+    "n": 94,
+    "title": "Fortunate Son",
+    "artist": "Creedence Clearwater Revival",
+    "year": 1969,
+    "flags": [
+      "year? wikipedia:Fortunate Son vs apple 1968"
+    ],
+    "source": "wikipedia:Fortunate Son vs apple 1968",
+    "apple": [
+      1968,
+      1969,
+      1973,
+      1980,
+      2022
+    ],
+    "video": "Creedence Clearwater Revival - Fortunate Son"
+  },
+  {
+    "n": 96,
+    "title": "Ho perso le parole",
+    "artist": "Ligabue",
+    "year": 1998,
+    "flags": [
+      "year? apple (1998/2015)"
+    ],
+    "source": "apple (1998/2015)",
+    "apple": [
+      1998,
+      2015
+    ],
+    "video": "Ligabue - Ho perso le parole (Official Video)"
+  },
+  {
+    "n": 97,
+    "title": "The Nanny Named Fran",
+    "artist": "Geek Music",
+    "year": null,
+    "flags": [
+      "NO YEAR",
+      "cover artist"
+    ],
+    "source": "",
+    "apple": [],
+    "video": "THE NANNY - The Nanny Named Fran By Ann Hampton Callaway | CBS"
+  },
+  {
+    "n": 98,
+    "title": "Nuje vulimme 'na speranza",
+    "artist": "Ntò, Lucariello",
+    "year": 2014,
+    "flags": [
+      "year? apple (2014/2020)"
+    ],
+    "source": "apple (2014/2020)",
+    "apple": [
+      2014,
+      2020
+    ],
+    "video": "NTO' \\u0026 Lucariello - Nuje Vulimme 'na Speranza - (Gomorra La Serie / Gomorrah soundtrack)"
+  }
+]

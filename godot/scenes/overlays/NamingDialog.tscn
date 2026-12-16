@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://cx60v58q57bda"]
+
+[ext_resource type="Script" path="res://scenes/overlays/NamingDialog.gd" id="1_naming"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ModalHeader.tscn" id="2_header"]
+[ext_resource type="Script" path="res://scenes/ui/CornerMarks.gd" id="3_marks"]
+
+[node name="NamingDialog" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_naming")
+size_class = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ModalShell"
+
+[node name="CornerMarks" type="Control" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"CornerMarksMoment"
+script = ExtResource("3_marks")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Header" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" instance=ExtResource("2_header")]
+unique_name_in_owner = true
+layout_mode = 2
+tone = 3
+title = "NAMING_TITLE"
+kicker = "NAMING_KICKER"
+show_close = false
+
+[node name="ChipsRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StakeChip" type="PanelContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ChipsRow"]
+layout_mode = 2
+theme_type_variation = &"Chip"
+
+[node name="StakeText" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ChipsRow/StakeChip"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ChipText"
+text = "NAMING_STAKE_ONE"
+
+[node name="PauseChip" type="PanelContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ChipsRow"]
+layout_mode = 2
+theme_type_variation = &"ChipPause"
+
+[node name="PauseText" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ChipsRow/PauseChip"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ChipTextLight"
+text = "NAMING_PAUSE_CHIP"
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"FieldLabel"
+text = "NAMING_TITLE_LABEL"
+
+[node name="TitleInput" type="LineEdit" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_type_variation = &"NameField"
+placeholder_text = "NAMING_TITLE_PLACEHOLDER"
+
+[node name="ArtistLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"FieldLabel"
+text = "NAMING_ARTIST_LABEL"
+
+[node name="ArtistInput" type="LineEdit" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_type_variation = &"NameField"
+placeholder_text = "NAMING_ARTIST_PLACEHOLDER"
+
+[node name="YearLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"FieldLabel"
+text = "NAMING_YEAR_LABEL"
+
+[node name="YearInput" type="LineEdit" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_type_variation = &"NameField"
+placeholder_text = "NAMING_YEAR_PLACEHOLDER"
+max_length = 4
+
+[node name="ButtonsRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="CancelButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 52)
+layout_mode = 2
+theme_type_variation = &"ActionSecondary"
+text = "NAMING_CANCEL"
+
+[node name="Spacer" type="Control" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="SubmitButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+theme_type_variation = &"ActionPrimary"
+text = "NAMING_SUBMIT"

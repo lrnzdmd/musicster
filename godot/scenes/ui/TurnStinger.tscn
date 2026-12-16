@@ -1,0 +1,142 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/TurnStinger.gd" id="1_stinger"]
+[ext_resource type="Script" path="res://scenes/ui/CornerMarks.gd" id="2_marks"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/AvatarSticker.tscn" id="99_sticker"]
+
+[node name="TurnStinger" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+z_index = 60
+script = ExtResource("1_stinger")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.06, 0.6)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PlateBox" type="Control" parent="Center"]
+custom_minimum_size = Vector2(1040, 160)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Center/PlateBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"BannerCyan"
+
+[node name="Marks" type="Control" parent="Center/PlateBox/Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"CornerMarks"
+script = ExtResource("2_marks")
+
+[node name="Pad" type="MarginContainer" parent="Center/PlateBox/Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 22
+
+[node name="VBox" type="VBoxContainer" parent="Center/PlateBox/Panel/Pad"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="TitleRow" type="HBoxContainer" parent="Center/PlateBox/Panel/Pad/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LeftPip" type="Label" parent="Center/PlateBox/Panel/Pad/VBox/TitleRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"PhaseTitle"
+text = "♪"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TitlePlate" type="PanelContainer" parent="Center/PlateBox/Panel/Pad/VBox/TitleRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"PhasePlateCyan"
+
+[node name="Title" type="Label" parent="Center/PlateBox/Panel/Pad/VBox/TitleRow/TitlePlate"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"PhaseTitle"
+text = "TOCCA A TE!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RightPip" type="Label" parent="Center/PlateBox/Panel/Pad/VBox/TitleRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"PhaseTitle"
+text = "♪"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/PlateBox/Panel/Pad/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"PhaseSubtitle"
+text = "Ascolta il brano e piazza la carta"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CountIn" type="HBoxContainer" parent="Center/PlateBox/Panel/Pad/VBox"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Hint" type="Label" parent="Center/PlateBox/Panel/Pad/VBox"]
+visible = false
+modulate = Color(1, 1, 1, 0.78)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"PhaseSubtitle"
+text = "CLICCA PER PARTIRE SUBITO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Avatar" parent="Center/PlateBox" instance=ExtResource("99_sticker")]
+visible = false
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -130.0
+offset_top = -60.0
+offset_right = -10.0
+offset_bottom = 60.0
+grow_vertical = 2
+overflow = 1.7

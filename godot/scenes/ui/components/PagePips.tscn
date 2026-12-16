@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/components/PagePips.gd" id="1_pips"]
+
+[node name="PagePips" type="HBoxContainer"]
+theme_override_constants/separation = 10
+script = ExtResource("1_pips")

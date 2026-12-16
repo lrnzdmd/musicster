@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/components/AchievementToast.gd" id="1_toast"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/AvatarSticker.tscn" id="2_sticker"]
+
+[node name="AchievementToast" type="PanelContainer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -460.0
+offset_top = 28.0
+offset_right = -28.0
+offset_bottom = 120.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_type_variation = &"AchievementToast"
+script = ExtResource("1_toast")
+
+[node name="HBox" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Note" type="Label" parent="HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelHeading"
+text = "♪"
+
+[node name="Avatar" parent="HBox" instance=ExtResource("2_sticker")]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 4
+overflow = 1.7
+
+[node name="Credits" type="VBoxContainer" parent="HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Kicker" type="Label" parent="HBox/Credits"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelHudYellowSmall"
+
+[node name="NameLabel" type="Label" parent="HBox/Credits"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelBody"
+text_overrun_behavior = 3
+
+[node name="NewAvatar" type="Label" parent="HBox/Credits"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"LabelHudYellowSmall"

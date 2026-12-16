@@ -1,0 +1,203 @@
+[gd_scene format=3 uid="uid://vk6elf3ceqy2"]
+
+[ext_resource type="Script" uid="uid://doecayiq28o65" path="res://scenes/ui/Card.gd" id="1_card"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/VerdictMark.tscn" id="2_mark"]
+
+[node name="Card" type="Control" unique_id=767054034]
+custom_minimum_size = Vector2(140, 210)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 140.0
+offset_bottom = 210.0
+pivot_offset = Vector2(70, 105)
+script = ExtResource("1_card")
+
+[node name="ShadowPanel" type="Panel" parent="." unique_id=1718917391]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 5.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"CardShadow"
+
+[node name="CardBack" type="PanelContainer" parent="." unique_id=686024906]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"CardBack"
+
+[node name="BackMargin" type="MarginContainer" parent="CardBack" unique_id=524190112]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="BackVBox" type="VBoxContainer" parent="CardBack/BackMargin" unique_id=1689622881]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Spacer" type="Control" parent="CardBack/BackMargin/BackVBox" unique_id=726445185]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="FlipTag" type="PanelContainer" parent="CardBack/BackMargin/BackVBox" unique_id=432648416]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"CardTag"
+
+[node name="FlipLabel" type="Label" parent="CardBack/BackMargin/BackVBox/FlipTag" unique_id=1092423805]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelOnGold"
+text = "CARD_FLIP_HINT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CardSurface" type="Panel" parent="." unique_id=836338154]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"CardFace"
+
+[node name="CoverFrameOuter" type="PanelContainer" parent="CardSurface" unique_id=1893392540]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 13.0
+offset_top = 45.5
+offset_right = 127.0
+offset_bottom = 159.5
+mouse_filter = 2
+theme_type_variation = &"CardCoverFrameOuter"
+visible = false
+
+[node name="CoverFrameMid" type="PanelContainer" parent="CardSurface/CoverFrameOuter" unique_id=277252738]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"CardCoverFrameMid"
+
+[node name="CoverFrame" type="Control" parent="CardSurface/CoverFrameOuter/CoverFrameMid" unique_id=108341518]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"CardCover"
+
+[node name="YearBanner" type="Control" parent="CardSurface"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 134.0
+offset_bottom = 36.0
+mouse_filter = 2
+
+[node name="YearLabel" type="Label" parent="CardSurface/YearBanner"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"CardYear"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GenreBadge" type="TextureRect" parent="CardSurface"]
+unique_name_in_owner = true
+visible = false
+texture_filter = 4
+layout_mode = 0
+offset_right = 24.0
+offset_bottom = 24.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VerdictMark" parent="CardSurface" instance=ExtResource("2_mark")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 0)
+layout_mode = 0
+offset_left = 101.0
+offset_top = 9.0
+offset_right = 124.0
+offset_bottom = 32.0
+
+[node name="TitleClip" type="Control" parent="CardSurface" unique_id=2103719183]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 148.0
+offset_right = 134.0
+offset_bottom = 172.0
+clip_contents = true
+mouse_filter = 2
+
+[node name="TitleLabel" type="Label" parent="CardSurface/TitleClip" unique_id=2126878050]
+unique_name_in_owner = true
+layout_mode = 0
+theme_type_variation = &"CardTitle"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="ArtistClip" type="Control" parent="CardSurface" unique_id=458743701]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 176.0
+offset_right = 134.0
+offset_bottom = 200.0
+clip_contents = true
+mouse_filter = 2
+
+[node name="ArtistLabel" type="Label" parent="CardSurface/ArtistClip" unique_id=2016615353]
+unique_name_in_owner = true
+layout_mode = 0
+theme_type_variation = &"CardArtist"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="RetroWear" type="ColorRect" parent="." unique_id=1623440153]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

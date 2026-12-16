@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/components/OrderPicker.gd" id="1_picker"]
+[ext_resource type="PackedScene" path="res://scenes/ui/Card.tscn" id="2_card"]
+
+[node name="OrderPicker" type="HBoxContainer"]
+mouse_filter = 2
+theme_override_constants/separation = 120
+alignment = 1
+script = ExtResource("1_picker")
+
+[node name="ColumnA" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="LabelA" type="Label" parent="ColumnA"]
+layout_mode = 2
+theme_type_variation = &"LabelHeading"
+text = "AR_TRACK_A"
+horizontal_alignment = 1
+
+[node name="CardA" parent="ColumnA" instance=ExtResource("2_card")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 240)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="PickA" type="Button" parent="ColumnA"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"ActionPrimary"
+text = "AR_CAME_FIRST"
+
+[node name="ReplayA" type="Button" parent="ColumnA"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+tooltip_text = "AR_REPLAY_A_TIP"
+theme_type_variation = &"ActionDenseSecondary"
+disabled = true
+text = "AR_REPLAY_A"
+
+[node name="ColumnB" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="LabelB" type="Label" parent="ColumnB"]
+layout_mode = 2
+theme_type_variation = &"LabelHeading"
+text = "AR_TRACK_B"
+horizontal_alignment = 1
+
+[node name="CardB" parent="ColumnB" instance=ExtResource("2_card")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 240)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="PickB" type="Button" parent="ColumnB"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"ActionPrimary"
+text = "AR_CAME_FIRST"
+
+[node name="ReplaySpacerB" type="Control" parent="ColumnB"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_filter = 2

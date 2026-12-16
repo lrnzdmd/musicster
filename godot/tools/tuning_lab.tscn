@@ -1,0 +1,182 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/MusicBackground.tscn" id="1_bg"]
+[ext_resource type="PackedScene" path="res://tools/tuning_note.tscn" id="2_note"]
+[ext_resource type="PackedScene" path="res://tools/juice_showcase.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://tools/card_showcase.tscn" id="4_cards"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TurnStinger.tscn" id="5_stinger"]
+[ext_resource type="PackedScene" path="res://tools/layout_preview.tscn" id="6_layout"]
+[ext_resource type="Script" path="res://tools/showcase_autoplay.gd" id="7_autoplay"]
+
+[node name="TuningLab" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" parent="." instance=ExtResource("1_bg")]
+layout_mode = 1
+preview_enabled = true
+
+[node name="Sections" type="TabContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+current_tab = 0
+
+[node name="Inizia qui" type="MarginContainer" parent="Sections"]
+layout_mode = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 32
+metadata/_tab_index = 0
+
+[node name="Rows" type="VBoxContainer" parent="Sections/Inizia qui"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Welcome" parent="Sections/Inizia qui/Rows" instance=ExtResource("2_note")]
+layout_mode = 2
+title = "Tuning Lab: tutto quello che si regola, in una scena"
+body = "Le schede qui sopra sono le sezioni: HUD, Carte e foil, Stinger, Misure, Sfondo. Per cambiare scheda: seleziona il nodo Sections e cambia current_tab nell'Inspector (o clicca il titolo della scheda). Ogni sezione ha una nota come questa: dice quale file stai modificando e lo apre con un clic."
+file_path = "res://data/look/default.tres"
+
+[node name="GlobalOrNode" parent="Sections/Inizia qui/Rows" instance=ExtResource("2_note")]
+layout_mode = 2
+title = "Globale o solo questo nodo?"
+body = "Un file .tres (juice, look, colori, misure) vale per tutto il gioco: è quello che vuoi cambiare. I campi di un nodo nei gruppi \"(this node only)\" / \"(this card only)\" e \"Editor Preview\" valgono solo in questa scena: servono per provare e non arrivano mai in partita."
+scope = 1
+
+[node name="Inspector" parent="Sections/Inizia qui/Rows" instance=ExtResource("2_note")]
+layout_mode = 2
+title = "Ho cambiato un numero e non succede niente"
+body = "Guarda in cima all'Inspector: se c'è il nome di un nodo, stai modificando quel nodo. Cliccare un nodo sostituisce il file nell'Inspector; per tornare al file usa la freccia indietro in cima all'Inspector, o il pulsante \"Open in the editor\" della nota. Passa il mouse sul nome di un numero per la sua spiegazione."
+scope = 2
+
+[node name="Autoplay" parent="Sections/Inizia qui/Rows" instance=ExtResource("2_note")]
+layout_mode = 2
+title = "L'autoplay"
+body = "Nelle schede HUD e Carte un nodo Autoplay preme da solo i bottoni delle preview, così le animazioni girano mentre regoli. Si ferma da solo quando selezioni un nodo della scheda (e rimette i valori salvati) e quando la scheda è nascosta. Una riga in alto nella scheda dice cosa sta facendo."
+scope = 2
+
+[node name="Colours" parent="Sections/Inizia qui/Rows" instance=ExtResource("2_note")]
+layout_mode = 2
+title = "Colori dell'interfaccia"
+body = "I colori di bottoni, pannelli e scritte sono le palette (data/palettes/). Dopo una modifica un dev lancia tools/theme_build.gd -- --apply perché i temi le prendano."
+file_path = "res://data/palettes/neo-dark.tres"
+
+[node name="HUD" parent="Sections" instance=ExtResource("3_hud")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Carte e foil" parent="Sections" instance=ExtResource("4_cards")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="Stinger" type="MarginContainer" parent="Sections"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 32
+metadata/_tab_index = 3
+
+[node name="Rows" type="VBoxContainer" parent="Sections/Stinger"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Note" parent="Sections/Stinger/Rows" instance=ExtResource("2_note")]
+layout_mode = 2
+title = "Il passaggio di turno (stinger e tape drop)"
+body = "L'autoplay lo rilancia ogni pochi secondi. Per provarlo a mano: seleziona il nodo TurnStinger (l'autoplay si ferma) → Editor Preview → Play Stinger. preview_tier: ACTOR = chi gioca, SPECTATOR = chi guarda. I tempi sono in data/juice/hud/stinger.tres."
+file_path = "res://data/juice/hud/stinger.tres"
+
+[node name="AutoplayStatus" type="Label" parent="Sections/Stinger/Rows"]
+layout_mode = 2
+theme_type_variation = &"FieldLabel"
+autowrap_mode = 3
+
+[node name="TurnStinger" parent="Sections/Stinger/Rows" instance=ExtResource("5_stinger")]
+top_level = true
+layout_mode = 2
+preview_enabled = true
+
+[node name="Autoplay" type="Node" parent="Sections/Stinger"]
+script = ExtResource("7_autoplay")
+interval = 3.0
+status_label = NodePath("../Rows/AutoplayStatus")
+preview_enabled = true
+
+[node name="Misure" type="MarginContainer" parent="Sections"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 32
+metadata/_tab_index = 4
+
+[node name="Rows" type="VBoxContainer" parent="Sections/Misure"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Note" parent="Sections/Misure/Rows" instance=ExtResource("2_note")]
+layout_mode = 2
+title = "Misure di carte, slot e finestre"
+body = "Apri data/look/layout.tres e cambia una larghezza: qui sotto si ricostruisce subito. Le carte restano sempre 2:3. Quale taglia usa una finestra: aprila e guarda size_class sul nodo radice."
+file_path = "res://data/look/layout.tres"
+
+[node name="LayoutPreview" parent="Sections/Misure/Rows" instance=ExtResource("6_layout")]
+layout_mode = 2
+preview_enabled = true
+
+[node name="Sfondo" type="MarginContainer" parent="Sections"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 32
+metadata/_tab_index = 5
+
+[node name="Rows" type="VBoxContainer" parent="Sections/Sfondo"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Shapes" parent="Sections/Sfondo/Rows" instance=ExtResource("2_note")]
+layout_mode = 2
+title = "Forme, movimento e pattern dello sfondo (entrambi i temi)"
+body = "Lo sfondo dietro questa scena è quello vero del tema scuro e si aggiorna mentre modifichi. Per vederlo ballare: in bg_mat.tres accendi simulate_music (gruppo Preview) e spegnilo prima di salvare."
+file_path = "res://assets/materials/bg_mat.tres"
+
+[node name="ColoursDark" parent="Sections/Sfondo/Rows" instance=ExtResource("2_note")]
+layout_mode = 2
+title = "Colori dello sfondo, tema scuro"
+body = "Cunei, fondo, contorni, ombre e retino. Il tema chiaro ha il suo file: data/look/background_light.tres."
+file_path = "res://data/look/background_dark.tres"
+
+[node name="Perf" parent="Sections/Sfondo/Rows" instance=ExtResource("2_note")]
+layout_mode = 2
+title = "Peso dello sfondo sulla GPU"
+body = "A che risoluzione e ogni quanti frame viene disegnato lo sfondo. Nel gioco, non nell'anteprima dell'editor."
+file_path = "res://data/look/background_perf.tres"
+
+[node name="Felt" parent="Sections/Sfondo/Rows" instance=ExtResource("2_note")]
+layout_mode = 2
+title = "Il feltro verde del tavolo"
+body = "Dietro la sala d'attesa e i tavoli di gioco."
+file_path = "res://assets/materials/table_felt.tres"

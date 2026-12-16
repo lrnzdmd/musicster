@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/components/AchievementRow.gd" id="1_row"]
+
+[node name="AchievementRow" type="PanelContainer"]
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_type_variation = &"AchievementRow"
+script = ExtResource("1_row")
+
+[node name="HBox" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="NoteBox" type="CenterContainer" parent="HBox"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Note" type="Label" parent="HBox/NoteBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelHeading"
+text = "♪"
+
+[node name="Icon" type="TextureRect" parent="HBox/NoteBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Credits" type="VBoxContainer" parent="HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="NameLabel" type="Label" parent="HBox/Credits"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelBody"
+text_overrun_behavior = 3
+
+[node name="DescLabel" type="Label" parent="HBox/Credits"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelMutedCaption"
+autowrap_mode = 3
+
+[node name="Bar" type="ProgressBar" parent="HBox/Credits"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+theme_type_variation = &"ProgressTrack"
+show_percentage = false
+
+[node name="RewardLabel" type="Label" parent="HBox/Credits"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelHudYellowSmall"
+text_overrun_behavior = 3
+
+[node name="Right" type="VBoxContainer" parent="HBox"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="NewDot" type="Label" parent="HBox/Right"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelWarning"
+horizontal_alignment = 2
+
+[node name="DateLabel" type="Label" parent="HBox/Right"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_type_variation = &"LabelMutedCaption"
+horizontal_alignment = 2

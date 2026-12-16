@@ -1,0 +1,169 @@
+[gd_resource type="Resource" script_class="SeatJuice" format=3 uid="uid://wo0an7gwaiqk"]
+
+[ext_resource type="Script" uid="uid://cp4s5es6hbl2q" path="res://data/models/juice/TweenSpec.gd" id="1_32v7b"]
+[ext_resource type="Script" uid="uid://bu1gc07bwx4s7" path="res://data/models/juice/PulseSpec.gd" id="2_703qu"]
+[ext_resource type="Script" uid="uid://wojw716pw1oa" path="res://data/models/juice/PopSpec.gd" id="3_idkyn"]
+[ext_resource type="Script" uid="uid://lg4voss0dr50" path="res://data/models/juice/FlashSpec.gd" id="4_2uixa"]
+[ext_resource type="Script" uid="uid://b7drqku7erjjc" path="res://data/models/juice/PunchSpec.gd" id="5_v2uyd"]
+[ext_resource type="Script" uid="uid://bjrdlmg41oa4j" path="res://data/models/juice/SeatJuice.gd" id="6_awco7"]
+
+[sub_resource type="Resource" id="Resource_hyh7q"]
+script = ExtResource("1_32v7b")
+duration = 0.15
+transition = 4
+
+[sub_resource type="Resource" id="Resource_ut1dk"]
+script = ExtResource("1_32v7b")
+duration = 0.35
+
+[sub_resource type="Resource" id="Resource_1yfj2"]
+script = ExtResource("1_32v7b")
+duration = 0.25
+
+[sub_resource type="Resource" id="Resource_x5x46"]
+script = ExtResource("2_703qu")
+scale = 1.02
+half_period = 0.6
+
+[sub_resource type="Resource" id="Resource_fo6wi"]
+script = ExtResource("1_32v7b")
+duration = 0.13
+
+[sub_resource type="Resource" id="Resource_i7ts1"]
+script = ExtResource("1_32v7b")
+duration = 0.12
+transition = 4
+
+[sub_resource type="Resource" id="Resource_rvfa4"]
+script = ExtResource("3_idkyn")
+from_scale = Vector2(0.6, 0.6)
+overshoot = 1.15
+tween = SubResource("Resource_i7ts1")
+settle = SubResource("Resource_fo6wi")
+
+[sub_resource type="Resource" id="Resource_l3xek"]
+script = ExtResource("2_703qu")
+alpha = 0.7
+
+[sub_resource type="Resource" id="Resource_vfliw"]
+script = ExtResource("1_32v7b")
+duration = 0.25
+
+[sub_resource type="Resource" id="Resource_e2poy"]
+script = ExtResource("1_32v7b")
+duration = 0.25
+transition = 7
+
+[sub_resource type="Resource" id="Resource_l736e"]
+script = ExtResource("1_32v7b")
+duration = 0.14
+
+[sub_resource type="Resource" id="Resource_r43fn"]
+script = ExtResource("1_32v7b")
+duration = 0.12
+transition = 4
+
+[sub_resource type="Resource" id="Resource_uljtk"]
+script = ExtResource("3_idkyn")
+overshoot = 1.3
+tween = SubResource("Resource_r43fn")
+settle = SubResource("Resource_l736e")
+
+[sub_resource type="Resource" id="Resource_ounxn"]
+script = ExtResource("1_32v7b")
+duration = 0.35
+transition = 4
+
+[sub_resource type="Resource" id="Resource_v55jp"]
+script = ExtResource("4_2uixa")
+color = Color(2.4, 2.4, 2.4, 1)
+tween = SubResource("Resource_ounxn")
+
+[sub_resource type="Resource" id="Resource_5qmbn"]
+script = ExtResource("1_32v7b")
+duration = 0.4
+transition = 6
+
+[sub_resource type="Resource" id="Resource_37gf8"]
+script = ExtResource("5_v2uyd")
+scale = 1.5
+tween = SubResource("Resource_5qmbn")
+
+[sub_resource type="Resource" id="Resource_1jfx5"]
+script = ExtResource("1_32v7b")
+duration = 0.55
+transition = 9
+
+[sub_resource type="Resource" id="Resource_l5gru"]
+script = ExtResource("1_32v7b")
+duration = 0.12
+transition = 0
+easing = 2
+
+[sub_resource type="Resource" id="Resource_hqe6n"]
+script = ExtResource("1_32v7b")
+duration = 0.15
+transition = 0
+easing = 2
+
+[sub_resource type="Resource" id="Resource_nljkg"]
+script = ExtResource("1_32v7b")
+duration = 0.35
+transition = 4
+
+[sub_resource type="Resource" id="Resource_x4ely"]
+script = ExtResource("4_2uixa")
+color = Color(2.4, 2.4, 2.4, 1)
+tween = SubResource("Resource_nljkg")
+
+[sub_resource type="Resource" id="Resource_6a02d"]
+script = ExtResource("1_32v7b")
+duration = 0.4
+transition = 6
+
+[sub_resource type="Resource" id="Resource_wxb2p"]
+script = ExtResource("5_v2uyd")
+scale = 1.5
+tween = SubResource("Resource_6a02d")
+
+[sub_resource type="Resource" id="Resource_866c1"]
+script = ExtResource("1_32v7b")
+duration = 0.35
+transition = 4
+
+[sub_resource type="Resource" id="Resource_yukjr"]
+script = ExtResource("4_2uixa")
+color = Color(1, 0.35, 0.35, 1)
+tween = SubResource("Resource_866c1")
+
+[sub_resource type="Resource" id="Resource_l35ds"]
+script = ExtResource("1_32v7b")
+duration = 0.4
+transition = 6
+
+[sub_resource type="Resource" id="Resource_tmett"]
+script = ExtResource("5_v2uyd")
+scale = 1.25
+tween = SubResource("Resource_l35ds")
+
+[resource]
+script = ExtResource("6_awco7")
+pip_pop = SubResource("Resource_uljtk")
+token_gain_punch = SubResource("Resource_wxb2p")
+token_gain_flash = SubResource("Resource_x4ely")
+token_loss_punch = SubResource("Resource_tmett")
+token_loss_flash = SubResource("Resource_yukjr")
+points_punch = SubResource("Resource_37gf8")
+points_flash = SubResource("Resource_v55jp")
+chip_pop = SubResource("Resource_rvfa4")
+chip_pulse = SubResource("Resource_l3xek")
+activate_grow = SubResource("Resource_ut1dk")
+activate_bump = SubResource("Resource_hyh7q")
+activate_settle = SubResource("Resource_1yfj2")
+tag_drop = SubResource("Resource_1jfx5")
+tag_fade_in = SubResource("Resource_l5gru")
+deactivate_shrink = SubResource("Resource_e2poy")
+deactivate_settle = SubResource("Resource_vfliw")
+tag_fade_out = SubResource("Resource_hqe6n")
+breath = SubResource("Resource_x5x46")
+sticker_offset = Vector2(-18, 0)

@@ -1,0 +1,165 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: 4.7.2-stable
+  GODOT_TEMPLATES_VERSION: 4.7.2.stable
+  GODOT_CPP_BRANCH: "4.5"
+
+jobs:
+  build-gdextension:
+    name: Build aac_audio (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux
+            os: ubuntu-latest
+            arch: x86_64
+          - platform: windows
+            os: windows-latest
+            arch: x86_64
+          - platform: macos
+            os: macos-latest
+            arch: arm64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: godotengine/godot-cpp
+          ref: ${{ env.GODOT_CPP_BRANCH }}
+          fetch-depth: 1
+          path: godot-cpp
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install SCons
+        run: python -m pip install --upgrade scons
+
+      - name: Install FFmpeg dev libraries (Linux)
+        if: matrix.platform == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libavformat-dev libavcodec-dev libswresample-dev libavutil-dev pkg-config
+
+      - name: Build aac_audio GDExtension (template_release)
+        working-directory: godot/src/aac_audio
+        env:
+          GODOT_CPP_DIR: ${{ github.workspace }}/godot-cpp
+        run: scons platform=${{ matrix.platform }} arch=${{ matrix.arch }} target=template_release -j4
+
+      - name: Build aac_audio GDExtension (template_debug for Linux tests)
+        if: matrix.platform == 'linux'
+        working-directory: godot/src/aac_audio
+        env:
+          GODOT_CPP_DIR: ${{ github.workspace }}/godot-cpp
+        run: scons platform=linux arch=x86_64 target=template_debug -j4
+
+      - name: Upload GDExtension binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: gdextension-${{ matrix.platform }}
+          path: godot/bin/libaac_audio*
+          if-no-files-found: error
+
+  godot-check:
+    name: Godot 4.7.2 Headless & Smoke Tests
+    needs: build-gdextension
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install FFmpeg runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libavformat-dev libavcodec-dev libswresample-dev libavutil-dev
+
+      - name: Download Linux GDExtension binaries
+        uses: actions/download-artifact@v4
+        with:
+          name: gdextension-linux
+          path: godot/bin
+
+      - name: Download Godot ${{ env.GODOT_VERSION }}
+        run: |
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}/Godot_v${{ env.GODOT_VERSION }}_linux.x86_64.zip"
+          unzip -q godot.zip
+          mv "Godot_v${{ env.GODOT_VERSION }}_linux.x86_64" godot-bin
+          chmod +x godot-bin
+
+      - name: Import resources
+        run: ./godot-bin --headless --path godot --import --quit
+
+      - name: Headless compile check
+        run: ./godot-bin --headless --path godot --quit
+
+      - name: Run scene loading smoke test
+        run: ./godot-bin --headless --path godot res://tests/test_scene_loading.tscn
+
+      - name: Run look profile contract test
+        run: ./godot-bin --headless --path godot res://tests/test_look_profile.tscn
+
+  export-game:
+    name: Export Game (${{ matrix.platform }})
+    needs: [build-gdextension, godot-check]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux
+            preset: Linux
+            output: Musicster.x86_64
+          - platform: windows
+            preset: Windows Desktop
+            output: Musicster.exe
+          - platform: macos
+            preset: macOS
+            output: Musicster.zip
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download all GDExtension binaries
+        uses: actions/download-artifact@v4
+        with:
+          pattern: gdextension-*
+          path: godot/bin
+          merge-multiple: true
+
+      - name: Download Godot ${{ env.GODOT_VERSION }} and export templates
+        run: |
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}/Godot_v${{ env.GODOT_VERSION }}_linux.x86_64.zip"
+          unzip -q godot.zip
+          mv "Godot_v${{ env.GODOT_VERSION }}_linux.x86_64" godot-bin
+          chmod +x godot-bin
+
+          curl -fsSL -o templates.tpz "https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}/Godot_v${{ env.GODOT_VERSION }}_export_templates.tpz"
+          mkdir -p "$HOME/.local/share/godot/export_templates/${{ env.GODOT_TEMPLATES_VERSION }}"
+          unzip -q templates.tpz -d templates-tmp
+          mv templates-tmp/templates/* "$HOME/.local/share/godot/export_templates/${{ env.GODOT_TEMPLATES_VERSION }}/"
+          rm -rf templates.tpz templates-tmp godot.zip
+
+      - name: Import resources
+        run: ./godot-bin --headless --path godot --import --quit
+
+      - name: Export ${{ matrix.preset }}
+        run: |
+          mkdir -p "dist/${{ matrix.platform }}"
+          ./godot-bin --headless --path godot --export-release "${{ matrix.preset }}" "../dist/${{ matrix.platform }}/${{ matrix.output }}"
+
+      - name: Upload exported build
+        uses: actions/upload-artifact@v4
+        with:
+          name: musicster-${{ matrix.platform }}
+          path: dist/${{ matrix.platform }}
+          if-no-files-found: error

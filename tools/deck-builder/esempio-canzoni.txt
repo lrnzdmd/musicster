@@ -1,0 +1,16 @@
+# Esempio lista brani per CustomHitster
+# Formato supportato:
+#   Artista - Titolo
+#   oppure
+#   Artista - Titolo - Anno (se vuoi specificare l'anno a mano)
+
+Queen - Bohemian Rhapsody
+Toto - Africa
+Michael Jackson - Billie Jean
+883 - Hanno ucciso l'Uomo Ragno
+Daft Punk - Around the World
+Vasco Rossi - Albachiara
+AC/DC - Back in Black
+The Beatles - Let It Be
+Coldplay - Fix You
+Eminem - Lose Yourself

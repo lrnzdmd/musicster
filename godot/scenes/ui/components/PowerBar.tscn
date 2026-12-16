@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/components/PowerBar.gd" id="1_bar"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icons/chevron_left.svg" id="prev_icon"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icons/chevron_right.svg" id="next_icon"]
+
+[node name="PowerBar" type="VBoxContainer"]
+mouse_filter = 2
+theme_override_constants/separation = 6
+script = ExtResource("1_bar")
+
+[node name="Caption" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelHudPurpleSmall"
+horizontal_alignment = 1
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="PrevButton" type="Button" parent="Row"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(44, 56)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"IconDenseSecondary"
+icon = ExtResource("prev_icon")
+icon_alignment = 1
+
+[node name="CardsRack" type="VBoxContainer" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Cards" type="HBoxContainer" parent="Row/CardsRack"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="CardsBottom" type="HBoxContainer" parent="Row/CardsRack"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="NextButton" type="Button" parent="Row"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(44, 56)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"IconDenseSecondary"
+icon = ExtResource("next_icon")
+icon_alignment = 1

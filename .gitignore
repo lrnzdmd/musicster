@@ -1,0 +1,60 @@
+# ==============================================================================
+# Musicster - Git Ignore Rules
+# ==============================================================================
+
+# Compiled artifacts (the game ships as an exported Godot build)
+*.o
+*.obj
+*.d
+*.gch
+*.exe
+*.dll.a
+dist/
+
+# Node & package artifacts
+node_modules/
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Tool & runtime caches
+.cache/
+tools/.cache/
+
+# Local game settings, save states & environment
+settings.json
+.env
+.env.local
+.env.*.local
+
+# Operating System & Editor metadata
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini
+*Zone.Identifier
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Godot 4 artifacts
+.godot/
+*.translation
+godot/.godot/
+godot-ver/.godot/
+godot/bin/*.dll
+godot/bin/*.dylib
+godot/bin/*.so
+godot/bin/*.TMP
+godot/bin/mpv_worker
+godot/temp/
+*.bak
+# SCons build artifacts of the aac_audio GDExtension (godot/src/aac_audio)
+godot/src/aac_audio/*.os
+godot/src/aac_audio/*.obj
+godot/src/aac_audio/.sconsign.dblite
+godot/src/aac_audio/.sconf_temp/
+# Editor-side decks/ folder (runtime library and user decks, see DecksManager)
+godot/decks/

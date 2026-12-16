@@ -1,0 +1,30 @@
+#!/usr/bin/env python
+# Builds the aac_audio GDExtension: godot-cpp bindings + one OS-native AAC backend.
+# Usage (from godot/src/aac_audio): scons platform=macos arch=arm64 target=template_debug
+#   GODOT_CPP_DIR must point at a godot-cpp checkout (default: ../../../../godot-cpp).
+
+import os
+
+GODOT_CPP_DIR = os.environ.get("GODOT_CPP_DIR", "../../../../godot-cpp")
+env = SConscript(os.path.join(GODOT_CPP_DIR, "SConstruct"))
+
+env.Append(CPPPATH=["."])
+
+sources = Glob("*.cpp", exclude=["backend_*.cpp"])
+if env["platform"] == "macos":
+    env.Append(LINKFLAGS=["-framework", "AudioToolbox", "-framework", "CoreFoundation"])
+    sources += ["backend_apple.cpp"]
+elif env["platform"] == "windows":
+    env.Append(LIBS=["mfplat", "mfreadwrite", "mfuuid", "ole32", "shlwapi"])
+    sources += ["backend_windows.cpp"]
+elif env["platform"] == "linux":
+    env.Append(LIBS=["avformat", "avcodec", "swresample", "avutil"])
+    sources += ["backend_linux.cpp"]
+else:
+    raise SCons.Errors.UserError("aac_audio: unsupported platform " + env["platform"])
+
+library = env.SharedLibrary(
+    "../../bin/libaac_audio{}{}".format(env["suffix"], env["SHLIBSUFFIX"]),
+    source=sources,
+)
+Default(library)

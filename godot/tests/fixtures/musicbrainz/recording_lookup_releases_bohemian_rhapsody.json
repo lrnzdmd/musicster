@@ -1,0 +1,381 @@
+{
+    "id":  "b1a9c0e9-d987-4042-ae91-78d6a3267d69",
+    "title":  "Bohemian Rhapsody",
+    "releases":  [
+                     {
+                         "id":  "6defd963-fe91-4550-b18e-82c685603c2b",
+                         "title":  "A Night at the Opera",
+                         "status":  "Official",
+                         "date":  "1975-11-21",
+                         "release-group":  {
+                                               "id":  "6b47c9a0-b9e1-3df9-a5e8-50a6ce0dbdbd",
+                                               "title":  "A Night at the Opera",
+                                               "primary-type":  "Album",
+                                               "secondary-types":  [
+
+                                                                   ],
+                                               "first-release-date":  "1975-11-21"
+                                           }
+                     },
+                     {
+                         "id":  "65263734-d3a6-49d7-af49-03480581ab1c",
+                         "title":  "A Night at the Opera",
+                         "status":  "Official",
+                         "date":  "1975-11-21",
+                         "release-group":  {
+                                               "id":  "6b47c9a0-b9e1-3df9-a5e8-50a6ce0dbdbd",
+                                               "title":  "A Night at the Opera",
+                                               "primary-type":  "Album",
+                                               "secondary-types":  [
+
+                                                                   ],
+                                               "first-release-date":  "1975-11-21"
+                                           }
+                     },
+                     {
+                         "id":  "492511c2-bc58-4f0c-ba73-7de3befc9710",
+                         "title":  "A Night at the Opera",
+                         "status":  "Official",
+                         "date":  "1975-11-21",
+                         "release-group":  {
+                                               "id":  "6b47c9a0-b9e1-3df9-a5e8-50a6ce0dbdbd",
+                                               "title":  "A Night at the Opera",
+                                               "primary-type":  "Album",
+                                               "secondary-types":  [
+
+                                                                   ],
+                                               "first-release-date":  "1975-11-21"
+                                           }
+                     },
+                     {
+                         "id":  "1e14b2d6-8652-3dcc-b60b-4fb5fe79e024",
+                         "title":  "A Night at the Opera",
+                         "status":  "Official",
+                         "date":  "1975-12-02",
+                         "release-group":  {
+                                               "id":  "6b47c9a0-b9e1-3df9-a5e8-50a6ce0dbdbd",
+                                               "title":  "A Night at the Opera",
+                                               "primary-type":  "Album",
+                                               "secondary-types":  [
+
+                                                                   ],
+                                               "first-release-date":  "1975-11-21"
+                                           }
+                     },
+                     {
+                         "id":  "b31739ea-db2f-4fa2-aa22-9a99e1543376",
+                         "title":  "A Night at the Opera",
+                         "status":  "Official",
+                         "date":  "1975",
+                         "release-group":  {
+                                               "id":  "6b47c9a0-b9e1-3df9-a5e8-50a6ce0dbdbd",
+                                               "title":  "A Night at the Opera",
+                                               "primary-type":  "Album",
+                                               "secondary-types":  [
+
+                                                                   ],
+                                               "first-release-date":  "1975-11-21"
+                                           }
+                     },
+                     {
+                         "id":  "c7b58f24-5758-41a2-a918-8fd793785b91",
+                         "title":  "A Night at the Opera",
+                         "status":  "Official",
+                         "date":  "1975",
+                         "release-group":  {
+                                               "id":  "6b47c9a0-b9e1-3df9-a5e8-50a6ce0dbdbd",
+                                               "title":  "A Night at the Opera",
+                                               "primary-type":  "Album",
+                                               "secondary-types":  [
+
+                                                                   ],
+                                               "first-release-date":  "1975-11-21"
+                                           }
+                     },
+                     {
+                         "id":  "e3ca0eae-e42b-497a-b950-af94dca1b2bf",
+                         "title":  "A Night at the Opera",
+                         "status":  "Official",
+                         "date":  "1975",
+                         "release-group":  {
+                                               "id":  "6b47c9a0-b9e1-3df9-a5e8-50a6ce0dbdbd",
+                                               "title":  "A Night at the Opera",
+                                               "primary-type":  "Album",
+                                               "secondary-types":  [
+
+                                                                   ],
+                                               "first-release-date":  "1975-11-21"
+                                           }
+                     },
+                     {
+                         "id":  "3f8de1ad-8578-4378-8817-a192e974dfe3",
+                         "title":  "Bohemian Rhapsody",
+                         "status":  "Official",
+                         "date":  "1975",
+                         "release-group":  {
+                                               "id":  "361a28b7-4588-44a6-8c96-86c1efb8258f",
+                                               "title":  "Bohemian Rhapsody",
+                                               "primary-type":  "Single",
+                                               "secondary-types":  [
+
+                                                                   ],
+                                               "first-release-date":  "1975"
+                                           }
+                     },
+                     {
+                         "id":  "fecc857d-61fd-4ecf-8b3c-d101952c202d",
+                         "title":  "Bohemian Rhapsody / I’m in Love With My Car",
+                         "status":  "Official",
+                         "date":  "1975",
+                         "release-group":  {
+                                               "id":  "361a28b7-4588-44a6-8c96-86c1efb8258f",
+                                               "title":  "Bohemian Rhapsody",
+                                               "primary-type":  "Single",
+                                               "secondary-types":  [
+
+                                                                   ],
+                                               "first-release-date":  "1975"
+                                           }
+                     },
+                     {
+                         "id":  "87b923fe-454e-4144-b406-d58d55174e48",
+                         "title":  "A Night at the Opera",
+                         "status":  "Official",
+                         "date":  "1976",
+                         "release-group":  {
+                                               "id":  "6b47c9a0-b9e1-3df9-a5e8-50a6ce0dbdbd",
+                                               "title":  "A Night at the Opera",
+                                               "primary-type":  "Album",
+                                               "secondary-types":  [
+
+                                                                   ],
+                                               "first-release-date":  "1975-11-21"
+                                           }
+                     },
+                     {
+                         "id":  "b22b40a4-5841-4338-b81c-db7bb662c393",
+                         "title":  "A Night at the Opera",
+                         "status":  "Official",
+                         "date":  "1976",
+                         "release-group":  {
+                                               "id":  "6b47c9a0-b9e1-3df9-a5e8-50a6ce0dbdbd",
+                                               "title":  "A Night at the Opera",
+                                               "primary-type":  "Album",
+                                               "secondary-types":  [
+
+                                                                   ],
+                                               "first-release-date":  "1975-11-21"
+                                           }
+                     },
+                     {
+                         "id":  "10117d2c-8ab6-3e09-977c-1ebd5b68bde2",
+                         "title":  "Bohemian Rhapsody",
+                         "status":  "Official",
+                         "date":  "1978-07",
+                         "release-group":  {
+                                               "id":  "361a28b7-4588-44a6-8c96-86c1efb8258f",
+                                               "title":  "Bohemian Rhapsody",
+                                               "primary-type":  "Single",
+                                               "secondary-types":  [
+
+                                                                   ],
+                                               "first-release-date":  "1975"
+                                           }
+                     },
+                     {
+                         "id":  "bab57bb1-67a7-460a-a5c4-15c9a1df7d2d",
+                         "title":  "Greatest Hits",
+                         "status":  "Official",
+                         "date":  "1981-11-03",
+                         "release-group":  {
+                                               "id":  "69ce61c8-127f-3809-95d8-62fdf3ae1347",
+                                               "title":  "Greatest Hits",
+                                               "primary-type":  "Album",
+                                               "secondary-types":  [
+                                                                       "Compilation"
+                                                                   ],
+                                               "first-release-date":  "1981-11-03"
+                                           }
+                     },
+                     {
+                         "id":  "37a87252-618e-46e5-8f3b-d86218e6c866",
+                         "title":  "Greatest Hits",
+                         "status":  "Official",
+                         "date":  "1981",
+                         "release-group":  {
+                                               "id":  "69ce61c8-127f-3809-95d8-62fdf3ae1347",
+                                               "title":  "Greatest Hits",
+                                               "primary-type":  "Album",
+                                               "secondary-types":  [
+                                                                       "Compilation"
+                                                                   ],
+                                               "first-release-date":  "1981-11-03"
+                                           }
+                     },
+                     {
+                         "id":  "1b166d8a-bbb9-46ef-8004-ba0e016dbfa4",
+                         "title":  "Greatest Hits",
+                         "status":  "Official",
+                         "date":  "1981",
+                         "release-group":  {
+                                               "id":  "69ce61c8-127f-3809-95d8-62fdf3ae1347",
+                                               "title":  "Greatest Hits",
+                                               "primary-type":  "Album",
+                                               "secondary-types":  [
+                                                                       "Compilation"
+                                                                   ],
+                                               "first-release-date":  "1981-11-03"
+                                           }
+                     },
+                     {
+                         "id":  "cd250ffb-19b8-43b5-b4e9-b23ac5db5d5b",
+                         "title":  "Greatest Hits",
+                         "status":  "Official",
+                         "date":  "1981",
+                         "release-group":  {
+                                               "id":  "69ce61c8-127f-3809-95d8-62fdf3ae1347",
+                                               "title":  "Greatest Hits",
+                                               "primary-type":  "Album",
+                                               "secondary-types":  [
+                                                                       "Compilation"
+                                                                   ],
+                                               "first-release-date":  "1981-11-03"
+                                           }
+                     },
+                     {
+                         "id":  "1eeecbde-a411-451f-9360-7f92e9878485",
+                         "title":  "Greatest Hits",
+                         "status":  "Official",
+                         "date":  "1981",
+                         "release-group":  {
+                                               "id":  "69ce61c8-127f-3809-95d8-62fdf3ae1347",
+                                               "title":  "Greatest Hits",
+                                               "primary-type":  "Album",
+                                               "secondary-types":  [
+                                                                       "Compilation"
+                                                                   ],
+                                               "first-release-date":  "1981-11-03"
+                                           }
+                     },
+                     {
+                         "id":  "fcb78d0d-8067-4b93-ae58-1e4347e20216",
+                         "title":  "Greatest Hits",
+                         "status":  "Official",
+                         "date":  "1981",
+                         "release-group":  {
+                                               "id":  "69ce61c8-127f-3809-95d8-62fdf3ae1347",
+                                               "title":  "Greatest Hits",
+                                               "primary-type":  "Album",
+                                               "secondary-types":  [
+                                                                       "Compilation"
+                                                                   ],
+                                               "first-release-date":  "1981-11-03"
+                                           }
+                     },
+                     {
+                         "id":  "46912201-fced-366f-8121-8ed884887b0e",
+                         "title":  "Greatest Hits",
+                         "status":  "Official",
+                         "date":  "1981",
+                         "release-group":  {
+                                               "id":  "69ce61c8-127f-3809-95d8-62fdf3ae1347",
+                                               "title":  "Greatest Hits",
+                                               "primary-type":  "Album",
+                                               "secondary-types":  [
+                                                                       "Compilation"
+                                                                   ],
+                                               "first-release-date":  "1981-11-03"
+                                           }
+                     },
+                     {
+                         "id":  "0668d85b-9d8f-4d8e-9b74-3b1420b605be",
+                         "title":  "Greatest Hits",
+                         "status":  "Official",
+                         "date":  "1981",
+                         "release-group":  {
+                                               "id":  "69ce61c8-127f-3809-95d8-62fdf3ae1347",
+                                               "title":  "Greatest Hits",
+                                               "primary-type":  "Album",
+                                               "secondary-types":  [
+                                                                       "Compilation"
+                                                                   ],
+                                               "first-release-date":  "1981-11-03"
+                                           }
+                     },
+                     {
+                         "id":  "552e25b5-f75a-480e-84cc-e9ab578e3d1c",
+                         "title":  "Greatest Hits",
+                         "status":  "Official",
+                         "date":  "1981",
+                         "release-group":  {
+                                               "id":  "69ce61c8-127f-3809-95d8-62fdf3ae1347",
+                                               "title":  "Greatest Hits",
+                                               "primary-type":  "Album",
+                                               "secondary-types":  [
+                                                                       "Compilation"
+                                                                   ],
+                                               "first-release-date":  "1981-11-03"
+                                           }
+                     },
+                     {
+                         "id":  "24af3cd5-e54b-46e8-9c65-c98ad935818a",
+                         "title":  "Queen",
+                         "status":  "Official",
+                         "date":  "1981",
+                         "release-group":  {
+                                               "id":  "e7ad7dc7-2605-4e4d-9ce1-84a6392b33ca",
+                                               "title":  "Queen",
+                                               "primary-type":  "Album",
+                                               "secondary-types":  [
+                                                                       "Compilation"
+                                                                   ],
+                                               "first-release-date":  "1981"
+                                           }
+                     },
+                     {
+                         "id":  "b0c9a519-dda0-4a35-9fa6-52e0b0b995b2",
+                         "title":  "A Night at the Opera",
+                         "status":  "Official",
+                         "date":  "1982",
+                         "release-group":  {
+                                               "id":  "6b47c9a0-b9e1-3df9-a5e8-50a6ce0dbdbd",
+                                               "title":  "A Night at the Opera",
+                                               "primary-type":  "Album",
+                                               "secondary-types":  [
+
+                                                                   ],
+                                               "first-release-date":  "1975-11-21"
+                                           }
+                     },
+                     {
+                         "id":  "2d5a2c87-db8e-42fb-afad-5a9bada23be8",
+                         "title":  "Greatest Hits",
+                         "status":  "Official",
+                         "date":  "1983",
+                         "release-group":  {
+                                               "id":  "69ce61c8-127f-3809-95d8-62fdf3ae1347",
+                                               "title":  "Greatest Hits",
+                                               "primary-type":  "Album",
+                                               "secondary-types":  [
+                                                                       "Compilation"
+                                                                   ],
+                                               "first-release-date":  "1981-11-03"
+                                           }
+                     },
+                     {
+                         "id":  "88eff6de-1374-4dc8-87d4-0a451ff99c4c",
+                         "title":  "Greatest Hits",
+                         "status":  "Official",
+                         "date":  "1984",
+                         "release-group":  {
+                                               "id":  "69ce61c8-127f-3809-95d8-62fdf3ae1347",
+                                               "title":  "Greatest Hits",
+                                               "primary-type":  "Album",
+                                               "secondary-types":  [
+                                                                       "Compilation"
+                                                                   ],
+                                               "first-release-date":  "1981-11-03"
+                                           }
+                     }
+                 ]
+}

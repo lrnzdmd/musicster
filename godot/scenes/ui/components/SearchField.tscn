@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://db2i34m664lky" path="res://scenes/ui/components/SearchField.gd" id="1_search"]
+
+[node name="SearchField" type="LineEdit"]
+theme_type_variation = &"NameField"
+clear_button_enabled = true
+script = ExtResource("1_search")

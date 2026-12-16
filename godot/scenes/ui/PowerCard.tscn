@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/PowerCard.gd" id="1_script"]
+[ext_resource type="Script" path="res://scenes/ui/CornerMarks.gd" id="2_marks"]
+
+[node name="PowerCard" type="PanelContainer"]
+custom_minimum_size = Vector2(170, 150)
+mouse_default_cursor_shape = 2
+theme_type_variation = &"PowerCard"
+script = ExtResource("1_script")
+
+[node name="Marks" type="Control" parent="."]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"CornerMarksPower"
+script = ExtResource("2_marks")
+
+[node name="Column" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="CompactHeader" type="HBoxContainer" parent="Column"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"PowerTitle"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Description" type="Label" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_type_variation = &"PowerDesc"
+horizontal_alignment = 1
+autowrap_mode = 3
+text_overrun_behavior = 3
+
+[node name="Footer" type="VBoxContainer" parent="Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="CostPlate" type="PanelContainer" parent="Column/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_type_variation = &"PowerCostPlate"
+
+[node name="CostRow" type="HBoxContainer" parent="Column/Footer/CostPlate"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Coins" type="HBoxContainer" parent="Column/Footer/CostPlate/CostRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="CostLabel" type="Label" parent="Column/Footer/CostPlate/CostRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"PowerCost"
+text = "0"
+
+[node name="CooldownBar" type="ProgressBar" parent="Column/Footer"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"PowerCooldownBar"
+max_value = 1.0
+step = 0.001
+value = 1.0
+show_percentage = false
+
+[node name="Caption" type="Label" parent="Column/Footer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"PowerCaption"
+horizontal_alignment = 1

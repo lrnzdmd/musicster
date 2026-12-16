@@ -1,0 +1,305 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/MusicBackground.tscn" id="1_bg"]
+[ext_resource type="PackedScene" path="res://tools/tuning_note.tscn" id="note_1"]
+[ext_resource type="Script" path="res://tools/showcase_autoplay.gd" id="2_autoplay"]
+[ext_resource type="PackedScene" path="res://scenes/ui/Card.tscn" id="3_card"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TimelineSlot.tscn" id="4_slot"]
+[ext_resource type="Script" path="res://scenes/ui/StageDeckPile.gd" id="5_pile"]
+[ext_resource type="Script" path="res://scenes/ui/VuMeter.gd" id="6_vu"]
+[ext_resource type="Script" path="res://scenes/ui/components/ButtonJuice.gd" id="7_button_juice"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/PowerBar.tscn" id="8_power_bar"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/VerdictMark.tscn" id="9_verdict_mark"]
+
+[node name="CardShowcase" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" parent="." instance=ExtResource("1_bg")]
+layout_mode = 1
+preview_enabled = true
+
+[node name="Autoplay" type="Node" parent="."]
+script = ExtResource("2_autoplay")
+skip_buttons = PackedStringArray("_preview_cycle_foil_btn", "Cycle Foil Pattern")
+status_label = NodePath("../Margin/Rows/AutoplayStatus")
+preview_enabled = true
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 32
+
+[node name="Rows" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="HowTo" parent="Margin/Rows" instance=ExtResource("note_1")]
+layout_mode = 2
+title = "Carte, foil, mazzo, timeline, VU meter e bottoni"
+body = "Il feel delle carte: data/juice/cards/card.tres (giro, hover, ombra, foil). Un pattern foil: data/card_foil/. L'aspetto delle carte: data/card_looks/. I campi dei gruppi \"(this node only)\" e \"(this card only)\" di una carta valgono solo qui: servono per provare."
+file_path = "res://data/juice/cards/card.tres"
+
+[node name="AutoplayStatus" type="Label" parent="Margin/Rows"]
+layout_mode = 2
+theme_type_variation = &"FieldLabel"
+autowrap_mode = 3
+
+[node name="CardsTitle" type="Label" parent="Margin/Rows"]
+layout_mode = 2
+theme_type_variation = &"FieldLabel"
+text = "Card (standard, Cosmos Holo, Secret Rare + foil text, Reverse Holo, Gold Star, back, tilted, long) + StageDeckPile"
+
+[node name="Cards" type="HBoxContainer" parent="Margin/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 28
+
+[node name="CardFront" parent="Margin/Rows/Cards" instance=ExtResource("3_card")]
+layout_mode = 2
+size_flags_vertical = 4
+show_layout_guides = false
+preview_enabled = true
+
+[node name="CardFoil" parent="Margin/Rows/Cards" instance=ExtResource("3_card")]
+layout_mode = 2
+size_flags_vertical = 4
+show_layout_guides = false
+preview_enabled = true
+preview_front = true
+foil_enabled = true
+foil_pattern = 1
+preview_foil = true
+preview_foil_pattern = 1
+preview_year = 1997
+preview_artist = "Daft Punk"
+preview_title = "Around the World"
+preview_genre = "Electronic"
+
+[node name="CardFoilSecret" parent="Margin/Rows/Cards" instance=ExtResource("3_card")]
+layout_mode = 2
+size_flags_vertical = 4
+show_layout_guides = false
+preview_enabled = true
+preview_front = true
+foil_enabled = true
+foil_pattern = 2
+preview_foil = true
+preview_foil_pattern = 2
+preview_year = 1986
+preview_artist = "Metallica"
+preview_title = "Master of Puppets"
+preview_genre = "Metal"
+
+[node name="CardFoilReverse" parent="Margin/Rows/Cards" instance=ExtResource("3_card")]
+layout_mode = 2
+size_flags_vertical = 4
+show_layout_guides = false
+preview_enabled = true
+preview_front = true
+foil_enabled = true
+foil_pattern = 5
+preview_foil = true
+preview_foil_pattern = 5
+preview_year = 1983
+preview_artist = "New Order"
+preview_title = "Blue Monday"
+preview_genre = "Electronic"
+
+[node name="CardFoilGold" parent="Margin/Rows/Cards" instance=ExtResource("3_card")]
+layout_mode = 2
+size_flags_vertical = 4
+show_layout_guides = false
+preview_enabled = true
+preview_front = true
+foil_enabled = true
+foil_pattern = 8
+preview_foil = true
+preview_foil_pattern = 8
+preview_year = 1971
+preview_artist = "Led Zeppelin"
+preview_title = "Stairway to Heaven"
+preview_genre = "Rock"
+
+[node name="CardFaceDown" parent="Margin/Rows/Cards" instance=ExtResource("3_card")]
+layout_mode = 2
+size_flags_vertical = 4
+preview_front = false
+show_layout_guides = false
+preview_enabled = true
+preview_year = 1984
+preview_artist = "Madonna"
+preview_title = "Like a Virgin"
+
+[node name="CardTiltedHolder" type="Control" parent="Margin/Rows/Cards"]
+custom_minimum_size = Vector2(140, 210)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="CardTilted" parent="Margin/Rows/Cards/CardTiltedHolder" instance=ExtResource("3_card")]
+micro_rotation_enabled = true
+show_layout_guides = false
+preview_enabled = true
+preview_year = 1991
+preview_artist = "Nirvana"
+preview_title = "Smells Like Teen Spirit"
+
+[node name="CardLong" parent="Margin/Rows/Cards" instance=ExtResource("3_card")]
+layout_mode = 2
+size_flags_vertical = 4
+show_layout_guides = false
+preview_enabled = true
+preview_year = 1975
+preview_artist = "Queen"
+preview_title = "Bohemian Rhapsody - Remastered 2011"
+
+[node name="DeckPile" type="Control" parent="Margin/Rows/Cards"]
+custom_minimum_size = Vector2(260, 250)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("5_pile")
+preview_enabled = true
+
+[node name="TimelineTitle" type="Label" parent="Margin/Rows"]
+layout_mode = 2
+theme_type_variation = &"FieldLabel"
+text = "A timeline row (tilted cards between slots) + VuMeter + ButtonJuice (game, lobby)"
+
+[node name="Timeline" type="HBoxContainer" parent="Margin/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Slot0" parent="Margin/Rows/Timeline" instance=ExtResource("4_slot")]
+layout_mode = 2
+preview_enabled = true
+
+[node name="Card0Holder" type="Control" parent="Margin/Rows/Timeline"]
+custom_minimum_size = Vector2(140, 210)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Card0" parent="Margin/Rows/Timeline/Card0Holder" instance=ExtResource("3_card")]
+micro_rotation_enabled = true
+show_layout_guides = false
+preview_enabled = true
+preview_year = 1967
+preview_artist = "The Doors"
+preview_title = "Light My Fire"
+
+[node name="Slot1" parent="Margin/Rows/Timeline" instance=ExtResource("4_slot")]
+layout_mode = 2
+preview_enabled = true
+preview_index = 1
+preview_expanded = true
+
+[node name="Card1Holder" type="Control" parent="Margin/Rows/Timeline"]
+custom_minimum_size = Vector2(140, 210)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Card1" parent="Margin/Rows/Timeline/Card1Holder" instance=ExtResource("3_card")]
+micro_rotation_enabled = true
+show_layout_guides = false
+preview_enabled = true
+preview_year = 1982
+preview_artist = "Michael Jackson"
+preview_title = "Billie Jean"
+
+[node name="Slot2" parent="Margin/Rows/Timeline" instance=ExtResource("4_slot")]
+layout_mode = 2
+preview_enabled = true
+preview_index = 2
+
+[node name="Side" type="VBoxContainer" parent="Margin/Rows/Timeline"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="VuMeter" type="Control" parent="Margin/Rows/Timeline/Side"]
+custom_minimum_size = Vector2(320, 28)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+script = ExtResource("6_vu")
+active = true
+
+[node name="VerdictMarks" type="HBoxContainer" parent="Margin/Rows/Timeline/Side"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="MarkRight" parent="Margin/Rows/Timeline/Side/VerdictMarks" instance=ExtResource("9_verdict_mark")]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+preview_enabled = true
+
+[node name="MarkWrong" parent="Margin/Rows/Timeline/Side/VerdictMarks" instance=ExtResource("9_verdict_mark")]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+preview_enabled = true
+preview_right = false
+
+[node name="GameButtons" type="HBoxContainer" parent="Margin/Rows/Timeline/Side"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="SkipButton" type="Button" parent="Margin/Rows/Timeline/Side/GameButtons"]
+custom_minimum_size = Vector2(210, 48)
+layout_mode = 2
+theme_type_variation = &"ActionSkip"
+text = "BTN_SKIP"
+
+[node name="ButtonJuice" type="Node" parent="Margin/Rows/Timeline/Side/GameButtons/SkipButton"]
+script = ExtResource("7_button_juice")
+preview_enabled = true
+
+[node name="TradeButton" type="Button" parent="Margin/Rows/Timeline/Side/GameButtons"]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+theme_type_variation = &"ActionTrade"
+text = "BTN_TRADE"
+
+[node name="ButtonJuice" type="Node" parent="Margin/Rows/Timeline/Side/GameButtons/TradeButton"]
+script = ExtResource("7_button_juice")
+preview_enabled = true
+
+[node name="LobbyButton" type="Button" parent="Margin/Rows/Timeline/Side"]
+custom_minimum_size = Vector2(450, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"ActionGo"
+text = "BTN_SINGLE_PLAYER"
+
+[node name="ButtonJuice" type="Node" parent="Margin/Rows/Timeline/Side/LobbyButton"]
+script = ExtResource("7_button_juice")
+style = 1
+preview_enabled = true
+
+[node name="PowersTitle" type="Label" parent="Margin/Rows"]
+layout_mode = 2
+theme_type_variation = &"FieldLabel"
+text = "PowerBar (more powers than a page)"
+
+[node name="PowerBar" parent="Margin/Rows" instance=ExtResource("8_power_bar")]
+layout_mode = 2
+size_flags_horizontal = 0
+preview_enabled = true
+preview_count = 8

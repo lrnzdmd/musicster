@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardFoilProfile" format=3 uid="uid://bsflvsp2lkxs0"]
+
+[ext_resource type="Script" uid="uid://ceg5vgs4we03x" path="res://data/models/CardFoilProfile.gd" id="1_p4adn"]
+
+[resource]
+resource_name = "7 - Mosaic Duel"
+script = ExtResource("1_p4adn")
+pattern = 7
+intensity = 1.15
+sparkle = 1.65
+pattern_speed = 0.4
+shimmer_speed = 0.4
+paper_foil = 0.5
+wedge_foil = 1.1
+banner_foil = 0.75
+art_foil = 1.1
+rim_foil = 0.2
+text_foil = 0.6
+over_glint = 0.45

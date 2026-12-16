@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3 uid="uid://table_background_01"]
+
+[ext_resource type="Script" path="res://scenes/ui/BackgroundRenderer.gd" id="1_bg_renderer"]
+[ext_resource type="Shader" path="res://assets/shaders/halftone.gdshader" id="2_halftone"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_halftone"]
+shader = ExtResource("2_halftone")
+shader_parameter/dot_color = Color(0.0627, 0.0627, 0.0627, 0.14)
+shader_parameter/spacing = 20.0
+shader_parameter/dot_radius = 3.2
+
+[node name="TableBackground" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_bg_renderer")
+
+[node name="HalftoneOverlay" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_halftone")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PopLayer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://test_bot_sim_01"]
+
+[ext_resource type="Script" path="res://tests/test_bot_simulation.gd" id="1_test_bot_sim"]
+
+[node name="TestBotSimulation" type="Node"]
+script = ExtResource("1_test_bot_sim")

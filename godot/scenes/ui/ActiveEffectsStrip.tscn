@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/ActiveEffectsStrip.gd" id="1_script"]
+
+[node name="ActiveEffectsStrip" type="HBoxContainer"]
+custom_minimum_size = Vector2(0, 44)
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+script = ExtResource("1_script")

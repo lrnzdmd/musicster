@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="SlotJuice" format=3 uid="uid://cghk03b158s51"]
+
+[ext_resource type="Script" uid="uid://cp4s5es6hbl2q" path="res://data/models/juice/TweenSpec.gd" id="1_d4lri"]
+[ext_resource type="Script" uid="uid://c7crruem4bkx" path="res://data/models/juice/SlotJuice.gd" id="2_4cwg7"]
+
+[sub_resource type="Resource" id="Resource_tnpaq"]
+script = ExtResource("1_d4lri")
+duration = 0.06
+transition = 4
+easing = 2
+
+[sub_resource type="Resource" id="Resource_6pj4g"]
+script = ExtResource("1_d4lri")
+duration = 0.1
+
+[sub_resource type="Resource" id="Resource_epoey"]
+script = ExtResource("1_d4lri")
+duration = 0.22
+
+[sub_resource type="Resource" id="Resource_8xfal"]
+script = ExtResource("1_d4lri")
+duration = 0.38
+
+[sub_resource type="Resource" id="Resource_0wkuo"]
+script = ExtResource("1_d4lri")
+duration = 0.15
+transition = 7
+
+[sub_resource type="Resource" id="Resource_kxo3e"]
+script = ExtResource("1_d4lri")
+duration = 0.18
+transition = 7
+
+[resource]
+script = ExtResource("2_4cwg7")
+expand_height = SubResource("Resource_epoey")
+expand_width = SubResource("Resource_8xfal")
+highlight_in = SubResource("Resource_0wkuo")
+highlight_out = SubResource("Resource_kxo3e")
+click_dip = SubResource("Resource_tnpaq")
+click_settle = SubResource("Resource_6pj4g")

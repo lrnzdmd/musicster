@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/components/AvatarBand.gd" id="1_band"]
+
+[node name="AvatarBand" type="HBoxContainer"]
+custom_minimum_size = Vector2(0, 110)
+mouse_filter = 2
+theme_override_constants/separation = 22
+alignment = 1
+script = ExtResource("1_band")

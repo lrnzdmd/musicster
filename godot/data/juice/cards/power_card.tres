@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="PowerCardJuice" format=3 uid="uid://cemaobqnjyxam"]
+
+[ext_resource type="Script" uid="uid://lg4voss0dr50" path="res://data/models/juice/FlashSpec.gd" id="1_d4085"]
+[ext_resource type="Script" uid="uid://cp4s5es6hbl2q" path="res://data/models/juice/TweenSpec.gd" id="2_avchg"]
+[ext_resource type="Script" uid="uid://rr3cfkee5sa2" path="res://data/models/juice/HoverSpec.gd" id="3_dakns"]
+[ext_resource type="Script" uid="uid://b7drqku7erjjc" path="res://data/models/juice/PunchSpec.gd" id="4_60qdy"]
+[ext_resource type="Script" uid="uid://chv6ocsy5d106" path="res://data/models/juice/PowerCardJuice.gd" id="5_xfvx6"]
+
+[sub_resource type="Resource" id="Resource_v7c3f"]
+script = ExtResource("2_avchg")
+transition = 4
+
+[sub_resource type="Resource" id="Resource_duja1"]
+script = ExtResource("1_d4085")
+tween = SubResource("Resource_v7c3f")
+
+[sub_resource type="Resource" id="Resource_xg5rn"]
+script = ExtResource("2_avchg")
+duration = 0.18
+
+[sub_resource type="Resource" id="Resource_5w1tm"]
+script = ExtResource("2_avchg")
+duration = 0.14
+transition = 4
+
+[sub_resource type="Resource" id="Resource_w0n5g"]
+script = ExtResource("3_dakns")
+scale = 1.06
+enter = SubResource("Resource_xg5rn")
+exit = SubResource("Resource_5w1tm")
+
+[sub_resource type="Resource" id="Resource_r6k0y"]
+script = ExtResource("2_avchg")
+duration = 0.34
+
+[sub_resource type="Resource" id="Resource_gm4ho"]
+script = ExtResource("4_60qdy")
+scale = 1.14
+tween = SubResource("Resource_r6k0y")
+
+[sub_resource type="Resource" id="Resource_udn4a"]
+script = ExtResource("2_avchg")
+duration = 0.34
+
+[sub_resource type="Resource" id="Resource_uu6k3"]
+script = ExtResource("4_60qdy")
+scale = 1.1
+tween = SubResource("Resource_udn4a")
+
+[resource]
+script = ExtResource("5_xfvx6")
+hover = SubResource("Resource_w0n5g")
+punch = SubResource("Resource_gm4ho")
+ready_pop = SubResource("Resource_uu6k3")
+flash = SubResource("Resource_duja1")

@@ -1,0 +1,23 @@
+vuvuzela.ogg
+"Vuvuzela single note" by DisillusionedBitterAndKnackered, 13 June 2010.
+Source: https://commons.wikimedia.org/wiki/File:Vuvuzela_single_note.ogg
+License: Creative Commons Attribution-ShareAlike 3.0 Unported.
+https://creativecommons.org/licenses/by-sa/3.0/
+Original recording unchanged. Playback loops and stops at the five-second
+authoritative effect deadline in Musicabanda.
+
+fart_debug.wav
+Excerpt from "Gastric Distress" by LFA, 18 May 2011.
+Source: https://opengameart.org/content/gastric-distress
+License: CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+Modified: five-second excerpt starting at 14 seconds, 10 ms edge fades.
+Debug asset only; not connected to gameplay.
+
+sfx/*.wav
+Selected sounds of "Interface Sounds" by Kenney (www.kenney.nl), 11 February 2020.
+Source: https://opengameart.org/content/interface-sounds
+(WAV conversion used here: https://github.com/Calinou/kenney-interface-sounds)
+License: CC0 1.0 Universal (sfx/KENNEY_LICENSE.txt).
+https://creativecommons.org/publicdomain/zero/1.0/
+Files unchanged. Which effect uses which file: data/sfx/default.tres.

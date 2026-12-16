@@ -1,0 +1,10 @@
+"lang"
+{
+	"Language" "english"
+	"Tokens"
+	{
+		"#Status_Menu" "In the menu"
+		"#Status_Waiting" "In the waiting room · %mode% · %players%/%max%"
+		"#Status_Playing" "Playing · %mode%"
+	}
+}

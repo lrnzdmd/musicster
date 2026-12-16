@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EffectsJuice" format=3 uid="uid://d3qb7kydxvujv"]
+
+[ext_resource type="Script" uid="uid://wojw716pw1oa" path="res://data/models/juice/PopSpec.gd" id="1_7wqi0"]
+[ext_resource type="Script" uid="uid://cp4s5es6hbl2q" path="res://data/models/juice/TweenSpec.gd" id="2_tdmta"]
+[ext_resource type="Script" uid="uid://nx4fmoqrfnyi" path="res://data/models/juice/EffectsJuice.gd" id="3_gxaw2"]
+[ext_resource type="Script" uid="uid://b7drqku7erjjc" path="res://data/models/juice/PunchSpec.gd" id="4_fbhq2"]
+
+[sub_resource type="Resource" id="Resource_xu8l6"]
+script = ExtResource("2_tdmta")
+duration = 0.14
+
+[sub_resource type="Resource" id="Resource_5vlky"]
+script = ExtResource("2_tdmta")
+duration = 0.45
+transition = 6
+
+[sub_resource type="Resource" id="Resource_76t7i"]
+script = ExtResource("1_7wqi0")
+tween = SubResource("Resource_5vlky")
+settle = SubResource("Resource_xu8l6")
+
+[sub_resource type="Resource" id="Resource_vhuc8"]
+script = ExtResource("2_tdmta")
+duration = 0.18
+easing = 0
+
+[sub_resource type="Resource" id="Resource_lyl21"]
+script = ExtResource("2_tdmta")
+duration = 0.25
+
+[sub_resource type="Resource" id="Resource_yqsnh"]
+script = ExtResource("4_fbhq2")
+scale = 1.12
+tween = SubResource("Resource_lyl21")
+
+[resource]
+script = ExtResource("3_gxaw2")
+chip_pop = SubResource("Resource_76t7i")
+chip_shrink = SubResource("Resource_vhuc8")
+tick_punch = SubResource("Resource_yqsnh")

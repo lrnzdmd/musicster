@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="ThemePalette" format=3]
+
+[ext_resource type="Script" path="res://data/models/ThemePalette.gd" id="1_l66d0"]
+
+[resource]
+script = ExtResource("1_l66d0")
+theme_path = "res://themes/neo-light.tres"
+tokens = Dictionary[StringName, Color]({
+&"amber": Color(0.83, 0.53, 0, 1),
+&"black": Color(0, 0, 0, 1),
+&"bone": Color(0.961, 0.949, 0.922, 1),
+&"charcoal": Color(0.12, 0.12, 0.12, 1),
+&"cream": Color(0.98, 0.95, 0.86, 1),
+&"cyan": Color(0, 0.843, 0.922, 1),
+&"cyan_deep": Color(0, 0.66, 0.71, 1),
+&"cyan_light": Color(0, 0.75, 0.82, 1),
+&"fog": Color(0.918, 0.902, 0.871, 1),
+&"forest": Color(0.024, 0.373, 0.275, 1),
+&"green": Color(0.176, 0.804, 0.373, 1),
+&"grey": Color(0.4, 0.4, 0.4, 1),
+&"ink": Color(0.067, 0.067, 0.075, 1),
+&"linen": Color(0.898, 0.878, 0.835, 1),
+&"oatmeal": Color(0.93, 0.91, 0.87, 1),
+&"paper": Color(1, 0.976, 0.925, 1),
+&"parchment": Color(1, 0.965, 0.839, 1),
+&"pink": Color(1, 0.16470589, 0.42745098, 1),
+&"purple": Color(0.549, 0.275, 0.949, 1),
+&"purple_deep": Color(0.357, 0.13, 0.714, 1),
+&"red": Color(1, 0.12, 0.18, 1),
+&"sand": Color(0.957, 0.922, 0.839, 1),
+&"stone": Color(0.88, 0.86, 0.82, 1),
+&"tan": Color(0.918, 0.875, 0.769, 1),
+&"teal": Color(0, 0.55, 0.6, 1),
+&"violet": Color(0.486, 0.227, 0.929, 1),
+&"white": Color(1, 1, 1, 1),
+&"yellow": Color(1, 0.9019608, 0, 1)
+})

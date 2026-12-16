@@ -1,0 +1,370 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/MusicBackground.tscn" id="1_bg"]
+[ext_resource type="PackedScene" path="res://tools/tuning_note.tscn" id="note_1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PlayerSeat.tscn" id="2_seat"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TurnClock.tscn" id="3_clock"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PhaseBanner.tscn" id="4_banner"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TokenWallet.tscn" id="5_wallet"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PowerCard.tscn" id="6_power"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ActiveEffectsStrip.tscn" id="7_effects"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TimelineSlot.tscn" id="8_slot"]
+[ext_resource type="Script" path="res://scenes/ui/components/FloatSway.gd" id="sway_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/ClipTimeline.tscn" id="9_clip"]
+[ext_resource type="Script" path="res://tools/showcase_autoplay.gd" id="10_autoplay"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/GenreIcons.tscn" id="11_genre_icons"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/DominantGenre.tscn" id="12_dominant_genre"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/BetToken.tscn" id="13_bet_token"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/RecentSongsPanel.tscn" id="14_recent"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/BetLedgerPanel.tscn" id="15_ledger"]
+
+[node name="JuiceShowcase" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" parent="." instance=ExtResource("1_bg")]
+layout_mode = 1
+preview_enabled = true
+
+[node name="Autoplay" type="Node" parent="."]
+script = ExtResource("10_autoplay")
+skip_buttons = PackedStringArray("Next shape")
+interval = 0.5
+status_label = NodePath("../Margin/Rows/AutoplayStatus")
+preview_enabled = true
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 32
+
+[node name="Rows" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="HowTo" parent="Margin/Rows" instance=ExtResource("note_1")]
+layout_mode = 2
+title = "HUD: sedie, orologio, banner, gettoni, poteri, slot, clip e generi"
+body = "Apri il file del componente in data/juice/hud/ (o tutto il juice: data/juice/default.tres) e cambia un numero: qui sotto si aggiorna subito. Passa il mouse sul nome di un numero nell'Inspector per la spiegazione. F6 avvia la scena a velocità di gioco."
+file_path = "res://data/juice/default.tres"
+
+[node name="AutoplayStatus" type="Label" parent="Margin/Rows"]
+layout_mode = 2
+theme_type_variation = &"FieldLabel"
+autowrap_mode = 3
+
+[node name="SeatsTitle" type="Label" parent="Margin/Rows"]
+layout_mode = 2
+theme_type_variation = &"FieldLabel"
+text = "PlayerSeat"
+
+[node name="Seats" type="HBoxContainer" parent="Margin/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="SeatActive" parent="Margin/Rows/Seats" instance=ExtResource("2_seat")]
+layout_mode = 2
+preview_enabled = true
+
+[node name="SeatCompact" parent="Margin/Rows/Seats" instance=ExtResource("2_seat")]
+layout_mode = 2
+preview_enabled = true
+preview_name = "Lucia"
+preview_color = Color(1, 0.165, 0.427, 1)
+preview_is_me = false
+preview_active = false
+preview_compact = true
+preview_status = 0
+preview_status_text = "IN ATTESA"
+preview_cards = 7
+
+[node name="SeatPoints" parent="Margin/Rows/Seats" instance=ExtResource("2_seat")]
+layout_mode = 2
+preview_enabled = true
+preview_name = "Marco"
+preview_color = Color(0.549, 0.275, 0.949, 1)
+preview_is_me = false
+preview_active = false
+preview_status = 6
+preview_status_text = "SCOMMESSA"
+preview_points_mode = true
+preview_points = 7
+
+[node name="HudTitle" type="Label" parent="Margin/Rows"]
+layout_mode = 2
+theme_type_variation = &"FieldLabel"
+text = "PhaseBanner (pill) + TurnClock"
+
+[node name="Hud" type="HBoxContainer" parent="Margin/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="PhasePill" parent="Margin/Rows/Hud" instance=ExtResource("4_banner")]
+custom_minimum_size = Vector2(170, 56)
+layout_mode = 2
+pill_mode = true
+preview_enabled = true
+
+[node name="Clock" parent="Margin/Rows/Hud" instance=ExtResource("3_clock")]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+preview_enabled = true
+
+[node name="BannerTitle" type="Label" parent="Margin/Rows"]
+layout_mode = 2
+theme_type_variation = &"FieldLabel"
+text = "PhaseBanner"
+
+[node name="Banner" parent="Margin/Rows" instance=ExtResource("4_banner")]
+layout_mode = 2
+preview_enabled = true
+preview_title = "SCOMMESSE APERTE"
+preview_subtitle = "Punta un gettone sullo slot giusto"
+preview_accent = 1
+preview_countdown = 5
+
+[node name="PowersTitle" type="Label" parent="Margin/Rows"]
+layout_mode = 2
+theme_type_variation = &"FieldLabel"
+text = "ActiveEffectsStrip + TokenWallet + PowerCard (ready, cooldown, poor, locked)"
+
+[node name="Effects" parent="Margin/Rows" instance=ExtResource("7_effects")]
+layout_mode = 2
+preview_enabled = true
+
+[node name="Powers" type="HBoxContainer" parent="Margin/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="Wallet" parent="Margin/Rows/Powers" instance=ExtResource("5_wallet")]
+layout_mode = 2
+preview_enabled = true
+
+[node name="PowerReady" parent="Margin/Rows/Powers" instance=ExtResource("6_power")]
+layout_mode = 2
+preview_enabled = true
+
+[node name="PowerCooldown" parent="Margin/Rows/Powers" instance=ExtResource("6_power")]
+layout_mode = 2
+preview_enabled = true
+preview_title = "Rallenty"
+preview_description = "Rallenta il brano degli altri"
+preview_state = 1
+
+[node name="PowerPoor" parent="Margin/Rows/Powers" instance=ExtResource("6_power")]
+layout_mode = 2
+preview_enabled = true
+preview_title = "Stonato"
+preview_description = "Alza il brano di un tono"
+preview_cost = 4
+preview_state = 2
+
+[node name="PowerLocked" parent="Margin/Rows/Powers" instance=ExtResource("6_power")]
+layout_mode = 2
+preview_enabled = true
+preview_title = "Silenzio"
+preview_description = "Muta il brano per 3 secondi"
+preview_state = 3
+
+[node name="RecentTitle" type="Label" parent="Margin/Rows"]
+layout_mode = 2
+theme_type_variation = &"FieldLabel"
+text = "RecentSongsPanel (ULTIMI BRANI: press Add song)"
+
+[node name="RecentSongs" parent="Margin/Rows" instance=ExtResource("14_recent")]
+layout_mode = 2
+size_flags_horizontal = 0
+preview_enabled = true
+
+[node name="LedgerTitle" type="Label" parent="Margin/Rows"]
+layout_mode = 2
+theme_type_variation = &"FieldLabel"
+text = "BetLedgerPanel (SCOMMESSE: Add bet, Confirm all, Verdict)"
+
+[node name="BetLedger" parent="Margin/Rows" instance=ExtResource("15_ledger")]
+layout_mode = 2
+size_flags_horizontal = 0
+preview_enabled = true
+
+[node name="SlotsTitle" type="Label" parent="Margin/Rows"]
+layout_mode = 2
+theme_type_variation = &"FieldLabel"
+text = "TimelineSlot (pulsing, pulsing out of phase, open, highlighted, with a bet)"
+
+[node name="Slots" type="HBoxContainer" parent="Margin/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="SlotPulse" parent="Margin/Rows/Slots" instance=ExtResource("8_slot")]
+layout_mode = 2
+preview_enabled = true
+
+[node name="SlotPulseNext" parent="Margin/Rows/Slots" instance=ExtResource("8_slot")]
+layout_mode = 2
+preview_enabled = true
+preview_index = 1
+
+[node name="SlotOpen" parent="Margin/Rows/Slots" instance=ExtResource("8_slot")]
+layout_mode = 2
+preview_enabled = true
+preview_expanded = true
+
+[node name="SlotHighlighted" parent="Margin/Rows/Slots" instance=ExtResource("8_slot")]
+layout_mode = 2
+preview_enabled = true
+preview_expanded = true
+preview_highlighted = true
+
+[node name="SlotBet" parent="Margin/Rows/Slots" instance=ExtResource("8_slot")]
+layout_mode = 2
+preview_enabled = true
+preview_bet_name = "Lucia"
+
+[node name="BetTokensTitle" type="Label" parent="Margin/Rows"]
+layout_mode = 2
+theme_type_variation = &"FieldLabel"
+text = "BetToken (the six music objects; the game draws the one of data/look/bet_token.tres)"
+
+[node name="BetTokens" type="HBoxContainer" parent="Margin/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="TokenVinyl" parent="Margin/Rows/BetTokens" instance=ExtResource("13_bet_token")]
+visible = true
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+preview_enabled = true
+preview_name = "Lucia"
+preview_color = Color(1, 0.165, 0.427, 1)
+preview_seq = 1
+preview_shape = 0
+
+[node name="TokenPick" parent="Margin/Rows/BetTokens" instance=ExtResource("13_bet_token")]
+visible = true
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+preview_enabled = true
+preview_name = "Marco"
+preview_color = Color(0, 0.843, 0.922, 1)
+preview_seq = 2
+preview_shape = 1
+
+[node name="TokenCd" parent="Margin/Rows/BetTokens" instance=ExtResource("13_bet_token")]
+visible = true
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+preview_enabled = true
+preview_name = "Dr. GanjaWeed"
+preview_color = Color(1, 0.9, 0, 1)
+preview_seq = 3
+preview_shape = 2
+
+[node name="TokenSpeaker" parent="Margin/Rows/BetTokens" instance=ExtResource("13_bet_token")]
+visible = true
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+preview_enabled = true
+preview_name = "Giulia"
+preview_color = Color(0.176, 0.804, 0.373, 1)
+preview_seq = 1
+preview_shape = 3
+
+[node name="TokenDrum" parent="Margin/Rows/BetTokens" instance=ExtResource("13_bet_token")]
+visible = true
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+preview_enabled = true
+preview_name = "Bot Facile"
+preview_color = Color(0.549, 0.275, 0.949, 1)
+preview_seq = 2
+preview_shape = 4
+
+[node name="TokenTambourine" parent="Margin/Rows/BetTokens" instance=ExtResource("13_bet_token")]
+visible = true
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+preview_enabled = true
+preview_name = "Aurora"
+preview_color = Color(1, 0.5, 0.1, 1)
+preview_seq = 3
+preview_shape = 5
+
+[node name="ClipTitle" type="Label" parent="Margin/Rows"]
+layout_mode = 2
+theme_type_variation = &"FieldLabel"
+text = "ClipTimeline (a 4-minute song, the 30 s window, its random reach, the playhead)"
+
+[node name="Clip" parent="Margin/Rows" instance=ExtResource("9_clip")]
+custom_minimum_size = Vector2(900, 56)
+layout_mode = 2
+size_flags_horizontal = 0
+preview_enabled = true
+
+[node name="GenresTitle" type="Label" parent="Margin/Rows"]
+layout_mode = 2
+theme_type_variation = &"FieldLabel"
+text = "GenreIcons (a list row, a hybrid at summary size) and DominantGenre (deck view, compact deck builder tag)"
+
+[node name="Genres" type="HBoxContainer" parent="Margin/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="GenreRow" parent="Margin/Rows/Genres" instance=ExtResource("11_genre_icons")]
+layout_mode = 2
+preview_enabled = true
+preview_genre = "Rock"
+
+[node name="GenreHybrid" parent="Margin/Rows/Genres" instance=ExtResource("11_genre_icons")]
+layout_mode = 2
+icon_size = 40
+accent = true
+preview_enabled = true
+
+[node name="DeckGenre" parent="Margin/Rows/Genres" instance=ExtResource("12_dominant_genre")]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+preview_enabled = true
+
+[node name="DeckGenreCompact" parent="Margin/Rows/Genres" instance=ExtResource("12_dominant_genre")]
+layout_mode = 2
+compact = true
+preview_enabled = true
+preview_genre = "trap"
+
+[node name="Sway" type="HBoxContainer" parent="Margin/Rows"]
+layout_mode = 2
+alignment = 1
+
+[node name="SwayBadge" type="PanelContainer" parent="Margin/Rows/Sway"]
+layout_mode = 2
+theme_type_variation = &"Badge"
+
+[node name="Label" type="Label" parent="Margin/Rows/Sway/SwayBadge"]
+layout_mode = 2
+theme_type_variation = &"LabelSubheading"
+text = "FLOATSWAY"
+
+[node name="FloatSway" type="Node" parent="Margin/Rows/Sway/SwayBadge"]
+script = ExtResource("sway_script")
+rotation_amplitude = 3.0
+rotation_speed = 1.2
+y_amplitude = 6.0
+y_speed = 1.6
+preview_enabled = true

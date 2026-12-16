@@ -1,0 +1,137 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/overlays/TutorialModal.gd" id="1_tutorial"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/AvatarSticker.tscn" id="2_sticker"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/TutorialBubble.tscn" id="3_bubble"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/PagePips.tscn" id="4_pips"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/SettingRow.tscn" id="5_row"]
+[ext_resource type="Script" path="res://scenes/ui/CornerMarks.gd" id="6_marks"]
+
+[node name="TutorialModal" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tutorial")
+close_on_backdrop = false
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ModalShell"
+
+[node name="CornerMarks" type="Control" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"CornerMarksPause"
+script = ExtResource("6_marks")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 32
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Kicker" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox"]
+layout_mode = 2
+theme_type_variation = &"TutorialKicker"
+text = "TUTORIAL_KICKER"
+
+[node name="Body" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="GuideStage" type="Control" parent="CenterContainer/PanelContainer/MarginContainer/VBox/Body"]
+custom_minimum_size = Vector2(220, 270)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Guide" parent="CenterContainer/PanelContainer/MarginContainer/VBox/Body/GuideStage" instance=ExtResource("2_sticker")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+overflow = 1.5
+
+[node name="GuideName" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox/Body/GuideStage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 236.0
+offset_right = 220.0
+offset_bottom = 266.0
+theme_type_variation = &"TutorialGuideName"
+horizontal_alignment = 1
+
+[node name="Lines" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 16
+
+[node name="Bubble" parent="CenterContainer/PanelContainer/MarginContainer/VBox/Body/Lines" instance=ExtResource("3_bubble")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DioramaSlot" type="Control" parent="CenterContainer/PanelContainer/MarginContainer/VBox/Body/Lines"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(600, 180)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Footer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Pips" parent="CenterContainer/PanelContainer/MarginContainer/VBox/Footer" instance=ExtResource("4_pips")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Spacer" type="Control" parent="CenterContainer/PanelContainer/MarginContainer/VBox/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="DontShow" parent="CenterContainer/PanelContainer/MarginContainer/VBox/Footer" instance=ExtResource("5_row")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+kind = 2
+label_text = "TUTORIAL_DONT_SHOW"
+label_expands = false
+show_changed_dot = false
+max_value = 1.0
+value = 1.0
+
+[node name="BackButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 52)
+layout_mode = 2
+theme_type_variation = &"ActionSecondary"
+text = "TUTORIAL_BACK"
+
+[node name="NextButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 52)
+layout_mode = 2
+theme_type_variation = &"ActionPrimary"
+text = "TUTORIAL_NEXT"

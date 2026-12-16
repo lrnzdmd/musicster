@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardFoilProfile" format=3 uid="uid://m443beao0t2j"]
+
+[ext_resource type="Script" uid="uid://ceg5vgs4we03x" path="res://data/models/CardFoilProfile.gd" id="1_dxufe"]
+
+[resource]
+resource_name = "9 - Oil Slick Raised"
+script = ExtResource("1_dxufe")
+pattern = 9
+intensity = 1.25
+sparkle = 1.3
+pattern_speed = 0.4
+shimmer_speed = 0.35
+paper_foil = 0.95
+wedge_foil = 1.15
+banner_foil = 1.0
+rim_foil = 1.15
+text_foil = 1.15
+over_glint = 0.35
+blend_mode = 2
+rainbow_saturation = 1.25
+foil_contrast = 1.65

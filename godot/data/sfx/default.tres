@@ -1,0 +1,211 @@
+[gd_resource type="Resource" script_class="SfxCatalog" format=3]
+
+[ext_resource type="Script" path="res://data/models/SfxCatalog.gd" id="1_cat"]
+[ext_resource type="Script" path="res://data/models/SfxEntry.gd" id="2_entry"]
+[ext_resource type="AudioStream" path="res://audio/card_place.wav" id="s2"]
+[ext_resource type="AudioStream" path="res://audio/chip_clack.wav" id="s3"]
+[ext_resource type="AudioStream" path="res://audio/sfx/back_003.wav" id="s6"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bong_001.wav" id="s7"]
+[ext_resource type="AudioStream" path="res://audio/sfx/confirmation_002.wav" id="s8"]
+[ext_resource type="AudioStream" path="res://audio/sfx/confirmation_003.wav" id="s9"]
+[ext_resource type="AudioStream" path="res://audio/sfx/confirmation_004.wav" id="s10"]
+[ext_resource type="AudioStream" path="res://audio/sfx/error_004.wav" id="s11"]
+[ext_resource type="AudioStream" path="res://audio/sfx/maximize_003.wav" id="s12"]
+[ext_resource type="AudioStream" path="res://audio/sfx/minimize_003.wav" id="s13"]
+[ext_resource type="AudioStream" path="res://audio/sfx/pluck_001.wav" id="s14"]
+[ext_resource type="AudioStream" path="res://audio/sfx/question_003.wav" id="s15"]
+[ext_resource type="AudioStream" path="res://audio/sfx/tick_002.wav" id="s16"]
+[ext_resource type="AudioStream" path="res://audio/sfx/tick_004.wav" id="s17"]
+[ext_resource type="AudioStream" path="res://audio/sfx/toggle_001.wav" id="s18"]
+[ext_resource type="AudioStream" path="res://audio/sfx/toggle_002.wav" id="s19"]
+[ext_resource type="AudioStream" path="res://audio/sfx/toggle_004.wav" id="s20"]
+[ext_resource type="AudioStream" path="res://audio/star_sparkle.wav" id="s21"]
+[ext_resource type="AudioStream" path="res://audio/token_bling.wav" id="s22"]
+[ext_resource type="AudioStream" path="res://audio/womp_womp.wav" id="s23"]
+
+[sub_resource type="Resource" id="e_chip_clack"]
+script = ExtResource("2_entry")
+id = &"chip_clack"
+note = "Chip clack: bets, drags, most button presses"
+stream = ExtResource("s3")
+pitch_rand = 0.06
+max_voices = 4
+cooldown = 0.03
+
+[sub_resource type="Resource" id="e_card_place"]
+script = ExtResource("2_entry")
+id = &"card_place"
+note = "A card lands on the timeline"
+stream = ExtResource("s2")
+pitch_rand = 0.04
+max_voices = 3
+cooldown = 0.05
+
+[sub_resource type="Resource" id="e_token_bling"]
+script = ExtResource("2_entry")
+id = &"token_bling"
+note = "A token is won or spent"
+stream = ExtResource("s22")
+pitch_rand = 0.05
+max_voices = 3
+cooldown = 0.04
+
+[sub_resource type="Resource" id="e_star_sparkle"]
+script = ExtResource("2_entry")
+id = &"star_sparkle"
+note = "Right answer"
+stream = ExtResource("s21")
+max_voices = 2
+cooldown = 0.1
+
+[sub_resource type="Resource" id="e_womp_womp"]
+script = ExtResource("2_entry")
+id = &"womp_womp"
+note = "Wrong answer"
+stream = ExtResource("s23")
+max_voices = 1
+cooldown = 0.3
+
+[sub_resource type="Resource" id="e_modal_open"]
+script = ExtResource("2_entry")
+id = &"modal_open"
+note = "A window opens"
+stream = ExtResource("s12")
+volume_db = -3
+pitch_rand = 0.03
+max_voices = 2
+cooldown = 0.08
+
+[sub_resource type="Resource" id="e_modal_close"]
+script = ExtResource("2_entry")
+id = &"modal_close"
+note = "A window closes"
+stream = ExtResource("s13")
+volume_db = -3
+pitch_rand = 0.03
+max_voices = 2
+cooldown = 0.08
+
+[sub_resource type="Resource" id="e_alert_error"]
+script = ExtResource("2_entry")
+id = &"alert_error"
+note = "An error message appears"
+stream = ExtResource("s11")
+max_voices = 1
+cooldown = 0.3
+
+[sub_resource type="Resource" id="e_alert_warning"]
+script = ExtResource("2_entry")
+id = &"alert_warning"
+note = "A warning message appears"
+stream = ExtResource("s15")
+volume_db = -2
+max_voices = 1
+cooldown = 0.3
+
+[sub_resource type="Resource" id="e_chat_message"]
+script = ExtResource("2_entry")
+id = &"chat_message"
+note = "A chat message from another player arrives"
+stream = ExtResource("s14")
+pitch_rand = 0.04
+max_voices = 2
+cooldown = 0.15
+
+[sub_resource type="Resource" id="e_player_join"]
+script = ExtResource("2_entry")
+id = &"player_join"
+note = "Someone joins the waiting room"
+stream = ExtResource("s9")
+max_voices = 1
+cooldown = 0.3
+
+[sub_resource type="Resource" id="e_player_leave"]
+script = ExtResource("2_entry")
+id = &"player_leave"
+note = "Someone leaves the waiting room"
+stream = ExtResource("s6")
+max_voices = 1
+cooldown = 0.3
+
+[sub_resource type="Resource" id="e_ready_on"]
+script = ExtResource("2_entry")
+id = &"ready_on"
+note = "You press READY"
+stream = ExtResource("s19")
+max_voices = 1
+cooldown = 0.1
+
+[sub_resource type="Resource" id="e_ready_off"]
+script = ExtResource("2_entry")
+id = &"ready_off"
+note = "You cancel READY"
+stream = ExtResource("s20")
+max_voices = 1
+cooldown = 0.1
+
+[sub_resource type="Resource" id="e_match_start"]
+script = ExtResource("2_entry")
+id = &"match_start"
+note = "The match starts"
+stream = ExtResource("s10")
+max_voices = 1
+cooldown = 0.5
+
+[sub_resource type="Resource" id="e_turn_yours"]
+script = ExtResource("2_entry")
+id = &"turn_yours"
+note = "It is your turn"
+stream = ExtResource("s7")
+volume_db = 2
+max_voices = 1
+cooldown = 0.5
+
+[sub_resource type="Resource" id="e_clock_tick"]
+script = ExtResource("2_entry")
+id = &"clock_tick"
+note = "Each second of the last seconds of a phase"
+stream = ExtResource("s16")
+volume_db = 4
+pitch_rand = 0.02
+max_voices = 1
+cooldown = 0.2
+
+[sub_resource type="Resource" id="e_podium"]
+script = ExtResource("2_entry")
+id = &"podium"
+note = "The final podium opens"
+stream = ExtResource("s8")
+max_voices = 1
+cooldown = 0.5
+
+[sub_resource type="Resource" id="e_achievement_unlocked"]
+script = ExtResource("2_entry")
+id = &"achievement_unlocked"
+note = "An achievement is unlocked: the toast lands"
+stream = ExtResource("s21")
+volume_db = 1
+max_voices = 1
+cooldown = 0.3
+
+[sub_resource type="Resource" id="e_setting_toggle"]
+script = ExtResource("2_entry")
+id = &"setting_toggle"
+note = "A setting is switched on or off"
+stream = ExtResource("s18")
+max_voices = 1
+cooldown = 0.05
+
+[sub_resource type="Resource" id="e_setting_slide"]
+script = ExtResource("2_entry")
+id = &"setting_slide"
+note = "A setting slider moves"
+stream = ExtResource("s17")
+volume_db = -2
+pitch_rand = 0.04
+max_voices = 1
+cooldown = 0.05
+
+[resource]
+script = ExtResource("1_cat")
+entries = Array[ExtResource("2_entry")]([SubResource("e_chip_clack"), SubResource("e_card_place"), SubResource("e_token_bling"), SubResource("e_star_sparkle"), SubResource("e_womp_womp"), SubResource("e_modal_open"), SubResource("e_modal_close"), SubResource("e_alert_error"), SubResource("e_alert_warning"), SubResource("e_chat_message"), SubResource("e_player_join"), SubResource("e_player_leave"), SubResource("e_ready_on"), SubResource("e_ready_off"), SubResource("e_match_start"), SubResource("e_turn_yours"), SubResource("e_clock_tick"), SubResource("e_podium"), SubResource("e_achievement_unlocked"), SubResource("e_setting_toggle"), SubResource("e_setting_slide")])

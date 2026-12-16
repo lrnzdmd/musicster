@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="JuiceProfile" format=3 uid="uid://da4yhce0potys"]
+
+[ext_resource type="Resource" uid="uid://n6kanu2kgym5" path="res://data/juice/hud/banner.tres" id="1_2xois"]
+[ext_resource type="Resource" uid="uid://dey20mc1qgkuk" path="res://data/juice/buttons.tres" id="2_dcigc"]
+[ext_resource type="Resource" uid="uid://3uwn1senvhfd" path="res://data/juice/cards/card.tres" id="3_3wfxk"]
+[ext_resource type="Resource" uid="uid://06d084w7eawd" path="res://data/juice/hud/clock.tres" id="4_oxl52"]
+[ext_resource type="Resource" uid="uid://d3qb7kydxvujv" path="res://data/juice/hud/effects.tres" id="5_ie10e"]
+[ext_resource type="Resource" uid="uid://1pcf2gg4s8b" path="res://data/juice/flight.tres" id="6_miarx"]
+[ext_resource type="Resource" uid="uid://ddkrh1nvqx7hf" path="res://data/juice/modals.tres" id="7_tb1v8"]
+[ext_resource type="Resource" uid="uid://cemaobqnjyxam" path="res://data/juice/cards/power_card.tres" id="8_d8r4s"]
+[ext_resource type="Resource" uid="uid://ifi5d16vhnfh" path="res://data/juice/powers.tres" id="9_qaq3l"]
+[ext_resource type="Resource" uid="uid://wo0an7gwaiqk" path="res://data/juice/hud/seat.tres" id="11_wb3pr"]
+[ext_resource type="Resource" uid="uid://cghk03b158s51" path="res://data/juice/cards/slot.tres" id="12_jhbi6"]
+[ext_resource type="Resource" uid="uid://cebkj8rhc02t" path="res://data/juice/hud/stinger.tres" id="13_2uket"]
+[ext_resource type="Resource" uid="uid://5blv0e4m4pyy" path="res://data/juice/table.tres" id="14_mus3e"]
+[ext_resource type="Resource" uid="uid://cwprvmfnlmf28" path="res://data/juice/hud/vu_meter.tres" id="15_d8pbs"]
+[ext_resource type="Resource" uid="uid://c586u2vtj3mr3" path="res://data/juice/hud/wallet.tres" id="16_vbk52"]
+[ext_resource type="Resource" uid="uid://bpt5vws6jjj1o" path="res://data/juice/screens.tres" id="18_screens"]
+[ext_resource type="Resource" path="res://data/juice/hud/recent_songs.tres" id="19_recent"]
+[ext_resource type="Resource" path="res://data/juice/hud/bet_ledger.tres" id="20_ledger"]
+[ext_resource type="Resource" path="res://data/juice/progression.tres" id="21_progression"]
+[ext_resource type="Resource" path="res://data/juice/tutorial.tres" id="22_tutorial"]
+[ext_resource type="Script" uid="uid://bvxqkhckbfrqp" path="res://data/models/juice/JuiceProfile.gd" id="17_364ww"]
+
+[resource]
+script = ExtResource("17_364ww")
+seat = ExtResource("11_wb3pr")
+wallet = ExtResource("16_vbk52")
+effects = ExtResource("5_ie10e")
+clock = ExtResource("4_oxl52")
+banner = ExtResource("1_2xois")
+stinger = ExtResource("13_2uket")
+vu_meter = ExtResource("15_d8pbs")
+recent_songs = ExtResource("19_recent")
+bet_ledger = ExtResource("20_ledger")
+progression = ExtResource("21_progression")
+tutorial = ExtResource("22_tutorial")
+card = ExtResource("3_3wfxk")
+power_card = ExtResource("8_d8r4s")
+slot = ExtResource("12_jhbi6")
+buttons = ExtResource("2_dcigc")
+modals = ExtResource("7_tb1v8")
+flight = ExtResource("6_miarx")
+table = ExtResource("14_mus3e")
+powers = ExtResource("9_qaq3l")
+screens = ExtResource("18_screens")

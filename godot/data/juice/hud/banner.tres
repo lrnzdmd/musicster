@@ -1,0 +1,97 @@
+[gd_resource type="Resource" script_class="BannerJuice" format=3 uid="uid://n6kanu2kgym5"]
+
+[ext_resource type="Script" uid="uid://b7drqku7erjjc" path="res://data/models/juice/PunchSpec.gd" id="1_lddbu"]
+[ext_resource type="Script" uid="uid://cp4s5es6hbl2q" path="res://data/models/juice/TweenSpec.gd" id="2_nvyjc"]
+[ext_resource type="Script" uid="uid://ddyn2mnqeynsr" path="res://data/models/juice/BannerJuice.gd" id="3_8su4w"]
+[ext_resource type="Script" uid="uid://87p17gpr4imw" path="res://data/models/juice/ShakeSpec.gd" id="4_cjlc0"]
+
+[sub_resource type="Resource" id="Resource_0fcqo"]
+script = ExtResource("2_nvyjc")
+duration = 0.35
+
+[sub_resource type="Resource" id="Resource_vuqcx"]
+script = ExtResource("1_lddbu")
+scale = 1.35
+tween = SubResource("Resource_0fcqo")
+
+[sub_resource type="Resource" id="Resource_5mi7u"]
+script = ExtResource("2_nvyjc")
+duration = 0.12
+transition = 4
+
+[sub_resource type="Resource" id="Resource_0whhs"]
+script = ExtResource("2_nvyjc")
+transition = 6
+
+[sub_resource type="Resource" id="Resource_1ku8c"]
+script = ExtResource("2_nvyjc")
+duration = 0.1
+transition = 0
+easing = 2
+
+[sub_resource type="Resource" id="Resource_hq47h"]
+script = ExtResource("2_nvyjc")
+duration = 0.22
+
+[sub_resource type="Resource" id="Resource_f4jtq"]
+script = ExtResource("2_nvyjc")
+duration = 0.22
+transition = 4
+
+[sub_resource type="Resource" id="Resource_vahja"]
+script = ExtResource("2_nvyjc")
+duration = 0.08
+transition = 0
+easing = 2
+
+[sub_resource type="Resource" id="Resource_y8whw"]
+script = ExtResource("2_nvyjc")
+duration = 0.14
+transition = 0
+easing = 2
+
+[sub_resource type="Resource" id="Resource_vxpdc"]
+script = ExtResource("2_nvyjc")
+duration = 0.08
+transition = 0
+easing = 2
+
+[sub_resource type="Resource" id="Resource_egy72"]
+script = ExtResource("2_nvyjc")
+duration = 0.1
+transition = 0
+easing = 2
+delay = 0.05
+
+[sub_resource type="Resource" id="Resource_u17uc"]
+script = ExtResource("2_nvyjc")
+delay = 0.05
+
+[sub_resource type="Resource" id="Resource_kc5l2"]
+script = ExtResource("2_nvyjc")
+duration = 0.35
+
+[sub_resource type="Resource" id="Resource_rgqfh"]
+script = ExtResource("1_lddbu")
+scale = 1.7
+tween = SubResource("Resource_kc5l2")
+
+[sub_resource type="Resource" id="Resource_50eo1"]
+script = ExtResource("4_cjlc0")
+offsets = PackedFloat32Array(-10, 9, -7, 5, -2, 0)
+
+[resource]
+script = ExtResource("3_8su4w")
+squash = SubResource("Resource_vahja")
+enter_rise = SubResource("Resource_5mi7u")
+enter_settle = SubResource("Resource_0whhs")
+title_fade = SubResource("Resource_egy72")
+title_pop = SubResource("Resource_u17uc")
+subtitle_fade_out = SubResource("Resource_vxpdc")
+subtitle_fade_in = SubResource("Resource_y8whw")
+pill_fade = SubResource("Resource_1ku8c")
+pill_pop = SubResource("Resource_hq47h")
+pill_width = SubResource("Resource_f4jtq")
+countdown_punch = SubResource("Resource_vuqcx")
+urgent_countdown_punch = SubResource("Resource_rgqfh")
+urgent_shake = SubResource("Resource_50eo1")

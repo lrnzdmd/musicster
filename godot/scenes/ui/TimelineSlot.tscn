@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://0las5b6tch5d"]
+
+[ext_resource type="Script" uid="uid://bubg1j7reap1f" path="res://scenes/ui/TimelineSlot.gd" id="1_slot"]
+[ext_resource type="Texture2D" uid="uid://cyhfobjls62hw" path="res://assets/textures/vinyl_cover.png" id="2_vinyl"]
+[ext_resource type="Script" path="res://scenes/ui/CornerMarks.gd" id="3_marks"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/BetToken.tscn" id="4_token"]
+
+[node name="TimelineSlot" type="Control" unique_id=787099689]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 44.0
+offset_bottom = 44.0
+pivot_offset = Vector2(22, 22)
+size_flags_vertical = 4
+script = ExtResource("1_slot")
+
+[node name="Body" type="Control" parent="." unique_id=514200101]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(22, 22)
+mouse_filter = 1
+
+[node name="Outline" type="Control" parent="Body" unique_id=25231392]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Marks" type="Control" parent="Body"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"CornerMarksGhost"
+script = ExtResource("3_marks")
+
+[node name="PlusIcon" type="Label" parent="Body" unique_id=379299473]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(22, 22)
+theme_type_variation = &"SlotPlus"
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TapeTopLeft" type="PanelContainer" parent="." unique_id=1789216695]
+visible = false
+layout_mode = 0
+offset_left = -6.0
+offset_top = 8.0
+offset_right = 36.0
+offset_bottom = 24.0
+rotation = -0.7853982
+pivot_offset = Vector2(21, 8)
+mouse_filter = 2
+theme_type_variation = &"TapeBulk"
+
+[node name="TapeBottomRight" type="PanelContainer" parent="." unique_id=889442481]
+visible = false
+layout_mode = 0
+offset_left = 104.0
+offset_top = 186.0
+offset_right = 146.0
+offset_bottom = 202.0
+rotation = -0.7853982
+pivot_offset = Vector2(21, 8)
+mouse_filter = 2
+theme_type_variation = &"TapeBulk"
+
+[node name="PlacedPreview" type="PanelContainer" parent="." unique_id=462521197]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"PlacedCard"
+
+[node name="VBox" type="VBoxContainer" parent="PlacedPreview" unique_id=2125534597]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="PlacedBanner" type="PanelContainer" parent="PlacedPreview/VBox" unique_id=755565157]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_type_variation = &"PlacedBanner"
+
+[node name="PlacedTag" type="Label" parent="PlacedPreview/VBox/PlacedBanner" unique_id=433225604]
+layout_mode = 2
+theme_type_variation = &"LabelOnGold"
+text = "SLOT_SONG_IN_PLAY"
+horizontal_alignment = 1
+
+[node name="PlacedIcon" type="TextureRect" parent="PlacedPreview/VBox" unique_id=1878689431]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_vinyl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PlacedHint" type="Label" parent="PlacedPreview/VBox" unique_id=792126974]
+layout_mode = 2
+theme_type_variation = &"LabelGold"
+text = "SLOT_CARD_PLACED"
+horizontal_alignment = 1
+
+[node name="BetToken" parent="." instance=ExtResource("4_token")]
+unique_name_in_owner = true
+layout_mode = 1

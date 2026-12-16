@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="FlightJuice" format=3 uid="uid://1pcf2gg4s8b"]
+
+[ext_resource type="Script" uid="uid://cp4s5es6hbl2q" path="res://data/models/juice/TweenSpec.gd" id="1_fdhfc"]
+[ext_resource type="Script" uid="uid://2dhookyhnu2c" path="res://data/models/juice/SpringSpec.gd" id="2_rjcm0"]
+[ext_resource type="Script" uid="uid://chicdm81uoj7r" path="res://data/models/juice/FlightJuice.gd" id="3_soeh5"]
+
+[sub_resource type="Resource" id="Resource_qkfr6"]
+script = ExtResource("1_fdhfc")
+transition = 0
+easing = 2
+
+[sub_resource type="Resource" id="Resource_dc3qo"]
+script = ExtResource("1_fdhfc")
+duration = 0.24
+
+[sub_resource type="Resource" id="Resource_5qwke"]
+script = ExtResource("1_fdhfc")
+duration = 0.2
+transition = 4
+
+[sub_resource type="Resource" id="Resource_vqp0r"]
+script = ExtResource("1_fdhfc")
+duration = 0.22
+
+[sub_resource type="Resource" id="Resource_g7a5c"]
+script = ExtResource("2_rjcm0")
+decay = 26.0
+
+[sub_resource type="Resource" id="Resource_dqheu"]
+script = ExtResource("1_fdhfc")
+duration = 0.12
+
+[sub_resource type="Resource" id="Resource_i3dnt"]
+script = ExtResource("1_fdhfc")
+duration = 0.06
+transition = 4
+
+[sub_resource type="Resource" id="Resource_tpqe6"]
+script = ExtResource("2_rjcm0")
+
+[sub_resource type="Resource" id="Resource_qsdwe"]
+script = ExtResource("1_fdhfc")
+duration = 0.45
+transition = 4
+easing = 2
+
+[sub_resource type="Resource" id="Resource_nffdx"]
+script = ExtResource("1_fdhfc")
+duration = 0.16
+
+[sub_resource type="Resource" id="Resource_pubye"]
+script = ExtResource("1_fdhfc")
+duration = 0.16
+transition = 4
+
+[sub_resource type="Resource" id="Resource_pt6ce"]
+script = ExtResource("1_fdhfc")
+duration = 0.45
+transition = 4
+
+[sub_resource type="Resource" id="Resource_52xv6"]
+script = ExtResource("1_fdhfc")
+duration = 0.28
+transition = 4
+easing = 2
+
+[sub_resource type="Resource" id="Resource_vhs2g"]
+script = ExtResource("1_fdhfc")
+duration = 0.28
+transition = 4
+
+[resource]
+script = ExtResource("3_soeh5")
+drag_follow = SubResource("Resource_g7a5c")
+drag_tilt = SubResource("Resource_tpqe6")
+drag_lift_squash_tween = SubResource("Resource_i3dnt")
+drag_lift_scale_tween = SubResource("Resource_dqheu")
+cancel_shake_offsets = PackedFloat32Array(-10, 10)
+cancel_return = SubResource("Resource_dc3qo")
+cancel_return_scale = SubResource("Resource_vqp0r")
+cancel_return_rotation = SubResource("Resource_5qwke")
+place = SubResource("Resource_qsdwe")
+place_rotation = SubResource("Resource_pt6ce")
+place_from_drag = SubResource("Resource_nffdx")
+place_from_drag_rotation = SubResource("Resource_pubye")
+recall = SubResource("Resource_52xv6")
+recall_rotation = SubResource("Resource_vhs2g")
+burn_shake_offsets = PackedFloat32Array(-12, 12)
+burn_fade = SubResource("Resource_qkfr6")

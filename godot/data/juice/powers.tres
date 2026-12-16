@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PowerFxJuice" format=3 uid="uid://ifi5d16vhnfh"]
+
+[ext_resource type="Script" uid="uid://b11a0rybqg5hv" path="res://data/models/juice/PowerFxJuice.gd" id="1_q2qfe"]
+[ext_resource type="Script" uid="uid://cp4s5es6hbl2q" path="res://data/models/juice/TweenSpec.gd" id="2_wog6m"]
+
+[sub_resource type="Resource" id="Resource_d8r4s"]
+script = ExtResource("2_wog6m")
+duration = 0.15
+transition = 4
+
+[resource]
+script = ExtResource("1_q2qfe")
+shuffle_fade = SubResource("Resource_d8r4s")

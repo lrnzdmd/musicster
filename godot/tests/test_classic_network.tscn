@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/test_classic_network.gd" id="1_script"]
+
+[node name="TestClassicNetwork" type="Node"]
+script = ExtResource("1_script")

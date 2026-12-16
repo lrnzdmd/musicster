@@ -1,0 +1,532 @@
+[gd_scene format=3 uid="uid://gsm5cjao1ckn"]
+
+[ext_resource type="Script" uid="uid://hgok501idiya" path="res://scenes/app/MusicabandaScene.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MusicBackground.tscn" id="2_ju2na"]
+[ext_resource type="PackedScene" uid="uid://cassette_player_01" path="res://scenes/ui/CassettePlayer.tscn" id="3"]
+[ext_resource type="Material" uid="uid://bgemq1jtogkkw" path="res://assets/materials/bg_mat.tres" id="3_ju2na"]
+[ext_resource type="PackedScene" uid="uid://df7h2y3m1vpaa" path="res://scenes/ui/ChatBox.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TurnClock.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PhaseBanner.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ActiveEffectsStrip.tscn" id="7"]
+[ext_resource type="Script" path="res://scenes/ui/components/PauseSync.gd" id="pm_pause"]
+[ext_resource type="Script" path="res://scenes/ui/components/MatchLifecycle.gd" id="pm_life"]
+[ext_resource type="Script" path="res://scenes/ui/components/MatchRecap.gd" id="pm_recap"]
+[ext_resource type="Script" path="res://scenes/ui/components/ProgressTracker.gd" id="pm_progress"]
+[ext_resource type="Script" path="res://scenes/ui/components/MatchClock.gd" id="pm_clock"]
+[ext_resource type="Script" path="res://scenes/ui/components/TapeDrop.gd" id="pm_tape"]
+[ext_resource type="Script" path="res://scenes/ui/components/SeatsRowView.gd" id="pm_seats"]
+[ext_resource type="Script" path="res://scenes/ui/components/AdaptiveCardRow.gd" id="pm_adapt"]
+[ext_resource type="PackedScene" uid="uid://cd5p8rq57bm1a" path="res://scenes/overlays/StartCountdown.tscn" id="pm_count"]
+[ext_resource type="Texture2D" uid="uid://k5faykjmu8rk" path="res://assets/textures/ui/coin.svg" id="10_coin"]
+[ext_resource type="Script" path="res://scenes/ui/ScrewMarks.gd" id="pm_screws"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/PowerBar.tscn" id="pm_powerbar"]
+[ext_resource type="Script" path="res://scenes/ui/components/OptionEffects.gd" id="pm_optfx"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TurnStinger.tscn" id="pm_stinger"]
+
+[node name="MusicabandaScene" type="Control" unique_id=955671725]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="MusicBackground" parent="." unique_id=1322044814 instance=ExtResource("2_ju2na")]
+material = ExtResource("3_ju2na")
+layout_mode = 1
+
+[node name="TopHud" type="MarginContainer" parent="." unique_id=1551740239]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 40.0
+offset_top = 10.0
+offset_right = -40.0
+offset_bottom = 66.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="HudRow" type="HBoxContainer" parent="TopHud" unique_id=1047288827]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="HudPlate" type="PanelContainer" parent="TopHud/HudRow" unique_id=1541766020]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"Chassis"
+
+[node name="HudLeft" type="HBoxContainer" parent="TopHud/HudRow/HudPlate" unique_id=1541766021]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="ModeLabel" type="Label" parent="TopHud/HudRow/HudPlate/HudLeft" unique_id=2061115084]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelMutedCaption"
+text = "MODE_MUSICABANDA"
+vertical_alignment = 1
+
+[node name="RoundLabel" type="Label" parent="TopHud/HudRow/HudPlate/HudLeft" unique_id=1614272495]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelHudCream"
+text = ""
+vertical_alignment = 1
+
+[node name="PhasePill" parent="TopHud/HudRow" unique_id=2077320789 instance=ExtResource("6")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 56)
+layout_mode = 2
+pill_mode = true
+
+[node name="TurnClock" parent="TopHud/HudRow" unique_id=1891449042 instance=ExtResource("5")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ButtonsGroup" type="HBoxContainer" parent="TopHud/HudRow" unique_id=85209464]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 2
+
+[node name="MenuButton" type="Button" parent="TopHud/HudRow/ButtonsGroup" unique_id=1643693051]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 56)
+layout_mode = 2
+theme_type_variation = &"ActionSecondary"
+text = "GAME_MENU"
+
+[node name="SeatsRow" type="HBoxContainer" parent="." unique_id=1004365928]
+script = ExtResource("pm_seats")
+separation_normal = 22
+separation_compact = 10
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 82.0
+offset_bottom = 188.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 22
+alignment = 1
+
+[node name="PhaseBanner" parent="." unique_id=2077320788 instance=ExtResource("6")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 208.0
+offset_bottom = 298.0
+grow_horizontal = 2
+
+[node name="EffectsStrip" parent="." unique_id=1386654476 instance=ExtResource("7")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 316.0
+offset_bottom = 360.0
+grow_horizontal = 2
+
+[node name="StageArea" type="Control" parent="." unique_id=1731740555]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 376.0
+offset_right = -40.0
+offset_bottom = -184.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="OptionsCenter" type="CenterContainer" parent="StageArea" unique_id=576539303]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="OptionsRow" type="HBoxContainer" parent="StageArea/OptionsCenter" unique_id=155700629]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="InputPanel" type="PanelContainer" parent="StageArea/OptionsCenter" unique_id=1087487981]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(920, 0)
+layout_mode = 2
+theme_type_variation = &"ChassisTerminal"
+
+[node name="ScrewMarks" type="Control" parent="StageArea/OptionsCenter/InputPanel" unique_id=741029831]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("pm_screws")
+
+[node name="ConsoleMargin" type="MarginContainer" parent="StageArea/OptionsCenter/InputPanel" unique_id=987123456]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 22
+
+[node name="ConsoleVBox" type="VBoxContainer" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin" unique_id=892341052]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HeaderBar" type="HBoxContainer" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox" unique_id=314159265]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ConsolePip" type="Label" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/HeaderBar" unique_id=271828182]
+layout_mode = 2
+theme_type_variation = &"LabelHudYellow"
+text = "♫"
+
+[node name="ConsoleTitle" type="Label" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/HeaderBar" unique_id=161803398]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelHeading"
+text = "MB_HARDCORE_CONSOLE_TITLE"
+
+[node name="HeaderSpacer" type="Control" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/HeaderBar" unique_id=141421356]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ConsoleStatusBadge" type="Label" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/HeaderBar" unique_id=173205080]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelMutedCaption"
+text = "MB_STATUS_LISTENING_BADGE"
+
+[node name="RuleStrip" type="HBoxContainer" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox" unique_id=223606797]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="RuleEntrambi" type="Label" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/RuleStrip" unique_id=331662479]
+layout_mode = 2
+theme_type_variation = &"LabelSuccess"
+text = "MB_RULES_SCORE_ENTRAMBI"
+
+[node name="RuleDot1" type="Label" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/RuleStrip" unique_id=414213562]
+layout_mode = 2
+theme_type_variation = &"LabelMutedCaption"
+text = "·"
+
+[node name="RuleUno" type="Label" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/RuleStrip" unique_id=523606797]
+layout_mode = 2
+theme_type_variation = &"LabelHudCyan"
+text = "MB_RULES_SCORE_UNO"
+
+[node name="RuleDot2" type="Label" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/RuleStrip" unique_id=631662479]
+layout_mode = 2
+theme_type_variation = &"LabelMutedCaption"
+text = "·"
+
+[node name="RuleNessuno" type="Label" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/RuleStrip" unique_id=741421356]
+layout_mode = 2
+theme_type_variation = &"LabelDanger"
+text = "MB_RULES_SCORE_NESSUNO"
+
+[node name="ConsoleSeparator" type="HSeparator" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox" unique_id=852360679]
+layout_mode = 2
+
+[node name="PlayerView" type="VBoxContainer" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox" unique_id=963166247]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="FieldsRow" type="HBoxContainer" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/PlayerView" unique_id=107414213]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ArtistCol" type="VBoxContainer" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/PlayerView/FieldsRow" unique_id=118523606]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="ArtistHeader" type="HBoxContainer" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/PlayerView/FieldsRow/ArtistCol" unique_id=129631662]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ArtistPip" type="Label" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/PlayerView/FieldsRow/ArtistCol/ArtistHeader" unique_id=130741421]
+layout_mode = 2
+theme_type_variation = &"LabelHudCream"
+text = "♫"
+
+[node name="ArtistLabel" type="Label" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/PlayerView/FieldsRow/ArtistCol/ArtistHeader" unique_id=141852360]
+layout_mode = 2
+theme_type_variation = &"FieldLabel"
+text = "MB_FIELD_ARTIST"
+
+[node name="ArtistInput" type="LineEdit" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/PlayerView/FieldsRow/ArtistCol" unique_id=1308876270]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_type_variation = &"NameField"
+placeholder_text = "MB_ARTIST_PLACEHOLDER"
+max_length = 128
+
+[node name="TitleCol" type="VBoxContainer" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/PlayerView/FieldsRow" unique_id=152963166]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="TitleHeader" type="HBoxContainer" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/PlayerView/FieldsRow/TitleCol" unique_id=163074142]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitlePip" type="Label" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/PlayerView/FieldsRow/TitleCol/TitleHeader" unique_id=174185236]
+layout_mode = 2
+theme_type_variation = &"LabelHudCream"
+text = "♪"
+
+[node name="TitleLabel" type="Label" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/PlayerView/FieldsRow/TitleCol/TitleHeader" unique_id=185296316]
+layout_mode = 2
+theme_type_variation = &"FieldLabel"
+text = "MB_FIELD_TITLE"
+
+[node name="TitleInput" type="LineEdit" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/PlayerView/FieldsRow/TitleCol" unique_id=1990622414]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_type_variation = &"NameField"
+placeholder_text = "MB_TITLE_PLACEHOLDER"
+max_length = 128
+
+[node name="ButtonRow" type="HBoxContainer" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/PlayerView" unique_id=196307414]
+layout_mode = 2
+alignment = 1
+
+[node name="SubmitButton" type="Button" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/PlayerView/ButtonRow" unique_id=1704724261]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(460, 54)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ActionPrimary"
+text = "MB_ACTIVATE_BTN"
+
+[node name="SpectatorView" type="VBoxContainer" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox" unique_id=207418529]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="SpectatorPanel" type="PanelContainer" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/SpectatorView" unique_id=218529630]
+layout_mode = 2
+theme_type_variation = &"Chassis"
+
+[node name="SpectatorMargin" type="MarginContainer" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/SpectatorView/SpectatorPanel" unique_id=229630741]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 28
+
+[node name="SpectatorVBox" type="VBoxContainer" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/SpectatorView/SpectatorPanel/SpectatorMargin" unique_id=230741852]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="SpectatorTitle" type="Label" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/SpectatorView/SpectatorPanel/SpectatorMargin/SpectatorVBox" unique_id=241852963]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelHeading"
+text = "MB_SPECTATOR_LISTENING"
+horizontal_alignment = 1
+
+[node name="SpectatorSubtitle" type="Label" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/SpectatorView/SpectatorPanel/SpectatorMargin/SpectatorVBox" unique_id=252963074]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelMutedCaption"
+text = "MB_SPECTATOR_LISTENING_SUB"
+horizontal_alignment = 1
+
+[node name="VerdictRow" type="HBoxContainer" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox" unique_id=263074185]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="VerdictPip" type="Label" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/VerdictRow" unique_id=274185296]
+layout_mode = 2
+theme_type_variation = &"LabelHudYellow"
+text = "♫"
+
+[node name="VerdictLabel" type="Label" parent="StageArea/OptionsCenter/InputPanel/ConsoleMargin/ConsoleVBox/VerdictRow" unique_id=285296307]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelHeading"
+text = ""
+horizontal_alignment = 1
+
+[node name="BottomBar" type="Control" parent="." unique_id=1449611013]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -136.0
+offset_right = -32.0
+offset_bottom = -26.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="CassettePlayer" parent="BottomBar" unique_id=1218339291 instance=ExtResource("3")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 280.0
+offset_bottom = 0.0
+grow_vertical = 2
+
+[node name="CenterDock" type="HBoxContainer" parent="BottomBar" unique_id=1874411093]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -620.0
+offset_top = -180.0
+offset_right = 620.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="PowerBar" parent="BottomBar/CenterDock" unique_id=671725628 instance=ExtResource("pm_powerbar")]
+unique_name_in_owner = true
+layout_mode = 2
+row_width = 1240.0
+
+[node name="ActionMargin" type="MarginContainer" parent="BottomBar" unique_id=1027744512]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -60.0
+offset_right = 0.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="ActionControls" type="HBoxContainer" parent="BottomBar/ActionMargin" unique_id=198414646]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="SkipButton" type="Button" parent="BottomBar/ActionMargin/ActionControls" unique_id=2053938382]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 56)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ActionSkip"
+text = "MB_SKIP_COST"
+icon = ExtResource("10_coin")
+icon_alignment = 2
+
+[node name="GuessButton" type="Button" parent="BottomBar/ActionMargin/ActionControls" unique_id=136511611]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ActionPrimary"
+text = "MB_GUESS_BTN"
+
+[node name="ChatBox" parent="BottomBar" unique_id=189384057 instance=ExtResource("4")]
+unique_name_in_owner = true
+z_index = 50
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -48.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="PauseSync" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("pm_pause")
+
+[node name="MatchLifecycle" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("pm_life")
+
+[node name="MatchRecap" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("pm_recap")
+
+[node name="ProgressTracker" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("pm_progress")
+
+[node name="MatchClock" type="Node" parent="." node_paths=PackedStringArray("tape_drop")]
+unique_name_in_owner = true
+script = ExtResource("pm_clock")
+tape_drop = NodePath("../TapeDrop")
+
+[node name="TapeDrop" type="Node" parent="." node_paths=PackedStringArray("cassette", "pause_sync")]
+unique_name_in_owner = true
+script = ExtResource("pm_tape")
+cassette = NodePath("../BottomBar/CassettePlayer")
+pause_sync = NodePath("../PauseSync")
+
+[node name="AdaptiveCardRow" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("pm_adapt")
+min_scale = 0.5
+max_scale = 1.5
+step = 0.05
+padding = 16
+
+[node name="OptionEffects" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("pm_optfx")
+
+[node name="TurnStinger" parent="." node_paths=PackedStringArray("tape_drop") instance=ExtResource("pm_stinger")]
+tape_drop = NodePath("../TapeDrop")
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="StartCountdown" parent="." instance=ExtResource("pm_count")]
+unique_name_in_owner = true
+layout_mode = 1
