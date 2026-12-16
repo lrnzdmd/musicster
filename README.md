@@ -23,7 +23,7 @@ Version: **v0.1.1g** · Windows, Linux, and macOS · single-player and LAN multi
 godot --editor --path godot
 ```
 
-To export a standalone build: **Ctrl+A -> Export** (`Windows Desktop`, `Linux`, or `macOS` presets in `godot/export_presets.cfg`). Full instructions are in [`docs/DEVELOPER_GUIDE.md`](docs/DEVELOPER_GUIDE.md).
+To export a standalone build: **Ctrl+A -> Export** (`Windows Desktop` preset in `godot/export_presets.cfg`). Full instructions are in [`docs/DEVELOPER_GUIDE.md`](docs/DEVELOPER_GUIDE.md).
 
 ---
 
@@ -56,7 +56,7 @@ Complete rules, button costs, opponent betting, and timers are documented in [`d
 
 ```text
 musicster/
-├── .github/workflows/ci.yml # GDExtension builds (Linux/Win/macOS), Godot checks, exports
+├── .github/workflows/ci.yml # GDExtension builds (Linux/Win/macOS) & Godot smoke tests
 ├── godot/                   # Godot 4.7 project
 │   ├── project.godot
 │   ├── core/                # Autoloads: audio, networking, theme, rules, session
@@ -79,7 +79,7 @@ musicster/
 | `godot --editor --path godot` | Open the project in the Godot editor |
 | `godot --path godot` | Launch the game |
 | `godot --headless --path godot --quit` | Verify scripts and resources load without errors |
-| Export via `Windows Desktop` / `Linux` / `macOS` | Build executable + `.pck` + native `aac_audio` library |
+| Export via `Windows Desktop` | Build executable + `.pck` + native `aac_audio` library |
 | `scons` in `godot/src/aac_audio/` | Compile the `aac_audio` C++ GDExtension |
 
 > **Compiled native binaries are gitignored**: after cloning, either build `libaac_audio` locally with SCons (see [`docs/DEVELOPER_GUIDE.md`](docs/DEVELOPER_GUIDE.md)) or download the prebuilt artifacts from GitHub Actions.
@@ -137,7 +137,7 @@ Deck parsing lives in `godot/data/models/Deck.gd` (`Deck.load_json`); deck direc
 - **Rendering**: Godot 4.7 Forward+, 1920x1080 base canvas with `canvas_items` stretch.
 - **Networking**: ENet listen server on UDP `7777`; LAN broadcast discovery (`LanDiscovery.gd`, port `7778`).
 - **Audio**: Audio previews are downloaded into RAM and decoded natively in memory — AudioToolbox on macOS, Media Foundation on Windows, and FFmpeg (`libavformat`/`libavcodec`/`libswresample`) on Linux — with no temporary files on disk and no external player processes.
-- **CI**: GitHub Actions compiles `aac_audio` for Linux, Windows, and macOS, runs headless Godot 4.7.2 smoke tests, and produces exported builds for all three platforms.
+- **CI**: GitHub Actions compiles `aac_audio` for Linux, Windows, and macOS, and runs headless Godot 4.7.2 smoke tests.
 
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the full design and extension guidelines.
 
